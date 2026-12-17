@@ -11,6 +11,7 @@ Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er m
 - Login und Rollen über das vorhandene Active Directory (Gruppen E-013, zunächst ohne SSO E-014).
 - Internet nur über den Behörden-Proxy (E-011). Datenquellen: DWD, DFS/dipul (E-012).
 - Tech-Stack (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Compose. Container-Laufzeit: Podman (E-017), Compose bleibt Docker-kompatibel.
+- Entwicklungsrechner ohne Container (N-007): Datenbank lokal per `infra\dev-db.ps1` (portables PostgreSQL 16, E-018).
 - UI: hell, sehr hoher Kontrast, große Touch-Ziele, Status nie nur über Farbe (Nutzung im Freien bei Tageslicht).
 - Offline-fähig im Feld (PWA mit Sync).
 

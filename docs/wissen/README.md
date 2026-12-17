@@ -10,7 +10,7 @@ Gemeinsames „Board" für Entwickler und Agents. Hier steht, was wir über Nutz
 | [testwerte-drohnen.md](testwerte-drohnen.md) | Fiktive Testwerte für Drohnen, Grenzwerte, Wartung, Qualifikationen (Annahme, E-016) |
 
 ## Statusübersicht (Stand 2026-12-17)
-- Entscheidungen: 17 (davon 1 Annahme)
+- Entscheidungen: 18 (davon 1 Annahme)
 - Nutzererkenntnisse: 7
-- Offene Fragen: 12 (4 beantwortet, 2 teilweise)
+- Offene Fragen: 12 (4 beantwortet, 3 teilweise)
 - Tickets: siehe [../tickets/README.md](../tickets/README.md)

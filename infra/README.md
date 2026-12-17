@@ -16,7 +16,27 @@ Möglichst wenig systemweit installieren:
 
 Rückbau: `podman machine rm`, `winget uninstall RedHat.Podman`, Ordner `.tools/` löschen.
 
-## Start
+## Entwicklung ohne Container: portables PostgreSQL (E-018)
+Auf dem aktuellen Entwicklungsrechner laufen keine Container (VM ohne geschachtelte Virtualisierung, N-007). Für Backend-Entwicklung und Tests gibt es deshalb eine portable Datenbank im Projekt, ohne Windows-Dienst.
+
+Einmalig einrichten (Rechner mit Internet):
+1. Offizielle Windows-Binaries laden: `postgresql-16.16-1-windows-x64-binaries.zip` von EnterpriseDB (verlinkt auf postgresql.org).
+2. Nach `.tools/` entpacken, sodass `.tools/pgsql/bin/pg_ctl.exe` existiert. Nur `bin`, `lib`, `share` und `server_license.txt` werden gebraucht (ca. 130 MB). pgAdmin, StackBuilder, `doc` und `include` können weg.
+3. `copy infra\.env.example infra\.env` und Passwort setzen (optional, sonst gelten die Platzhalter).
+4. `powershell -ExecutionPolicy Bypass -File infra\dev-db.ps1 init`
+
+Täglich:
+```powershell
+powershell -ExecutionPolicy Bypass -File infra\dev-db.ps1 start    # localhost:5432
+powershell -ExecutionPolicy Bypass -File infra\dev-db.ps1 status
+powershell -ExecutionPolicy Bypass -File infra\dev-db.ps1 psql
+powershell -ExecutionPolicy Bypass -File infra\dev-db.ps1 stop
+```
+Hinweis: Wird `start` in einem Terminalfenster ausgeführt, hängt der Server an diesem Fenster. Fenster erst nach `stop` schließen.
+
+Kein pgvector (wird erst in Phase 2 gebraucht). Rückbau: `stop`, dann `.tools/pgsql`, `.tools/pgdata` und `.tools/pgdata.log` löschen.
+
+## Start mit Containern
 ```powershell
 cd infra
 copy .env.example .env   # Platzhalter durch lokale Werte ersetzen

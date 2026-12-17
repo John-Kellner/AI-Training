@@ -86,3 +86,8 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Folgen:** Image-Namen voll qualifiziert (`docker.io/...`). Compose-Datei bleibt Docker-kompatibel. Anleitung und Rückbau in `infra/README.md`. Ergänzt E-010 (dort stand „Docker Compose").
 - **Offen:** Ob Podman auch auf den Servern der Behörde erlaubt ist, ist mit der IT zu klären.
 - **Quelle:** Nutzerantwort („lass uns Podman nehmen … ich will mein Dev-System nicht zumüllen").
+
+## E-018 · 2026-12-17 · gültig – Portables PostgreSQL für die Entwicklung (ohne Container)
+- **Entscheidung:** Solange auf dem Entwicklungsrechner keine Container laufen (N-007), wird PostgreSQL 16.16 portabel genutzt: offizielle Windows-Binaries von EnterpriseDB (Link von postgresql.org) in `.tools/pgsql`, Daten in `.tools/pgdata`, ohne Windows-Dienst. Bedienung über `infra/dev-db.ps1` (init, start, status, psql, stop).
+- **Folgen:** Nur auf `localhost`, Anmeldung mit scram-sha-256, Zugangsdaten aus `infra/.env` (sonst Platzhalter aus `.env.example`). Kein pgvector (erst Phase 2). Rückbau: stoppen und `.tools/pgsql` sowie `.tools/pgdata` löschen. Betrieb und Compose-Test bleiben bei Containern (E-017, F-012).
+- **Quelle:** Nutzerantwort („PostgreSQL portabel").

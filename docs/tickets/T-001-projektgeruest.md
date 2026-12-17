@@ -23,6 +23,10 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (–), passende Einträge in `docs/wissen/`.
 
 ## Übergabe und Protokoll
+**2026-12-17, Ersatz für Container (Hauptsession)**
+
+Portables PostgreSQL 16.16 in `.tools/pgsql` eingerichtet (E-018), Skript `infra/dev-db.ps1`. Geprüft: init (Datenbank `einsatzplaner` angelegt), start, status, Verbindung mit Passwort per `psql`, stop. Das Compose-Kriterium bleibt offen (F-012), Backend und Frontend laufen lokal.
+
 **2026-12-17, Podman-Versuch (Hauptsession)**
 
 WSL2 (ohne Distribution), Podman 5.8.10 (CLI) und `podman-compose` (in `.tools/`) installiert. Nach Neustart scheitert `podman machine init`: Der Rechner ist eine QEMU-VM ohne geschachtelte Virtualisierung (N-007). Halb angelegte VM und ca. 1 GB Image-Reste wieder entfernt. Das Compose-Kriterium bleibt offen, bis F-012 geklärt ist.
