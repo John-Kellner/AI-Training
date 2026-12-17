@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | Review |
+| Status | erledigt |
 | Phase | MVP |
 | Userstory | – |
 | Abhängig von | T-001 |
@@ -23,3 +23,5 @@ Quellen: E-023, E-017, E-018, E-019, E-021. Historische Einträge (T-001-Protoko
 
 ## Übergabe und Protokoll
 2026-12-17 · Stand: Review. `infra/README.md` neu: DEV nativ vorn, Container/Compose/Offline-Paket als „Betrieb (Annahme)" abgegrenzt, Podman-Einrichtung entfernt. Kommentare in `docker-compose.yml` (Inhalt unverändert, geprüft) und `dev-db.ps1` (Parser ohne Fehler). T-018 umgewidmet (nur Betrieb), F-012 auf Betrieb eingegrenzt. Historisches (T-001-Protokoll, N-007) bewusst unverändert. Nicht praktisch geprüft: Start mit `dev.ps1` nach der Textänderung (nur Kommentare geändert).
+
+2026-12-17 · Vom Nutzer als **erledigt** abgenommen.
