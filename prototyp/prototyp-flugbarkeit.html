@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einsatzplaner – Flugbarkeits-Check (Prototyp)</title>
+<style>
+  /* Outdoor-Design: heller Grund, sehr hoher Kontrast, große Ziele, Status nie nur über Farbe */
+  :root{
+    --bg:#FFFFFF; --panel:#F3F5F8; --line:#1B2535; --text:#0A0F1A; --muted:#3A4558;
+    --primary:#0B3D91; --primary-text:#FFFFFF;
+    --ok:#0A6B2B; --warn:#FFC400; --bad:#B00020;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.45;padding-bottom:92px}
+  header{background:var(--primary);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+  header h1{font-size:1.15rem;margin:0}
+  header .who{font-size:.85rem;font-weight:600}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .demo{background:#FFF3C4;border:2px solid #7A5B00;border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+  h2{font-size:1.25rem;margin:22px 0 10px}
+  .card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:16px}
+  label{display:block;font-weight:700;margin:12px 0 6px}
+  select,input{width:100%;min-height:52px;font-size:1rem;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+  :focus-visible{outline:4px solid #FF8A00;outline-offset:2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  button.primary{width:100%;min-height:60px;margin-top:18px;font-size:1.15rem;font-weight:800;border:0;border-radius:12px;background:var(--primary);color:var(--primary-text);cursor:pointer}
+  button.primary:active{background:#082B66}
+
+  /* Ampel */
+  .ampel{display:flex;gap:16px;align-items:center;border-radius:var(--radius);padding:18px;border:3px solid #000}
+  .ampel .sym{font-size:3rem;font-weight:900;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000;border:3px solid #000;flex:none}
+  .ampel .t{font-size:1.6rem;font-weight:900;letter-spacing:.02em}
+  .ampel .why{font-size:1rem;font-weight:600}
+  .g{background:var(--ok);color:#fff}
+  .y{background:var(--warn);color:#000}
+  .r{background:var(--bad);color:#fff}
+
+  ul.factors{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+  ul.factors li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px}
+  .chip{min-width:112px;text-align:center;font-weight:800;border-radius:8px;padding:6px 8px;border:2px solid #000;font-size:.9rem}
+  .factors b{display:block}
+  .src{color:var(--muted);font-size:.85rem}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:12px;text-align:left;border-bottom:1px solid #9AA5B8}
+  th{background:#E3E8F0;font-size:.85rem}
+  tr:last-child td{border-bottom:0}
+
+  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+  nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;min-height:68px;font-weight:700;font-size:.8rem;color:var(--text);text-decoration:none}
+  nav a[aria-current="page"]{background:var(--primary);color:#fff}
+  nav .ic{font-size:1.4rem}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>✈ Einsatzplaner</h1>
+  <span class="who">Pilot · Online</span>
+</header>
+
+<main>
+  <div class="demo">Prototyp mit erfundenen Demo-Daten. Keine echten Wetter- oder Geozonendaten.</div>
+
+  <h2>Flugbarkeit prüfen</h2>
+  <form class="card" id="f">
+    <label for="ort">Ort</label>
+    <input id="ort" value="Übungsgelände Nord">
+    <div class="row">
+      <div><label for="dat">Datum</label><input id="dat" type="date" value="2026-12-18"></div>
+      <div><label for="zeit">Zeitfenster</label>
+        <select id="zeit"><option>08:00 – 10:00</option><option>10:00 – 12:00</option><option>12:00 – 14:00</option></select></div>
+    </div>
+    <label for="dr">Drohne</label>
+    <select id="dr">
+      <option value="a">UAV-01 (Demo: alles in Ordnung)</option>
+      <option value="b">UAV-02 (Demo: starker Wind)</option>
+      <option value="c">UAV-03 (Demo: Wartung überfällig)</option>
+    </select>
+    <button class="primary" type="submit">Prüfen</button>
+  </form>
+
+  <section id="res" class="hidden" aria-live="polite">
+    <h2>Ergebnis</h2>
+    <div id="ampel" class="ampel"><div class="sym" id="sym"></div><div><div class="t" id="t"></div><div class="why" id="why"></div></div></div>
+    <ul class="factors" id="fac"></ul>
+
+    <h2>Beste Flugfenster</h2>
+    <table>
+      <thead><tr><th>Zeit</th><th>Eignung</th><th>Hinweis</th></tr></thead>
+      <tbody>
+        <tr><td>Fr 08–10 Uhr</td><td><span class="chip g">✔ Gut</span></td><td>Wind 12 km/h</td></tr>
+        <tr><td>Fr 10–12 Uhr</td><td><span class="chip y">! Mäßig</span></td><td>Böen bis 28 km/h</td></tr>
+        <tr><td>Sa 08–10 Uhr</td><td><span class="chip r">✕ Nein</span></td><td>Regen erwartet</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Die App ist eine Entscheidungshilfe. Verantwortlich bleibt der Pilot.</p>
+  </section>
+</main>
+
+<nav aria-label="Hauptnavigation">
+  <a href="#" aria-current="page"><span class="ic">✔</span>Prüfen</a>
+  <a href="#"><span class="ic">📅</span>Einsätze</a>
+  <a href="#"><span class="ic">🔧</span>Wartung</a>
+  <a href="#"><span class="ic">📄</span>Protokolle</a>
+</nav>
+
+<script>
+const S={
+  a:{c:'g',sym:'✔',t:'FLUGBAR',why:'Alle Faktoren im grünen Bereich.',
+     f:[['g','OK','Wetter','Wind 12 km/h, Böen 18, kein Regen, Sicht 10 km. Grenzwerte aus Drohnenprofil.'],
+        ['g','OK','Geozone','Keine Beschränkung auf der Route.'],
+        ['g','OK','Drohnenstatus','Nächste Wartung in 14 Flugstunden.'],
+        ['g','OK','Pilotenqualifikation','Gültig bis 03/2027.']]},
+  b:{c:'y',sym:'!',t:'EINGESCHRÄNKT',why:'Böen nahe am Grenzwert. Bitte sorgfältig abwägen.',
+     f:[['y','ACHTUNG','Wetter','Böen 27 km/h, Grenzwert dieser Drohne 30 km/h.'],
+        ['g','OK','Geozone','Keine Beschränkung auf der Route.'],
+        ['g','OK','Drohnenstatus','Nächste Wartung in 14 Flugstunden.'],
+        ['g','OK','Pilotenqualifikation','Gültig bis 03/2027.']]},
+  c:{c:'r',sym:'✕',t:'NICHT FLUGBAR',why:'Wartung seit 3 Tagen überfällig. Drohne ist gesperrt.',
+     f:[['g','OK','Wetter','Wind 12 km/h, Böen 18, kein Regen, Sicht 10 km.'],
+        ['g','OK','Geozone','Keine Beschränkung auf der Route.'],
+        ['r','GESPERRT','Drohnenstatus','Wartung fällig seit 14.12. Bitte Wartungstechniker informieren.'],
+        ['g','OK','Pilotenqualifikation','Gültig bis 03/2027.']]}
+};
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const s=S[document.getElementById('dr').value];
+  const a=document.getElementById('ampel'); a.className='ampel '+s.c;
+  document.getElementById('sym').textContent=s.sym;
+  document.getElementById('t').textContent=s.t;
+  document.getElementById('why').textContent=s.why;
+  const now=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('fac').innerHTML=s.f.map(x=>
+    `<li><span class="chip ${x[0]}">${x[1]}</span><div><b>${x[2]}</b>${x[3]}${x[2]==='Wetter'?`<div class="src">Quelle: Demo-Wetterdienst · abgerufen ${now} Uhr</div>`:''}</div></li>`).join('');
+  const r=document.getElementById('res'); r.classList.remove('hidden'); r.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
