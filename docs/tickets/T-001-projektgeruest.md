@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | Review |
+| Status | erledigt |
 | Phase | MVP |
 | Userstory | – |
 | Abhängig von | – |
@@ -15,7 +15,7 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 ## Akzeptanzkriterien
 - [x] Tech-Stack bestätigt (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose
 - [x] Repo-Struktur backend/ frontend/ infra/
-- [ ] Compose startet alle Dienste lokal (Podman, E-017)
+- [ ] Compose startet alle Dienste lokal (Podman, E-017): ausgelagert nach T-018
 - [x] Testkommandos laufen (pytest, Playwright): Playwright 1 Test grün, pytest 1 Test grün (2026-12-17)
 - [x] Alle Images offline installierbar dokumentiert (infra/README.md; Ablauf nicht praktisch geprüft)
 
@@ -23,6 +23,8 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (–), passende Einträge in `docs/wissen/`.
 
 ## Übergabe und Protokoll
+**2026-12-17, Abnahme** · Vom Nutzer als **erledigt** abgenommen. Der offene Compose-Start mit Podman ist nach T-018 ausgelagert (blockiert durch F-012).
+
 **2026-12-17, Ersatz für Container (Hauptsession)**
 
 Portables PostgreSQL 16.16 in `.tools/pgsql` eingerichtet (E-018), Skript `infra/dev-db.ps1`. Geprüft: init (Datenbank `einsatzplaner` angelegt), start, status, Verbindung mit Passwort per `psql`, stop. Das Compose-Kriterium bleibt offen (F-012), Backend und Frontend laufen lokal.
