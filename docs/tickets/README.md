@@ -32,7 +32,7 @@ Ticketsystem im Repo. Jedes Ticket ist eine Markdown-Datei `T-NNN-*.md`. Gepfleg
 | [T-014](T-014-flugprotokoll.md) | Automatisches Flugprotokoll | US-8 | T-006, T-012 | – | offen |
 | [T-015](T-015-protokoll-export.md) | Protokoll-Filter und Export als PDF und CSV | US-9 | T-014 | – | offen |
 | [T-016](T-016-offline-pwa.md) | Offline-fähige PWA mit Synchronisation | US-14 | T-012, T-014 | – | offen |
-| [T-017](T-017-designsystem-outdoor.md) | Designsystem: hell, hoher Kontrast, große Bedienelemente | US-15 | T-001 | – | offen |
+| [T-017](T-017-designsystem-outdoor.md) | Designsystem: hell, hoher Kontrast, große Bedienelemente | US-15 | T-001 | – | in Arbeit |
 | [T-018](T-018-compose-start-podman.md) | Compose-Start mit Podman prüfen | – | T-001 | F-012 | blockiert |
 
 ## Empfohlene Reihenfolge

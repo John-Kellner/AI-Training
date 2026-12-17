@@ -2,12 +2,12 @@
 
 | Feld | Wert |
 |---|---|
-| Status | offen |
+| Status | in Arbeit |
 | Phase | MVP |
 | Userstory | US-15 |
 | Abhängig von | T-001 |
 | Blockiert durch | – |
-| Session | – |
+| Session | 2026-12-17, Claude (Side-Session T-017) |
 
 ## Ziel
 Einheitliche, bei Tageslicht gut lesbare Oberfläche.
