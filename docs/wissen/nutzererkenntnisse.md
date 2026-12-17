@@ -1,0 +1,27 @@
+# Nutzererkenntnisse
+
+Format: `N-NNN · Datum · Quelle` mit Erkenntnis und Konsequenz fürs Produkt.
+
+## N-001 · 2026-12-17 · Nutzergespräch – Persona Markus
+- **Erkenntnis:** Markus plant, organisiert und verwaltet UAV-Einsätze. Er braucht wenig Verwaltungsaufwand und nachvollziehbare Dokumentation, ohne KI-Vorkenntnisse.
+- **Konsequenz:** Bedienung intuitiv, KI nur unterstützend (Phase 2).
+
+## N-002 · 2026-12-17 · Nutzergespräch – Rollen
+- **Erkenntnis (Annahme):** Pilot, Einsatzplaner, Wartungstechniker, Admin, Auditor (nur lesen).
+- **Konsequenz:** 5 Rollen im Rechtekonzept, Mapping auf AD-Gruppen. Gruppennamen offen.
+
+## N-003 · 2026-12-17 · Nutzergespräch – Arbeit im Hellen
+- **Erkenntnis:** Es wird oft bei Tageslicht gearbeitet.
+- **Konsequenz:** Heller Hintergrund, hoher Kontrast, redundante Statusanzeige (US-15).
+
+## N-004 · 2026-12-17 · Vision 2 – Feldeinsatz
+- **Erkenntnis (Annahme aus Userstory):** Schwaches Netz im Feld.
+- **Konsequenz:** Offline-Verfügbarkeit von Einsätzen und Checklisten, spätere Synchronisation (US-14).
+
+## N-005 · 2026-12-17 · Vision 2 – Verantwortung
+- **Erkenntnis:** Die App ist Entscheidungshilfe, verantwortlich bleibt der Pilot (rechtlich zu klären). Auch in Vision 1: Die fachliche Bewertung bleibt beim Menschen.
+- **Konsequenz:** Hinweistext in der UI, Bestätigung durch Menschen, KI nur Entwürfe.
+
+## N-006 · 2026-12-17 · Vision 2 – Dokumentation
+- **Erkenntnis:** Dokumentation soll im Hintergrund automatisch entstehen, der Pilot bestätigt nur.
+- **Konsequenz:** Protokoll wird vorbefüllt, nach Bestätigung gesperrt, Korrektur nur als Nachtrag (US-8).

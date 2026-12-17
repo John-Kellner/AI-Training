@@ -1,0 +1,15 @@
+# Offene Fragen
+
+Format: `F-NNN · Datum · Blockiert`. Beantwortete Fragen als Entscheidung in `entscheidungen.md` eintragen und hier auf „beantwortet in E-NNN" setzen.
+
+| ID | Frage | Blockiert | Status |
+|---|---|---|---|
+| F-001 | Darf der Server für Wetter/Geozonen ins Internet (direkt, Proxy, gar nicht)? | US-1, US-13 | offen |
+| F-002 | Passen DWD (Wetter) und DFS/dipul (Geozonen) als Quellen? | US-1, US-3 | offen |
+| F-003 | Welche Drohnenmodelle, Grenzwerte (Wind, Böen, Sicht, Temperatur), Wartungsintervalle, Pilotenqualifikationen? | Datenmodell, US-2, US-6 | offen |
+| F-004 | Wie heißen die AD-Gruppen für die 5 Rollen? | US-10 | offen |
+| F-005 | Kerberos-SSO im Behördennetz gewünscht? | Login | offen |
+| F-006 | Corporate Design: Farben, Logo, Schrift | UI | offen |
+| F-007 | Git-Remote (Server der Behörde)? | Zusammenarbeit | offen, aktuell bewusst lokal |
+| F-008 | Rechtliche Verantwortung/Haftungstext für die Entscheidungshilfe | UI-Hinweis | offen |
+| F-009 | Gehören Lager, Logistik, Projektdaten (nur Vision 1) in Phase 2? | Roadmap | offen |

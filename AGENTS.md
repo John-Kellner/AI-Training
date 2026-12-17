@@ -1,0 +1,29 @@
+# AGENTS.md – Einsatzplaner für Drohnenflug
+
+Einstiegspunkt für alle Agents und Entwickler. Kurz halten: Details stehen im Wissensboard (`docs/wissen/`).
+
+## Projekt in drei Sätzen
+Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er mit welcher Drohne fliegen kann (Ampel), und die Flugdokumentation entsteht automatisch. **MVP = Vision 2 (Einsatzplaner)**, **Phase 2 = Vision 1 (KI/RAG-Plattform)**. Der Mensch trägt die Verantwortung, die App ist eine Entscheidungshilfe.
+
+## Feste Rahmenbedingungen (Details: `docs/wissen/entscheidungen.md`)
+- Behörde: DSGVO, Revisionssicherheit, Daten bleiben im eigenen Netz.
+- Eigenes On-Premise-Hosting, **keine Cloud-KI**. Modell ab Phase 2: Gemma 5 27B auf RTX PRO 6000 Blackwell (96 GB), hinter austauschbarer Schnittstelle.
+- Login und Rollen über das vorhandene Active Directory.
+- UI: hell, sehr hoher Kontrast, große Touch-Ziele, Status nie nur über Farbe (Nutzung im Freien bei Tageslicht).
+- Offline-fähig im Feld (PWA mit Sync).
+
+## Wo liegt was
+| Pfad | Inhalt |
+|---|---|
+| `docs/01…05-*.md` | Userstories beider Visionen, OKR, MVP-Roadmap, Checkliste fürs Codegerüst |
+| `docs/wissen/` | **Wissensboard**: Entscheidungen, Nutzererkenntnisse, offene Fragen |
+| `prototyp/` | klickbarer UI-Prototyp (Demo-Daten) |
+| `.claude/skills/wissensboard/` | Skill zum Pflegen des Boards |
+
+## Arbeitsregeln
+1. **Neue Nutzer- oder Wissenserkenntnis = Board aktualisieren.** Dafür den Skill `wissensboard` nutzen, im selben Commit wie die Änderung.
+2. Entscheidungen nie stillschweigend ändern: neuen Eintrag anlegen, alten als „ersetzt" markieren.
+3. Unbestätigtes als *Annahme* kennzeichnen, nicht als Fakt eintragen.
+4. Keine personenbezogenen Daten, Zugangsdaten oder echten Einsatzdaten ins Repo.
+5. Userstories in `docs/` mitziehen, wenn eine Erkenntnis sie ändert.
+6. Commits klein, mit klarer Nachricht. Kein Push ohne Freigabe des Nutzers (noch kein Remote).

@@ -1,0 +1,40 @@
+# Entscheidungen
+
+Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unten. Nie löschen, nur ersetzen.
+
+## E-001 · 2026-12-17 · gültig – Einsatzumfeld Behörde
+- **Entscheidung:** Das System wird für eine Behörde gebaut.
+- **Folgen:** DSGVO, Revisionssicherheit, Datenhaltung im eigenen Netz, vermutlich BSI-Grundschutz-Anforderungen (zu bestätigen).
+- **Quelle:** Nutzerantwort im Gespräch.
+
+## E-002 · 2026-12-17 · gültig – Eigenes On-Premise-Hosting, kein Cloud-LLM
+- **Folgen:** Container müssen offline installierbar sein. Keine externen KI-APIs.
+- **Quelle:** Nutzerantwort.
+
+## E-003 · 2026-12-17 · gültig – LLM Gemma 5 27B auf RTX PRO 6000 Blackwell (96 GB)
+- **Gilt ab:** Phase 2 (KI/RAG).
+- **Folgen:** Modell hinter austauschbarer, OpenAI-kompatibler Schnittstelle (Vorschlag vLLM). FP8 oder bf16 möglich. Embedding und Reranking lokal.
+- **Annahme:** Modelldetails von Gemma 5 sind nicht geprüft, Hardwarewerte sind Richtwerte.
+- **Quelle:** Nutzerantwort.
+
+## E-004 · 2026-12-17 · gültig – Active Directory für Login und Rollen
+- **Folgen:** Kein eigenes Benutzerverzeichnis. Vorschlag: Keycloak als Broker per LDAPS, AD-Gruppen werden auf Rollen gemappt. Audit-Log speichert die AD-Kennung.
+- **Quelle:** Nutzerantwort.
+
+## E-005 · 2026-12-17 · gültig – Vision 2 ist das MVP, Vision 1 folgt als Phase 2
+- **Folgen:** Datenbank mit pgvector vorsehen und Dokumente mit Metadaten und Rollen speichern, damit Phase 2 nichts umbaut.
+- **Siehe:** `docs/05-okr-mvp-und-roadmap.md`
+- **Quelle:** Nutzerantwort.
+
+## E-006 · 2026-12-17 · gültig – Helles Outdoor-Design, Corporate Design der Behörde berücksichtigt
+- **Entscheidung:** Hell, hoher Kontrast, große Touch-Ziele, Status mit Symbol und Wort. Es gibt ein Corporate Design, Farben/Logo/Schrift stehen aus. Lesbarkeit und Ampelfarben haben Vorrang vor dem CD.
+- **Siehe:** `prototyp/prototyp-flugbarkeit.html`, US-15
+- **Quelle:** Nutzerantwort. Die Vorrang-Regel ist ein Vorschlag von Claude, vom Nutzer nicht ausdrücklich bestätigt.
+
+## E-007 · 2026-12-17 · gültig – Git lokal, Branch `main`, kein Remote
+- **Folgen:** Projektordner `C:\Users\kursadmin\Documents\Drohne`. Push erst nach Freigabe und Remote-Adresse.
+- **Quelle:** Nutzeranweisung („Git nutzen"), „Vorerst lokal".
+
+## E-008 · 2026-12-17 · gültig – Wissensboard im Repo pflegen
+- **Entscheidung:** Neue Nutzer- und Wissenserkenntnisse werden mit dem Skill `wissensboard` in `AGENTS.md` bzw. `docs/wissen/` festgehalten, als Board für Agents und Entwickler.
+- **Quelle:** Nutzeranweisung.
