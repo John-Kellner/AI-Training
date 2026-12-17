@@ -76,29 +76,16 @@ erDiagram
 
 Hinweis: Das Audit-Log (T-003) ist noch keine Tabelle. Der Anknüpfungspunkt steht in `backend/app/db/audit.py`.
 
-## 3. Entwicklungsumgebung (modular, E-019)
+## 3. Entwicklungsumgebung (nativ, ohne Container, E-023)
 
 ```mermaid
-flowchart TB
-    subgraph Standard["Standard: WSL2 + Podman (E-017)"]
-        PM["Podman-VM"] --> CDB[("Container db<br/>127.0.0.1:5432")]
-        PM --> CBE["Container backend"]
-        PM --> CFE["Container frontend"]
-    end
-
-    subgraph Leicht["Leicht, ohne Container (E-018)"]
-        PG[("Portables PostgreSQL 16<br/>.tools/pgsql")]
-    end
-
-    subgraph Nativ["Nativ (infra\dev.ps1)"]
-        NBE["Backend (Python 3.12)"]
-        NFE["Frontend (Node 22, Vite)"]
-    end
-
-    NBE --> CDB
-    NBE --> PG
-    NFE -- "/api" --> NBE
-    CDB -. "nie gleichzeitig: Port 5432" .- PG
+flowchart LR
+    DEV["infra\dev.ps1"] --> PG[("Portables PostgreSQL 16<br/>.tools/pgsql, localhost:5432")]
+    DEV --> BE["Backend FastAPI<br/>Python 3.12, nativ"]
+    DEV --> FE["Frontend React/Vite<br/>Node 22, nativ"]
+    BE --> PG
+    FE -- "/api (Proxy)" --> BE
+    BE -. "optional" .-> AD["Active Directory (LDAPS)"]
 ```
 
-Jeder startet nur die Bausteine, die sein Ticket braucht. Details und Ressourcenbedarf: `infra/README.md`. Der Compose-Start ist noch nicht praktisch geprüft (F-012, T-018).
+Kein Podman und keine Container in der DEV (E-023, ersetzt den Standard aus E-019). Jeder startet nur die Bausteine, die sein Ticket braucht (`infra\dev.ps1 db | backend | frontend | alle`). Container sind höchstens für den Betrieb denkbar (E-017, mit der IT zu klären). `infra/README.md` und die Compose-Dateien zeigen noch den alten Stand.

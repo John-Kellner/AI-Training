@@ -15,7 +15,7 @@
 ## Akzeptanzkriterien
 - [x] Systemübersicht: PWA, Backend, Datenbank, AD (LDAPS), Behörden-Proxy mit DWD und DFS/dipul, Phase-2-Modell hinter Schnittstelle
 - [x] ER-Diagramm der 16 Tabellen aus T-004, abgeglichen mit `backend/app/models/`
-- [x] Entwicklungsumgebung: modulare Bausteine (E-019, E-021)
+- [x] Entwicklungsumgebung: nativ ohne Container (E-023, E-021)
 - [ ] Diagramme rendern fehlerfrei (auf GitHub gegenprüfen)
 
 ## Hinweise für die Session

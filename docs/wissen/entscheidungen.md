@@ -84,7 +84,7 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Annahme:** Alle Testwerte sind erfunden und fachlich ungeprüft.
 - **Quelle:** Nutzerantwort („Erst Testwerte").
 
-## E-017 · 2026-12-17 · gültig – Container-Laufzeit Podman statt Docker
+## E-017 · 2026-12-17 · für DEV ersetzt durch E-023 – Container-Laufzeit Podman statt Docker
 - **Entscheidung:** Für Container wird Podman genutzt (frei, Apache-2.0). Auf dem Windows-Entwicklungsrechner so wenig wie möglich installieren: WSL2 ohne Distribution, Podman-Kommandozeile ohne Desktop-App, `podman-compose` projektlokal in `.tools/`.
 - **Folgen:** Image-Namen voll qualifiziert (`docker.io/...`). Compose-Datei bleibt Docker-kompatibel. Anleitung und Rückbau in `infra/README.md`. Ergänzt E-010 (dort stand „Docker Compose").
 - **Offen:** Ob Podman auch auf den Servern der Behörde erlaubt ist, ist mit der IT zu klären.
@@ -96,7 +96,7 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Quelle:** Nutzerantwort („PostgreSQL portabel").
 - **Geltungsbereich (präzisiert durch E-019):** Gilt nur für schwache Rechner bzw. Rechner ohne Virtualisierung wie den des Nutzers (N-007). Standard für Kollegen ist WSL2 + Podman.
 
-## E-019 · 2026-12-17 · gültig – Modulare Entwicklungsumgebung, Podman als Standard
+## E-019 · 2026-12-17 · teilweise ersetzt durch E-023 – Modulare Entwicklungsumgebung, Podman als Standard
 - **Entscheidung:** Standard für alle Entwickler ist WSL2 + Podman (E-017). Die Entwicklungsumgebung ist modular: Jeder startet nur die Bausteine, die er braucht (z. B. nur Datenbank, Backend nativ, Frontend ohne Keycloak). Keycloak liegt im Compose-Profil `auth`, die Datenbank ist auf `127.0.0.1:5432` erreichbar. Für schwache Rechner gibt es die leichte Variante mit portablem PostgreSQL (E-018).
 - **Folgen:** `infra/README.md` listet Bausteine mit Ressourcenbedarf (Richtwerte, nicht gemessen) und typische Kombinationen. Container-`db` und portables PostgreSQL nie gleichzeitig (beide Port 5432). Der modulare Compose-Start ist noch nicht praktisch geprüft (F-012).
 - **Quelle:** Nutzervorgabe, aus einer Nebensession weitergeleitet: Kollegen arbeiten am Repo, „aber nicht jeder hat in seiner VM die Ressourcen für alles".
@@ -117,3 +117,10 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Audit-Anknüpfung:** Jede Session aus `session_factory` meldet nach jedem Flush alle Änderungen (Tabelle, Aktion, Schlüssel, alt/neu) an einen austauschbaren Sink (`app/db/audit.py`). Bis T-003 verwirft der Sink die Einträge; T-003 schreibt sie in derselben Transaktion ins Audit-Log.
 - **Folgen:** T-005, T-007, T-008 und folgende bauen auf diesen Tabellen auf. Geometrie (PostGIS) und pgvector sind bewusst noch nicht enthalten.
 - **Quelle:** Vorschlag von Claude in T-004, Bestätigung durch den Nutzer im Review steht aus.
+
+## E-023 · 2026-12-17 · gültig – Kein Podman in der Entwicklung (DEV nativ ohne Container)
+- **Ersetzt:** den Teil „Standard WSL2 + Podman" aus E-019 und die Dev-Nutzung aus E-017. Das Modulprinzip aus E-019 (jeder startet nur nötige Bausteine) bleibt.
+- **Entscheidung:** In der Entwicklung wird kein Podman genutzt. Standard ist `infra\dev.ps1`: portables PostgreSQL (E-018), Backend und Frontend nativ. Das gilt als Standard für alle, nicht nur für schwache Rechner (präzisiert E-018).
+- **Folgen:** Architekturdiagramm (`docs/architektur.md`) und AGENTS.md angepasst. `infra/README.md`, Compose-Dateien und T-018 (Compose-Start mit Podman prüfen) sind noch auf den alten Stand und müssen nachgezogen werden. F-012 (Container in der Entwicklung) ist für DEV hinfällig.
+- **Annahme:** Podman/Container bleiben für den Betrieb auf den Servern denkbar (E-017, mit der IT zu klären). Bestätigung durch den Nutzer steht aus.
+- **Quelle:** Nutzerantwort („wir nutzen kein Podman in der DEV").

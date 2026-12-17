@@ -10,8 +10,8 @@ Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er m
 - Eigenes On-Premise-Hosting, **keine Cloud-KI**. Modell ab Phase 2: Gemma 5 27B auf RTX PRO 6000 Blackwell (96 GB), hinter austauschbarer Schnittstelle.
 - Login und Rollen direkt über das vorhandene Active Directory per LDAPS (E-021, Gruppen E-013, zunächst ohne SSO E-014).
 - Internet nur über den Behörden-Proxy (E-011). Datenquellen: DWD, DFS/dipul (E-012).
-- Tech-Stack (E-010, E-021): FastAPI, PostgreSQL mit pgvector, React-PWA, Compose. Kein Keycloak: Login direkt gegen das AD im Backend. Container-Laufzeit: Podman (E-017), Compose bleibt Docker-kompatibel.
-- Entwicklungsumgebung modular (E-019): Standard WSL2 + Podman, jeder startet nur die nötigen Bausteine (ganz ohne Container: `infra\dev.ps1`). Leichte Variante für schwache Rechner ohne Container: `infra\dev-db.ps1` (portables PostgreSQL 16, E-018). Details und Ressourcenbedarf: `infra/README.md`.
+- Tech-Stack (E-010, E-021): FastAPI, PostgreSQL mit pgvector, React-PWA, Compose. Kein Keycloak: Login direkt gegen das AD im Backend. Container nur für den Betrieb denkbar (E-017, mit IT zu klären), Compose bleibt Docker-kompatibel.
+- Entwicklungsumgebung (E-023, ersetzt E-019-Standard): **kein Podman in der DEV.** Alles nativ mit `infra\dev.ps1` (portables PostgreSQL 16, E-018; Backend und Frontend nativ), jeder startet nur die nötigen Bausteine. Details: `infra/README.md` (dort noch alter Stand, siehe E-023).
 - UI: hell, sehr hoher Kontrast, große Touch-Ziele, Status nie nur über Farbe (Nutzung im Freien bei Tageslicht).
 - Offline-fähig im Feld (PWA mit Sync).
 
