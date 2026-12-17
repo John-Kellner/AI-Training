@@ -12,5 +12,5 @@ Gemeinsames „Board" für Entwickler und Agents. Hier steht, was wir über Nutz
 ## Statusübersicht (Stand 2026-12-17)
 - Entscheidungen: 24 (davon 2 Annahmen, 2 Vorschläge)
 - Nutzererkenntnisse: 8
-- Offene Fragen: 12 (4 beantwortet, 3 teilweise)
+- Offene Fragen: 15 (4 beantwortet, 3 teilweise)
 - Tickets: siehe [../tickets/README.md](../tickets/README.md)

@@ -124,6 +124,8 @@
    - When: Er die verfügbaren Funktionen und Menüs aufruft.
    - Then: Alle für den mobilen Einsatz vorgesehenen Kernfunktionen stehen zur Verfügung. Nicht für das Smartphone vorgesehene Desktop- oder Komplex-Funktionen sind klar ausgeblendet oder mit einem nachvollziehbaren Hinweis auf die Desktop-Nutzung versehen.
 
+*Umsetzung:* T-023 (Layout), T-024 (Rollen und mobile Funktionsreduktion), T-025 (Multi-Monitor). Fragen dazu: F-013 bis F-015.
+
 *Offen (Annahme):* Welche Funktionen je Rolle mobil entfallen und welche Ansichten auf einen zweiten Monitor ausgelagert werden können, ist noch nicht festgelegt. Als erste Annahme gelten Pilot und Feldfunktionen (E1, E4, US-14) als mobil, Planung, Wartungspflege, Import, Administration und Audit als Desktop.
 
 ---
