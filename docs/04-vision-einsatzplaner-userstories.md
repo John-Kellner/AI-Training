@@ -94,6 +94,40 @@
 - Anmeldung und Rollen: über das vorhandene Active Directory.
 - Reihenfolge: Vision 2 ist das MVP, Vision 1 (KI/RAG) folgt als Phase 2.
 
+## E9: Übergreifende Anforderungen an die Architektur (Endgeräte und Rollen)
+
+**US-16 (Endgeräte und rollenspezifische Oberfläche):** Als Anwender möchte ich die Anwendung auf unterschiedlichen Endgeräten nutzen, sowohl mobil als auch am Desktop-Rechner mit mehreren Bildschirmen, damit ich je nach Rolle und Aufgabe mit einer passend zugeschnittenen Oberfläche arbeiten kann.
+- Die Anwendung unterstützt mobile Endgeräte und Desktop-Rechner mit mehreren Bildschirmen.
+- Die Anwender haben unterschiedliche Aufgaben und brauchen eine darauf angepasste Oberfläche.
+- Nicht alle Funktionen müssen auf dem Smartphone verfügbar sein.
+- Gilt übergreifend für alle Funktionen (E1 bis E8). Jede Umsetzung und jedes Ticket muss sich daran messen lassen.
+
+*Akzeptanzkriterien:*
+
+1. **Responsives Layout für Smartphone und Desktop**
+   - Given: Ein Nutzer öffnet die Anwendung auf einem Smartphone oder auf einem Desktop-Rechner.
+   - When: Die Viewport-Größe wechselt oder die Anwendung wird auf dem jeweiligen Endgerät geladen.
+   - Then: Das Layout passt sich ohne horizontalen Scrollbalken und ohne abgeschnittene Elemente an. Kernaktionen und Navigation bleiben auf beiden Geräteklassen bedienbar.
+
+2. **Multi-Monitor-Nutzung auf dem Desktop**
+   - Given: Ein Nutzer arbeitet am Desktop-Rechner mit zwei oder mehr Bildschirmen und einer definierten Rolle.
+   - When: Er eine unterstützte Ansicht oder einen Arbeitsbereich in ein separates Fenster auslagert oder auf einem zweiten Monitor öffnet.
+   - Then: Zustand, Daten und Session-Kontext bleiben synchron, und die Ansicht lässt sich sinnvoll auf dem zusätzlichen Bildschirm nutzen.
+
+3. **Aufgabenspezifische Oberfläche je Nutzerrolle**
+   - Given: Verschiedene Nutzergruppen mit unterschiedlichen Aufgaben (z. B. Pilot und Einsatzplaner) sind angemeldet.
+   - When: Sie die Startansicht oder ihre jeweiligen Arbeitsbereiche aufrufen.
+   - Then: Die für ihre Aufgabe relevanten Ansichten, Felder und Aktionen werden vorrangig und prominent angeboten. Aufgabenfremde Elemente sind ausgeblendet oder zurückgestellt.
+
+4. **Bewusste Funktionsreduktion auf dem Smartphone**
+   - Given: Ein Nutzer greift über ein Smartphone auf die Anwendung zu.
+   - When: Er die verfügbaren Funktionen und Menüs aufruft.
+   - Then: Alle für den mobilen Einsatz vorgesehenen Kernfunktionen stehen zur Verfügung. Nicht für das Smartphone vorgesehene Desktop- oder Komplex-Funktionen sind klar ausgeblendet oder mit einem nachvollziehbaren Hinweis auf die Desktop-Nutzung versehen.
+
+*Umsetzung:* T-023 (Layout), T-024 (Rollen und mobile Funktionsreduktion), T-025 (Multi-Monitor). Fragen dazu: F-013 bis F-015.
+
+*Offen (Annahme):* Welche Funktionen je Rolle mobil entfallen und welche Ansichten auf einen zweiten Monitor ausgelagert werden können, ist noch nicht festgelegt. Als erste Annahme gelten Pilot und Feldfunktionen (E1, E4, US-14) als mobil, Planung, Wartungspflege, Import, Administration und Audit als Desktop.
+
 ---
 
 # Abgleich mit Vision 1 (01-userstory.md)

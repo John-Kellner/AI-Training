@@ -38,8 +38,13 @@ Ticketsystem im Repo. Jedes Ticket ist eine Markdown-Datei `T-NNN-*.md`. Gepfleg
 | [T-020](T-020-infra-ohne-podman.md) | Infra auf „ohne Podman in der DEV" umbauen | – | T-001 | – | erledigt |
 | [T-021](T-021-live-wetter-pruefung.md) | Live-Wetterprüfung für einen Ort (Prototyp) | US-1, US-13 | T-001 | – | Review |
 | [T-022](T-022-frontend-redesign-aaa.md) | Frontend-Redesign auf AAA-Niveau | US-15 | T-017 | – | Review |
+| [T-023](T-023-responsives-layout.md) | Responsives Layout für Smartphone, Tablet und Desktop | US-16 | T-017, T-022 | – | offen |
+| [T-024](T-024-rollen-und-geraete-oberflaeche.md) | Aufgabenspezifische Oberfläche je Rolle und Funktionsreduktion mobil | US-16 | T-002, T-023 | F-013 | blockiert |
+| [T-025](T-025-multi-monitor.md) | Multi-Monitor: Ansichten in separate Fenster auslagern | US-16 | T-002, T-023 | F-014 | blockiert |
 
 ## Empfohlene Reihenfolge
 T-001 ✔ → T-003, T-004, T-017 → T-002, T-005, T-007, T-008 → T-006, T-009, T-011 → T-010, T-012 → T-013, T-014 → T-015, T-016. T-018 sobald F-012 geklärt ist.
+
+Querschnitt US-16 (Endgeräte und Rollen): T-023 sobald T-017 und T-022 abgenommen sind, danach T-024 (nach T-002 und F-013) und T-025 (nach F-014).
 
 Phase 2 (Vision 1: KI/RAG) bekommt Tickets, sobald das MVP steht.
