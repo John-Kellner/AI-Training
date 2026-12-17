@@ -124,3 +124,9 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Folgen:** Architekturdiagramm (`docs/architektur.md`) und AGENTS.md angepasst. `infra/README.md`, Compose-Dateien und T-018 (Compose-Start mit Podman prüfen) sind noch auf den alten Stand und müssen nachgezogen werden. F-012 (Container in der Entwicklung) ist für DEV hinfällig.
 - **Annahme:** Podman/Container bleiben für den Betrieb auf den Servern denkbar (E-017, mit der IT zu klären). Bestätigung durch den Nutzer steht aus.
 - **Quelle:** Nutzerantwort („wir nutzen kein Podman in der DEV").
+
+## E-024 · 2026-12-17 · gültig (Annahme) – Wetter-Prototyp: Bright Sky (DWD) und Open-Meteo-Ortssuche
+- **Entscheidung:** Für den ersten Live-Wetter-Prototyp (T-021) liefert Bright Sky (`api.brightsky.dev`, bereitet DWD Open Data auf, ohne Schlüssel) die Messwerte und Vorhersage. Die Ortssuche (Name zu Koordinaten) macht die Geokodierung von Open-Meteo (ohne Schlüssel). Beide stehen hinter austauschbaren Adaptern im Backend.
+- **Folgen:** Es werden nur Ortsname und Koordinaten übertragen, keine Nutzerdaten. Abruf nur über das Backend, Proxy per `HTTPS_PROXY` (E-011). Für den Betrieb zu klären: direkt DWD abrufen, eine eigene Bright-Sky-Instanz im Haus betreiben (quelloffen, selbst hostbar) und eine interne Ortssuche. Nutzungsbedingungen sind nicht geprüft. Konkretisiert E-012, T-007 baut darauf auf.
+- **Annahme:** Die Wahl der beiden Dienste ist ein Vorschlag von Claude zum Ausprobieren, vom Nutzer nicht bestätigt. Die Ampel-Grenzwerte sind Testwerte (E-016).
+- **Quelle:** Nutzerwunsch („echte Wetterdaten, Rosenheim live sehen"), Dienstwahl durch Claude.

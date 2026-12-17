@@ -34,6 +34,9 @@ export const PAARE = [
   ["--color-text", "--color-surface-strong", "text", "Text auf Tabellenkopf"],
   ["--color-text-muted", "--color-bg", "text", "Hilfetext auf Seite"],
   ["--color-text-muted", "--color-surface", "text", "Hilfetext in Karte"],
+  ["--color-text", "--color-page", "text", "Text direkt auf dem Seitenhintergrund"],
+  ["--color-text-muted", "--color-page", "text", "Ortsangabe auf dem Seitenhintergrund"],
+  ["--color-text-muted", "--color-surface-strong", "text", "Hilfetext auf Balkenspur"],
   ["--color-on-primary", "--color-primary", "text", "Kopfzeile, Hauptbutton, aktive Navigation"],
   ["--color-on-primary", "--color-primary-pressed", "text", "Hauptbutton gedrückt"],
   ["--color-primary", "--color-bg", "text", "Zweitbutton auf Seite"],
@@ -49,6 +52,7 @@ export const PAARE = [
   ["--color-focus", "--color-bg", "ui", "Fokusrahmen auf Seite"],
   ["--color-focus", "--color-surface", "ui", "Fokusrahmen in Karte"],
   ["--color-primary", "--color-bg", "ui", "Fläche Hauptbutton"],
+  ["--color-status-border", "--color-surface-strong", "ui", "Rahmen der Balken und Stunden"],
   ["--color-notice-line", "--color-notice-bg", "ui", "Rahmen Hinweisfläche"],
   ["--color-status-border", "--color-status-warn", "ui", "Rahmen Ampel gelb"],
 ];

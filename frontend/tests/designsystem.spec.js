@@ -15,7 +15,7 @@ function rgbAusCss(wert) {
 
 test.describe("Status nie nur über Farbe", () => {
   test("jede Ampel und jede Marke zeigt Symbol und Wort", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#design");
     const elemente = page.locator("[data-status]");
     const anzahl = await elemente.count();
     expect(anzahl).toBeGreaterThanOrEqual(8); // 4 Ampeln + 4 Marken
@@ -33,7 +33,7 @@ test.describe("Status nie nur über Farbe", () => {
   });
 
   test("die Zustände sind ohne Farbe unterscheidbar", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#design");
     // Farben entfernen: alles schwarz auf weiß
     await page.addStyleTag({ content: "*{background:#fff !important;color:#000 !important}" });
     const ampeln = page.getByTestId("ampel-uebersicht").locator("[data-status]");
@@ -46,7 +46,7 @@ test.describe("Status nie nur über Farbe", () => {
   });
 
   test("Prüfen zeigt das Ergebnis mit Symbol und Wort", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#design");
     await page.getByLabel("Drohne").selectOption("bad");
     await page.getByRole("button", { name: "Prüfen" }).click();
     const ergebnis = page.getByTestId("pruef-ergebnis");
@@ -60,7 +60,7 @@ for (const ansicht of ANSICHTEN) {
     test.use({ viewport: { width: ansicht.width, height: ansicht.height } });
 
     test("alle Bedienelemente sind mindestens 52 px groß", async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/#design");
       const ziele = page.locator("button, input, select, a[href], [role=button]");
       const anzahl = await ziele.count();
       expect(anzahl).toBeGreaterThan(0);
@@ -76,7 +76,7 @@ for (const ansicht of ANSICHTEN) {
     });
 
     test("nichts läuft waagerecht über den Rand", async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/#design");
       const zuBreit = await page.evaluate((breite) =>
         [...document.querySelectorAll("body *")]
           .filter((e) => e.getBoundingClientRect().right > breite + 0.5)
@@ -86,7 +86,7 @@ for (const ansicht of ANSICHTEN) {
     });
 
     test("Navigation sitzt unten in Daumenreichweite", async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/#design");
       const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
       const box = await nav.boundingBox();
       expect(Math.round(box.y + box.height)).toBe(ansicht.height);
@@ -99,7 +99,7 @@ for (const ansicht of ANSICHTEN) {
 
 test.describe("Kontrast und helles Design", () => {
   test("alle Token-Paare erreichen ihr Ziel (Text 7:1, Formen 3:1)", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#design");
     const namen = [...new Set(PAARE.flatMap(([vg, hg]) => [vg, hg]))];
     const tokens = await page.evaluate((liste) => {
       const stil = getComputedStyle(document.documentElement);
@@ -110,7 +110,7 @@ test.describe("Kontrast und helles Design", () => {
   });
 
   test("gerenderte Ampeln und Marken haben mindestens 7:1", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#design");
     const farben = await page.locator("[data-status]").evaluateAll((els) =>
       els.map((e) => {
         const s = getComputedStyle(e);
@@ -124,8 +124,8 @@ test.describe("Kontrast und helles Design", () => {
 
   test("bleibt hell, auch wenn das Gerät Dunkelmodus meldet", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/");
+    await page.goto("/#design");
     const hg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(hg).toBe("rgb(255, 255, 255)");
+    expect(hg).toBe("rgb(232, 238, 247)"); // --color-page, hell
   });
 });

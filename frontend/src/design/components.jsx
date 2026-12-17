@@ -5,8 +5,20 @@ import { statusInfo } from "./status.js";
 export function AppHeader({ titel, info }) {
   return (
     <header className="ds-header">
-      <h1 className="ds-header__titel">{titel}</h1>
-      {info && <span className="ds-header__info">{info}</span>}
+      <div className="ds-header__innen">
+        <div className="ds-header__marke">
+          <svg className="ds-header__logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="20" cy="20" r="4.5" />
+            <path d="M16 16l-7-7M24 16l7-7M16 24l-7 7M24 24l7 7" />
+            <circle cx="8" cy="8" r="4" />
+            <circle cx="32" cy="8" r="4" />
+            <circle cx="8" cy="32" r="4" />
+            <circle cx="32" cy="32" r="4" />
+          </svg>
+          <h1 className="ds-header__titel">{titel}</h1>
+        </div>
+        {info && <span className="ds-header__info">{info}</span>}
+      </div>
     </header>
   );
 }
@@ -89,7 +101,7 @@ export function Hinweis({ children }) {
 export function StatusAmpel({ status, grund }) {
   const info = statusInfo(status);
   return (
-    <div className={`ds-ampel ds-status--${status}`} data-status={status}>
+    <div className={`ds-ampel ds-ampel--${status} ds-status--${status}`} data-status={status}>
       <span className="ds-ampel__symbol" aria-hidden="true" data-teil="symbol">
         {info.symbol}
       </span>

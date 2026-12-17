@@ -65,3 +65,11 @@ Berechnet nach WCAG 2.x (relative Leuchtdichte). Ziel: **Text mindestens 7:1** (
 | `--color-focus` | #FF8A00 | #9A3D00 | #FF8A00 auf Weiß erreicht nur 2,36:1, für Fokusrahmen sind 3:1 nötig |
 
 Nicht als Paar geprüft, weil kein Text darauf steht: die Ampelflächen gegen den weißen Seitenhintergrund. Gelb (#FFC400) auf Weiß hat nur etwa 1,6:1. Deshalb hat jede Ampel einen 3 px breiten schwarzen Rahmen (21:1).
+
+## Überarbeitung T-022 (2026-12-17)
+- Seitenhintergrund `--color-page` (#E8EEF7) mit weißen Karten (`--color-bg`) und Schatten statt flacher Rahmen. Text auf der Seite 16,4:1, Ortsangaben 9,1:1.
+- Überschriften in `--font-family-display`, Zahlen tabellarisch (`tabular-nums`), große Messwerte (2,6 rem).
+- Status-Hero (`StatusAmpel`): großer weißer Kreis mit Symbol, Wort in Großbuchstaben, bei „unbekannt“ gestrichelter Rahmen.
+- Messwert-Kacheln mit Balken: Füllung = Anteil am Grenzwert, schwarze Marke = Grenzwert. Gelb gestreift, rot kariert, grün voll. Muster zusätzlich zur Farbe.
+- 24-h-Verlauf: je Stunde Symbol, Uhrzeit und Böen, die aktuelle Stunde mit Rahmen.
+- Die Demo-Seite des Designsystems liegt jetzt unter `/#design`, die App startet auf „Prüfen“.

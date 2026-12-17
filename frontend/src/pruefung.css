@@ -1,0 +1,298 @@
+/* Seite "Prüfen" (T-021, T-022). Nur Tokens aus design/tokens.css. */
+.pr-suche {
+  display: grid;
+  gap: var(--space-4);
+}
+.pr-suchzeile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+.pr-suchzeile .ds-feld {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .pr-suchzeile {
+    grid-template-columns: 1fr;
+  }
+}
+.pr-profile {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+.pr-profile legend {
+  font-weight: var(--font-weight-bold);
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+@media (max-width: 560px) {
+  .pr-profile {
+    grid-template-columns: 1fr;
+  }
+}
+.pr-profil {
+  position: relative;
+}
+.pr-profil input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.pr-profil__karte {
+  display: block;
+  min-height: var(--touch-min);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-bg);
+}
+.pr-profil__name {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-heavy);
+}
+.pr-profil__klein {
+  display: block;
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
+.pr-profil input:checked + .pr-profil__karte {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.pr-profil input:checked + .pr-profil__karte .pr-profil__klein {
+  color: var(--color-on-primary);
+}
+.pr-profil input:checked + .pr-profil__karte .pr-profil__name::after {
+  content: "✔";
+}
+.pr-profil input:focus-visible + .pr-profil__karte {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 3px;
+}
+.pr-treffer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.pr-treffer__label {
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+}
+.pr-treffer .ds-button {
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-4);
+}
+
+/* Ortskopf über dem Ergebnis */
+.pr-ort {
+  margin: var(--space-6) 0 var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.pr-ort h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+.pr-ort__info {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+}
+.pr-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+}
+.pr-live__punkt {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-status-ok);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-status-ok);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-live__punkt {
+    animation: pr-puls 2s ease-in-out infinite;
+  }
+  @keyframes pr-puls {
+    50% {
+      box-shadow: 0 0 0 5px var(--color-surface-strong);
+    }
+  }
+}
+
+/* Messwert-Kacheln */
+.pr-kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.pr-kachel {
+  background: var(--color-bg);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4) var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+}
+.pr-kachel__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.pr-kachel__titel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-bold);
+}
+.pr-kachel__titel svg {
+  width: 26px;
+  height: 26px;
+  color: var(--color-primary);
+}
+.pr-kachel__wert {
+  font-family: var(--font-family-display);
+  font-size: 2.6rem;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1;
+}
+.pr-kachel__einheit {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+  margin-left: var(--space-1);
+}
+.pr-kachel__grenze {
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+}
+.pr-kachel__text {
+  font-size: var(--font-size-s);
+  margin: 0;
+}
+
+/* Balken: Füllung zeigt den Anteil am Grenzwert, die Marke rechts ist der Grenzwert.
+   Muster zusätzlich zur Farbe: gelb gestreift, rot kariert. */
+.pr-balken {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-surface-strong);
+  border: var(--border-width) solid var(--color-status-border);
+  overflow: hidden;
+}
+.pr-balken__fuell {
+  height: 100%;
+  background: var(--color-status-ok);
+}
+.pr-balken__fuell[data-status="warn"] {
+  background: repeating-linear-gradient(135deg, var(--color-status-warn) 0 8px, var(--color-status-border) 8px 12px);
+}
+.pr-balken__fuell[data-status="bad"] {
+  background: repeating-linear-gradient(45deg, var(--color-status-bad) 0 6px, var(--color-status-border) 6px 9px);
+}
+.pr-balken__grenze {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 4px;
+  background: var(--color-status-border);
+}
+
+/* 24-Stunden-Verlauf */
+.pr-fenster {
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-3);
+}
+.pr-verlauf {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+}
+.pr-stunde {
+  flex: none;
+  width: 58px;
+  border: var(--border-width) solid var(--color-status-border);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  text-align: center;
+  background: var(--color-bg);
+}
+.pr-stunde__zeit {
+  font-weight: var(--font-weight-heavy);
+  padding: var(--space-1) 0;
+}
+.pr-stunde__status {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-heavy);
+}
+.pr-stunde__wind {
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+  padding: var(--space-1) 0;
+}
+.pr-stunde[data-jetzt="true"] {
+  outline: var(--focus-width) solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Quelle und Zustände */
+.pr-quelle {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
+.pr-quelle dt {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+.pr-quelle dd {
+  margin: 0 0 var(--space-2);
+}
+.pr-skelett {
+  height: 140px;
+  border-radius: var(--radius-l);
+  background: var(--color-bg);
+  border: var(--border-width) dashed var(--color-line);
+  display: grid;
+  place-items: center;
+  font-weight: var(--font-weight-bold);
+}
+.pr-platzhalter {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+.pr-platzhalter h2 {
+  margin-top: 0;
+}

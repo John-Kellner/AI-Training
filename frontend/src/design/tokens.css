@@ -1,32 +1,32 @@
 /*
- * Design-Tokens Einsatzplaner (T-017, US-15, E-006)
+ * Design-Tokens Einsatzplaner (T-017, T-022, US-15, E-006, E-020)
  *
  * EINZIGE Stelle für Farben, Abstände, Schriftgrößen und Mindestmaße.
  * Komponenten verwenden nur diese Variablen, keine festen Werte.
  *
- * Corporate Design der Behörde steht noch aus (F-006). Die Farben unten sind
- * Platzhalter aus prototyp/prototyp-flugbarkeit.html. Zum Tauschen nur die
- * Werte im Block "Markenfarben" ändern und danach `npm run kontrast` laufen
- * lassen: Text braucht mindestens 7:1 (WCAG AAA), siehe DESIGNSYSTEM.md.
- * Lesbarkeit und Ampelfarben haben Vorrang vor dem CD (E-006).
+ * Corporate Design der Behörde steht noch aus (F-006). Die Markenfarben sind Platzhalter.
+ * Zum Tauschen nur den Block "Markenfarben" ändern und `npm run kontrast` laufen lassen:
+ * Text braucht mindestens 7:1 (WCAG AAA), siehe DESIGNSYSTEM.md. Farbwerte stehen als
+ * #RRGGBB, damit das Kontrast-Skript sie lesen kann.
  */
 :root {
   /* Immer hell: kein Dunkelmodus als Standard (US-15) */
   color-scheme: light;
 
   /* --- Markenfarben (Platzhalter bis F-006) --- */
-  --color-primary: #0B3D91;          /* Kopfzeile, Hauptbutton, aktive Navigation */
-  --color-primary-pressed: #082B66;
+  --color-primary: #0A2A66;          /* Kopfzeile, Hauptbutton, aktive Navigation */
+  --color-primary-pressed: #061C4A;
   --color-on-primary: #FFFFFF;
 
   /* --- Flächen und Text --- */
-  --color-bg: #FFFFFF;               /* Seitenhintergrund */
-  --color-surface: #F3F5F8;          /* Karten, Panels */
-  --color-surface-strong: #E3E8F0;   /* Tabellenkopf, Status "unbekannt" */
+  --color-page: #E8EEF7;             /* Seitenhintergrund hinter den Karten */
+  --color-bg: #FFFFFF;               /* Karten, Felder */
+  --color-surface: #F1F5FA;          /* Kacheln in Karten, Hinweisflächen */
+  --color-surface-strong: #DCE4F0;   /* Spuren von Balken, Status "unbekannt" */
   --color-text: #0A0F1A;             /* Fließtext */
-  --color-text-muted: #3A4558;       /* Quellenangaben, Hilfetexte */
-  --color-line: #1B2535;             /* Rahmen von Karten und Feldern */
-  --color-focus: #9A3D00;            /* Fokusrahmen (Prototyp: #FF8A00, nur 2,4:1 auf Weiß) */
+  --color-text-muted: #333F52;       /* Quellenangaben, Hilfetexte */
+  --color-line: #1B2535;             /* Rahmen von Feldern */
+  --color-focus: #9A3D00;            /* Fokusrahmen */
 
   /* --- Hinweisfläche (Demo-Daten, Warntexte) --- */
   --color-notice-bg: #FFF3C4;
@@ -34,27 +34,28 @@
   --color-notice-text: #0A0F1A;
 
   /* --- Ampel: Farbe ist nie allein Träger der Information --- */
-  --color-status-ok: #0A5C25;        /* Prototyp: #0A6B2B, nur 6,7:1 mit Weiß */
+  --color-status-ok: #0A5C25;
   --color-on-status-ok: #FFFFFF;
   --color-status-warn: #FFC400;
   --color-on-status-warn: #000000;
   --color-status-bad: #B00020;
   --color-on-status-bad: #FFFFFF;
-  --color-status-unknown: #E3E8F0;
+  --color-status-unknown: #DCE4F0;
   --color-on-status-unknown: #0A0F1A;
   --color-status-border: #000000;
 
   /* --- Schrift --- */
-  --font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-family-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-root: 18px;                 /* Basisgröße, alle rem-Werte beziehen sich darauf */
   --font-size-s: 0.85rem;            /* ca. 15 px: kleinster erlaubter Text */
   --font-size-m: 1rem;               /* 18 px: Fließtext, Felder */
-  --font-size-l: 1.25rem;            /* Abschnittsüberschriften */
-  --font-size-xl: 1.6rem;            /* Ampel-Wort */
-  --font-size-xxl: 3rem;             /* Ampel-Symbol */
+  --font-size-l: 1.3rem;             /* Kartenüberschriften */
+  --font-size-xl: 1.9rem;            /* Ampel-Wort */
+  --font-size-xxl: 3rem;             /* Ampel-Symbol, große Messwerte */
   --font-weight-normal: 400;
   --font-weight-bold: 700;
-  --font-weight-heavy: 900;
+  --font-weight-heavy: 800;
   --line-height: 1.45;
 
   /* --- Abstände (4er-Raster) --- */
@@ -64,18 +65,20 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
 
   /* --- Formen --- */
-  --radius-s: 8px;
-  --radius-m: 12px;
-  --radius-l: 14px;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 22px;
   --border-width: 2px;
   --border-width-strong: 3px;
   --focus-width: 4px;
+  --shadow-card: 0 1px 2px rgba(10, 15, 26, 0.16), 0 8px 24px rgba(10, 42, 102, 0.10);
 
   /* --- Bedienbarkeit mit Handschuhen --- */
   --touch-min: 52px;                 /* Mindestgröße jeder Touch-Fläche (US-15) */
   --touch-primary: 60px;             /* Hauptaktion */
-  --nav-height: 68px;                /* Navigation unten in Daumenreichweite */
-  --content-max: 760px;
+  --nav-height: 72px;                /* Navigation unten in Daumenreichweite */
+  --content-max: 920px;
 }

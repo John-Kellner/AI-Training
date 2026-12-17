@@ -31,3 +31,6 @@ Datenbank-Tests brauchen eine eigene Datenbank, deren Name auf `_test` endet (si
 $env:TEST_DATABASE_URL = "postgresql+psycopg://<POSTGRES_USER>:<POSTGRES_PASSWORD>@localhost:5432/<POSTGRES_DB>_test"
 ```
 Ohne `TEST_DATABASE_URL` werden sie übersprungen.
+
+## Wetterprüfung (T-021, E-024)
+`GET /api/wetter/pruefung?ort=Rosenheim&profil=TEST-MC-S` liefert Ort, aktuelle DWD-Werte (Bright Sky), Ampel je Faktor und 24-h-Verlauf. `GET /api/wetter/profile` listet die Profile mit Grenzwerten (Testwerte, E-016). Ortssuche: Open-Meteo-Geokodierung. Beide Dienste hinter Adaptern in `app/wetter/quellen.py`; Proxy über `HTTPS_PROXY` (E-011). Ausfall ergibt HTTP 502 und im Frontend „UNBEKANNT“, nie grün. Tests laufen mit nachgebildeten Antworten ohne Netz (`tests/test_wetter.py`).
