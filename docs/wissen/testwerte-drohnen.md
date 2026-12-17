@@ -1,6 +1,6 @@
 # Testwerte: Drohnen, Grenzwerte, Wartung, Qualifikationen
 
-> **ANNAHME / TESTWERTE (E-015).** Alle Werte hier sind erfunden und dienen nur dazu, T-004 und T-005 zu bauen und zu testen. Sie sind **nicht** fachlich geprüft und gelten nicht für echte Einsätze. Echte Werte liefert der Nutzer nach (F-003). Im Code sind sie Seed-Daten bzw. Konfiguration, kein fest verdrahteter Wert.
+> **ANNAHME / TESTWERTE (E-016).** Alle Werte hier sind erfunden und dienen nur dazu, T-004 und T-005 zu bauen und zu testen. Sie sind **nicht** fachlich geprüft und gelten nicht für echte Einsätze. Echte Werte liefert der Nutzer nach (F-003). Im Code sind sie Seed-Daten bzw. Konfiguration, kein fest verdrahteter Wert.
 
 ## Drohnentypen (fiktiv)
 | Typ | Bauart | Anzahl (Seed) | Wechselakkus |

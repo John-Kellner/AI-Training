@@ -20,7 +20,7 @@ Fachliches Datenmodell mit Migrationen und erfundenen Seed-Daten.
 
 ## Hinweise für die Session
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (–), passende Einträge in `docs/wissen/`.
-Testwerte (E-015, Annahme): `docs/wissen/testwerte-drohnen.md`. Nur als Seed-Daten oder Konfiguration verwenden, nicht fest im Code.
+Testwerte (E-016, Annahme): `docs/wissen/testwerte-drohnen.md`. Nur als Seed-Daten oder Konfiguration verwenden, nicht fest im Code.
 
 ## Übergabe und Protokoll
 _noch leer_

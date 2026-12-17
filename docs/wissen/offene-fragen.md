@@ -6,7 +6,7 @@ Format: `F-NNN · Datum · Blockiert`. Beantwortete Fragen als Entscheidung in `
 |---|---|---|---|
 | F-001 | Darf der Server für Wetter/Geozonen ins Internet (direkt, Proxy, gar nicht)? | US-1, US-13 | beantwortet in E-011 |
 | F-002 | Passen DWD (Wetter) und DFS/dipul (Geozonen) als Quellen? | US-1, US-3 | beantwortet in E-012 |
-| F-003 | Welche Drohnenmodelle, Grenzwerte (Wind, Böen, Sicht, Temperatur), Wartungsintervalle, Pilotenqualifikationen? | Datenmodell, US-2, US-6 | teilweise: Testwerte (E-015), echte Werte nachreichen |
+| F-003 | Welche Drohnenmodelle, Grenzwerte (Wind, Böen, Sicht, Temperatur), Wartungsintervalle, Pilotenqualifikationen? | Datenmodell, US-2, US-6 | teilweise: Testwerte (E-016), echte Werte nachreichen |
 | F-004 | Wie heißen die AD-Gruppen für die 5 Rollen? | US-10 | beantwortet in E-013 |
 | F-005 | Kerberos-SSO im Behördennetz gewünscht? | Login | teilweise: Start ohne SSO (E-014), SSO mit IT klären |
 | F-006 | Corporate Design: Farben, Logo, Schrift | UI | offen |
