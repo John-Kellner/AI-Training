@@ -1,0 +1,70 @@
+{
+  "_hinweis": "TESTDATEN (E-016): Alle Werte sind erfunden und fachlich ungeprüft. Nicht für echte Einsätze. Quelle: docs/wissen/testwerte-drohnen.md. Alle Zeilen werden mit ist_testwert=true gespeichert.",
+  "qualifikationsarten": [
+    {"bezeichnung": "EU-Kompetenznachweis A1/A3", "gueltigkeit_monate": 60},
+    {"bezeichnung": "EU-Fernpilotenzeugnis A2", "gueltigkeit_monate": 60},
+    {"bezeichnung": "STS-Kenntnisnachweis", "gueltigkeit_monate": 60},
+    {"bezeichnung": "Interne Einweisung je Drohnentyp", "gueltigkeit_monate": 12}
+  ],
+  "drohnenprofile": [
+    {
+      "bezeichnung": "TEST-MC-S", "bauart": "multicopter", "wechselakkus": true, "akkus_je_drohne": 4,
+      "wind_max_kmh": 30, "boeen_max_kmh": 38, "niederschlag_max_mm_h": 0,
+      "temperatur_min_c": -10, "temperatur_max_c": 40, "sicht_min_km": 1.0,
+      "anzahl_drohnen": 3,
+      "qualifikationen": ["EU-Kompetenznachweis A1/A3", "Interne Einweisung je Drohnentyp"]
+    },
+    {
+      "bezeichnung": "TEST-MC-M", "bauart": "multicopter", "wechselakkus": true, "akkus_je_drohne": 6,
+      "wind_max_kmh": 40, "boeen_max_kmh": 50, "niederschlag_max_mm_h": 1,
+      "temperatur_min_c": -20, "temperatur_max_c": 45, "sicht_min_km": 1.0,
+      "anzahl_drohnen": 2,
+      "qualifikationen": ["EU-Fernpilotenzeugnis A2", "Interne Einweisung je Drohnentyp"]
+    },
+    {
+      "bezeichnung": "TEST-VTOL", "bauart": "vtol", "wechselakkus": true, "akkus_je_drohne": 2,
+      "wind_max_kmh": 50, "boeen_max_kmh": 60, "niederschlag_max_mm_h": 0,
+      "temperatur_min_c": -10, "temperatur_max_c": 40, "sicht_min_km": 2.0,
+      "anzahl_drohnen": 1,
+      "qualifikationen": ["STS-Kenntnisnachweis", "Interne Einweisung je Drohnentyp"]
+    }
+  ],
+  "wartungsintervalle_alle_profile": [
+    {"objekt": "drohne", "flugstunden": 50, "zyklen": 200, "monate": 6},
+    {"objekt": "propeller", "flugstunden": 25, "zyklen": null, "monate": 12},
+    {"objekt": "akku", "flugstunden": null, "zyklen": 200, "monate": 12}
+  ],
+  "inbetriebnahme": "2026-06-01",
+  "piloten": [
+    {
+      "benutzername": "test.pilot1", "anzeigename": "Testpilot 1 (erfunden)",
+      "qualifikationen": [
+        {"art": "EU-Kompetenznachweis A1/A3", "erworben_am": "2025-03-01"},
+        {"art": "Interne Einweisung je Drohnentyp", "profil": "TEST-MC-S", "erworben_am": "2026-09-01"}
+      ]
+    },
+    {
+      "benutzername": "test.pilot2", "anzeigename": "Testpilot 2 (erfunden)",
+      "qualifikationen": [
+        {"art": "EU-Kompetenznachweis A1/A3", "erworben_am": "2024-05-01"},
+        {"art": "EU-Fernpilotenzeugnis A2", "erworben_am": "2024-05-01"},
+        {"art": "STS-Kenntnisnachweis", "erworben_am": "2025-02-01"},
+        {"art": "Interne Einweisung je Drohnentyp", "profil": "TEST-MC-M", "erworben_am": "2026-04-01"},
+        {"art": "Interne Einweisung je Drohnentyp", "profil": "TEST-VTOL", "erworben_am": "2025-10-01", "_bemerkung": "absichtlich abgelaufen (Testfall fehlende Qualifikation)"}
+      ]
+    }
+  ],
+  "checklisten": [
+    {
+      "name": "TEST Pre-Flight Sichtprüfung", "typ": "preflight",
+      "punkte": [
+        "Rahmen und Arme ohne Risse",
+        "Propeller unbeschädigt und fest",
+        "Akku geladen, Gehäuse unbeschädigt, korrekt verriegelt",
+        "Fernsteuerung geladen, Verbindung hergestellt",
+        "Kamera bzw. Nutzlast befestigt",
+        "Startplatz frei, keine Personen im Gefahrenbereich"
+      ]
+    }
+  ]
+}

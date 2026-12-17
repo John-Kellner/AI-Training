@@ -19,7 +19,7 @@ Ticketsystem im Repo. Jedes Ticket ist eine Markdown-Datei `T-NNN-*.md`. Gepfleg
 | [T-001](T-001-projektgeruest.md) | Projektgerüst und Entwicklungsumgebung | – | – | – | erledigt |
 | [T-002](T-002-login-ad-rollen.md) | Anmeldung über Active Directory und Rollen | US-10 | T-001 | – | offen |
 | [T-003](T-003-audit-log.md) | Audit-Log (nicht änderbar) | US-11 | T-001 | – | offen |
-| [T-004](T-004-datenmodell.md) | Datenmodell und Migrationen | – | T-001 | – | in Arbeit |
+| [T-004](T-004-datenmodell.md) | Datenmodell und Migrationen | – | T-001 | – | Review |
 | [T-005](T-005-wartung-sperre.md) | Wartungsintervalle und automatische Sperre | US-6 | T-003, T-004 | – | offen |
 | [T-006](T-006-wartung-dokumentation.md) | Wartungsdokumentation mit Checkliste, Foto und Unterschrift | US-7 | T-005 | – | offen |
 | [T-007](T-007-datenquellen.md) | Konfigurierbare Datenquellen für Wetter und Geozonen | US-13 | T-004 | – | offen |
