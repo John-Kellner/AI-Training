@@ -142,3 +142,10 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Maß:** So wenig Prozess wie nötig, so viel Prüfung wie das Risiko verlangt. Wegwerf-Prototypen dürfen schlanker sein, Richtung Produktion gilt die volle Strenge.
 - **Folgen:** Ergänzt das Ticketsystem (ein Ticket = eine Session = ein Task). Passt zu E-016 (erfundene Testwerte sind als solche gekennzeichnet). Als Arbeitsregel 9 in `AGENTS.md`.
 - **Quelle:** Vorgabe des Nutzers im Gespräch (Arbeitsanweisung „Spec → Test → Code → Review").
+
+
+## E-026 · 2026-12-17 · gültig (Teile Annahme) – GitHub ist die Hauptablage, Arbeit über Branches und Pull Requests
+- **Entscheidung:** GitHub (`John-Kellner/AI-Training`) ist die Hauptablage des Projekts. Das Netz-Repo (`\\tsclient\VIBE-51\repo`) ist eine Kopie. Push-Reihenfolge: erst GitHub, dann Netz-Repo (nur nach Freigabe des Nutzers).
+- **Folgen:** Neue Arbeit entsteht auf einem Branch pro Ticket und kommt per Pull Request nach `main`, der Nutzer prüft und mergt. Kein direkter Push auf `main` durch Mitentwickler. Ins Netz-Repo wird `main` nur als Fast-Forward nachgezogen (Pack-Datei-Umweg, normaler Push scheitert dort). Dort liegende Branches anderer werden nicht angefasst. Agents prüfen vor einem Push, ob Mitentwickler auf `main` oder in eigenen Branches gepusht haben.
+- **Annahme:** Dass dieselbe Regel für alle Mitentwickler gilt und `main` auf GitHub per Branch-Schutz gesperrt wird, ist ein Vorschlag von Claude. Beides muss der Nutzer als Repo-Owner einstellen und mit den Kollegen absprechen, bestätigt ist es nicht. Auslöser: Am 2026-12-17 hat ein Mitentwickler zweimal direkt auf `origin/main` im Netz-Repo geschrieben, so dass unser `main` auseinanderlief und per Merge zusammengeführt werden musste.
+- **Quelle:** Nutzerantwort („GitHub ist meine Hauptablage"), Konsequenzen als Vorschlag von Claude.

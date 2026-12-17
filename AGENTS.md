@@ -32,6 +32,6 @@ Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er m
 4. Keine personenbezogenen Daten, Zugangsdaten oder echten Einsatzdaten ins Repo.
 5. Userstories in `docs/` mitziehen, wenn eine Erkenntnis sie ändert.
 6. **Eine Session pro Ticket** (`docs/tickets/`). Skill `ticket` nutzen: erst Ticket lesen, Status setzen, nur den Ticket-Umfang bearbeiten, am Ende übergeben oder auf `Review` setzen. `erledigt` setzt der Nutzer.
-7. Commits klein, mit klarer Nachricht. Kein Push ohne Freigabe des Nutzers (noch kein Remote).
+7. Commits klein, mit klarer Nachricht. Kein Push ohne Freigabe des Nutzers. GitHub ist die Hauptablage (E-026): erst GitHub, dann Netz-Repo. Arbeit auf Branches mit Pull Request, nie direkt auf `main`.
 8. Mehrere Sessions arbeiten im selben Ordner: nur eigene Dateien stagen (`git add <pfade>`, nie `git add -A`), kein stash, reset oder Branch-Wechsel ohne Absprache.
 9. **Arbeitsweise Spec → Test → Code → Review** (E-025): Ziel in kleine SMART-Tasks schneiden, erst Spec, dann Tests mit Input und erwartetem Outcome (der Nutzer bestätigt das fachliche Ergebnis, nie still erfinden), dann Code, am Ende kompakte Review-Zusammenfassung mit Risiken. Prozess so schlank wie das Risiko erlaubt, Prototypen dürfen schlanker sein.
