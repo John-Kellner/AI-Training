@@ -1,0 +1,442 @@
+{
+  "components": {
+    "schemas": {
+      "AuditEintragAusgabe": {
+        "properties": {
+          "akteur": {
+            "title": "Akteur",
+            "type": "string"
+          },
+          "aktion": {
+            "enum": [
+              "anlegen",
+              "aendern",
+              "loeschen"
+            ],
+            "title": "Aktion",
+            "type": "string"
+          },
+          "alt": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alt"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "neu": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neu"
+          },
+          "schluessel": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schluessel"
+          },
+          "tabelle": {
+            "title": "Tabelle",
+            "type": "string"
+          },
+          "zeitpunkt": {
+            "format": "date-time",
+            "title": "Zeitpunkt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "zeitpunkt",
+          "akteur",
+          "tabelle",
+          "aktion",
+          "schluessel",
+          "alt",
+          "neu"
+        ],
+        "title": "AuditEintragAusgabe",
+        "type": "object"
+      },
+      "AuditSeite": {
+        "properties": {
+          "gesamt": {
+            "title": "Gesamt",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEintragAusgabe"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "gesamt",
+          "limit",
+          "offset"
+        ],
+        "title": "AuditSeite",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Einsatzplaner Drohnenflug",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/audit": {
+      "get": {
+        "operationId": "audit_lesen_api_audit_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tabelle",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tabelle"
+            }
+          },
+          {
+            "in": "query",
+            "name": "aktion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "anlegen",
+                    "aendern",
+                    "loeschen"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Aktion"
+            }
+          },
+          {
+            "in": "query",
+            "name": "akteur",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Akteur"
+            }
+          },
+          {
+            "description": "ab, einschließlich (ohne Zone = UTC)",
+            "in": "query",
+            "name": "von",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ab, einschließlich (ohne Zone = UTC)",
+              "title": "Von"
+            }
+          },
+          {
+            "description": "bis, einschließlich (ohne Zone = UTC)",
+            "in": "query",
+            "name": "bis",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "bis, einschließlich (ohne Zone = UTC)",
+              "title": "Bis"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 1000000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditSeite"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Audit-Einträge lesen und filtern",
+        "tags": [
+          "audit"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "description": "Minimaler Health-Endpoint (kein Fachcode).",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Api Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/wetter/profile": {
+      "get": {
+        "operationId": "profile_api_wetter_profile_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Profile Api Wetter Profile Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Profile",
+        "tags": [
+          "wetter"
+        ]
+      }
+    },
+    "/api/wetter/pruefung": {
+      "get": {
+        "operationId": "pruefung_api_wetter_pruefung_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ort",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "minLength": 2,
+              "title": "Ort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "profil",
+            "required": false,
+            "schema": {
+              "default": "TEST-MC-S",
+              "title": "Profil",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "treffer",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9,
+              "minimum": 0,
+              "title": "Treffer",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Pruefung Api Wetter Pruefung Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pruefung",
+        "tags": [
+          "wetter"
+        ]
+      }
+    }
+  }
+}

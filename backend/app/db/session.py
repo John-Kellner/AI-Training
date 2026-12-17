@@ -1,5 +1,6 @@
 """Engine und Session. Die Verbindung kommt ausschließlich aus der Umgebung (DATABASE_URL)."""
 import os
+from collections.abc import Iterator
 
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -19,6 +20,19 @@ def database_url() -> str:
 
 def engine_erstellen(url: str | None = None) -> Engine:
     return create_engine(url or database_url(), pool_pre_ping=True)
+
+
+_engine: Engine | None = None
+
+
+def db_session() -> Iterator[Session]:
+    """FastAPI-Abhängigkeit: eine Session je Anfrage (Engine wird beim ersten Zugriff erzeugt).
+    Tests ersetzen sie über ``app.dependency_overrides``."""
+    global _engine
+    if _engine is None:
+        _engine = engine_erstellen()
+    with session_factory(_engine)() as s:
+        yield s
 
 
 def session_factory(engine: Engine) -> sessionmaker[Session]:
