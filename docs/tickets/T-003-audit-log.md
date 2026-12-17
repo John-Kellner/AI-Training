@@ -2,12 +2,12 @@
 
 | Feld | Wert |
 |---|---|
-| Status | offen |
+| Status | in Arbeit |
 | Phase | MVP |
 | Userstory | US-11 |
 | Abhängig von | T-001 |
 | Blockiert durch | – |
-| Session | – |
+| Session | 2026-12-17, Claude (Branches T-003a bis T-003c) |
 
 ## Ziel
 Jede schreibende Aktion wird revisionssicher protokolliert.
@@ -23,4 +23,4 @@ Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `do
 Datenbank für Entwicklung und Tests: `infra\dev-db.ps1 start` (portables PostgreSQL 16, E-018), Verbindung aus `infra/.env`. Keine Container auf diesem Rechner (N-007).
 
 ## Übergabe und Protokoll
-_noch leer_
+**2026-12-17, 3a (Branch `T-003a-audit-tabelle`):** Tabelle `audit_eintrag` mit Migration 0002, append-only per Trigger (UPDATE, DELETE, TRUNCATE). 8 neue Tests grün, gesamt 36. Offen: 3b (Sink in derselben Transaktion, Akteur per Kontextvariable, bis T-002 "system"), 3c (REST-API `GET /api/audit`, OpenAPI-Spec, spec-basierter Qualitätstest). Hinweis für die Review: Ein DB-Superuser kann Trigger deaktivieren, im Betrieb braucht die App ein Konto ohne Besitzerrechte (noch nicht umgesetzt).
