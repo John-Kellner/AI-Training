@@ -2,12 +2,12 @@
 
 | Feld | Wert |
 |---|---|
-| Status | offen |
+| Status | in Arbeit |
 | Phase | MVP |
 | Userstory | – |
 | Abhängig von | – |
 | Blockiert durch | – |
-| Session | – |
+| Session | 2026-12-17, Claude (Session T-001) |
 
 ## Ziel
 Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.

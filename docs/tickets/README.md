@@ -16,7 +16,7 @@ Ticketsystem im Repo. Jedes Ticket ist eine Markdown-Datei `T-NNN-*.md`. Gepfleg
 ## Index (Phase MVP)
 | ID | Titel | Userstory | Abhängig von | Blocker | Status |
 |---|---|---|---|---|---|
-| [T-001](T-001-projektgeruest.md) | Projektgerüst und Entwicklungsumgebung | – | – | – | offen |
+| [T-001](T-001-projektgeruest.md) | Projektgerüst und Entwicklungsumgebung | – | – | – | in Arbeit |
 | [T-002](T-002-login-ad-rollen.md) | Anmeldung über Active Directory und Rollen | US-10 | T-001 | F-004, F-005 | blockiert |
 | [T-003](T-003-audit-log.md) | Audit-Log (nicht änderbar) | US-11 | T-001 | – | offen |
 | [T-004](T-004-datenmodell.md) | Datenmodell und Migrationen | – | T-001 | F-003 | blockiert |
