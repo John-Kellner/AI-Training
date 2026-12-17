@@ -1,10 +1,10 @@
-# Container-Umgebung (Podman oder Docker). Alles On-Premise, keine externen Dienste.
-# Modular (E-019): Jeder startet nur die Bausteine, die er braucht. Siehe infra/README.md.
-#   up -d db                      nur Datenbank (Backend/Frontend laufen nativ)
+# Container-Umgebung für den BETRIEB (Annahme, E-017/E-023). Nicht Teil der Entwicklung.
+# In der DEV gibt es kein Podman und keine Container (E-023): infra\dev.ps1, siehe infra/README.md.
+# Noch nicht praktisch geprüft (T-018). Kompatibel mit Docker und Podman-Compose.
+#   up -d db                      nur Datenbank
 #   up -d db backend              Datenbank + Backend
 #   up -d                         Datenbank + Backend + Frontend
 # Kein Keycloak (E-021): Das Backend meldet direkt am Active Directory an.
-# Ohne Container (z. B. VM ohne Virtualisierung): infra\dev.ps1
 name: einsatzplaner
 services:
   db:

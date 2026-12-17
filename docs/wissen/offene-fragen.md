@@ -15,4 +15,4 @@ Format: `F-NNN · Datum · Blockiert`. Beantwortete Fragen als Entscheidung in `
 | F-009 | Gehören Lager, Logistik, Projektdaten (nur Vision 1) in Phase 2? | Roadmap | offen |
 | F-010 | Tech-Stack bestätigen (Vorschlag: FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose)? | T-001, alle Folgetickets | beantwortet in E-010 |
 | F-011 | Benachrichtigungskanal im Behördennetz (in-App, E-Mail, Push)? | T-013 | offen |
-| F-012 | Wo laufen Container in der Entwicklung: Linux-Entwicklungsserver der IT oder geschachtelte Virtualisierung für diese VM? Ist Podman auf den Servern erlaubt? | T-018 (Compose-Start), T-002 (Keycloak) | teilweise: Entwicklung mit portablem PostgreSQL (E-018), Container-Ort weiter offen |
+| F-012 | Sind Container (Podman oder Docker) im Betrieb auf den Servern der Behörde erlaubt? (Ursprünglich auch: Container in der DEV, seit E-023 entfallen.) | T-018 (Compose-Start), T-002 (Keycloak) | für die DEV hinfällig (E-023, kein Podman). Offen bleibt nur: Sind Container im Betrieb auf den Behörden-Servern erlaubt? |

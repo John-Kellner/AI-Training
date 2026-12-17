@@ -1,5 +1,5 @@
 .env
 node_modules/
 __pycache__/
-# Projektlokale Werkzeuge (z. B. podman-compose), nicht systemweit installiert
+# Projektlokale Werkzeuge (z. B. portables PostgreSQL), nicht systemweit installiert
 .tools/

@@ -1,5 +1,5 @@
-# Leichte Variante (E-018, E-019): portables PostgreSQL ohne Windows-Dienst und ohne Container,
-# nur fuer schwache Rechner oder Rechner ohne Virtualisierung. Standard ist WSL2 + Podman (infra\README.md).
+# Portables PostgreSQL ohne Windows-Dienst und ohne Container (E-018). Standard in der DEV, kein Podman (E-023).
+# Bedienung und Einrichtung: infra\README.md.
 # Binaries: .tools\pgsql (PostgreSQL 16), Daten: .tools\pgdata, Log: .tools\pgdata.log
 # Zugangsdaten aus infra\.env (falls vorhanden), sonst infra\.env.example (nur Platzhalter).
 #
