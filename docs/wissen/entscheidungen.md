@@ -111,3 +111,9 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Folgen:** Ein Dienst weniger, kein Java nötig. Compose, `.env.example`, `infra/README.md`, AGENTS.md und T-002 angepasst. Sitzungs- bzw. Token-Verwaltung baut das Backend selbst (T-002). Kerberos-SSO (F-005) wäre später direkt im Backend nachzurüsten. Ersetzt den Keycloak-Teil von E-004, E-010 und E-014.
 - **Lokal:** Alles läuft ohne Container mit `infra\dev.ps1` (portables PostgreSQL, Backend und Frontend nativ). Geprüft: Backend `/api/health` ok, Frontend mit `/api`-Weiterleitung ok.
 - **Quelle:** Nutzerantwort („wir brauchen kein Keycloak", auf Rückfrage: ganz streichen).
+
+## E-022 · 2026-12-17 · gültig (Vorschlag) – Konventionen für Datenmodell, Migrationen und Seed
+- **Entscheidung:** SQLAlchemy 2 + Alembic in `backend/`. Verbindung nur über `DATABASE_URL`. Aufzählungen (Status, Bauart …) als Text mit CHECK-Constraint statt nativer PostgreSQL-Enums, damit Migrationen sauber vor und zurück laufen. Grenzwerte und Wartungsintervalle liegen im Drohnenprofil in der Datenbank. Seed-Daten als JSON (`backend/seed/testdaten.json`) außerhalb von `app/`, jede Zeile mit `ist_testwert = true`, Einspielen idempotent mit `python -m app.seed`. Datenbank-Tests nur gegen eine eigene Datenbank mit Endung `_test` (`TEST_DATABASE_URL`).
+- **Audit-Anknüpfung:** Jede Session aus `session_factory` meldet nach jedem Flush alle Änderungen (Tabelle, Aktion, Schlüssel, alt/neu) an einen austauschbaren Sink (`app/db/audit.py`). Bis T-003 verwirft der Sink die Einträge; T-003 schreibt sie in derselben Transaktion ins Audit-Log.
+- **Folgen:** T-005, T-007, T-008 und folgende bauen auf diesen Tabellen auf. Geometrie (PostGIS) und pgvector sind bewusst noch nicht enthalten.
+- **Quelle:** Vorschlag von Claude in T-004, Bestätigung durch den Nutzer im Review steht aus.
