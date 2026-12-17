@@ -13,3 +13,5 @@ Format: `F-NNN · Datum · Blockiert`. Beantwortete Fragen als Entscheidung in `
 | F-007 | Git-Remote (Server der Behörde)? | Zusammenarbeit | offen, aktuell bewusst lokal |
 | F-008 | Rechtliche Verantwortung/Haftungstext für die Entscheidungshilfe | UI-Hinweis | offen |
 | F-009 | Gehören Lager, Logistik, Projektdaten (nur Vision 1) in Phase 2? | Roadmap | offen |
+| F-010 | Tech-Stack bestätigen (Vorschlag: FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose)? | T-001, alle Folgetickets | offen |
+| F-011 | Benachrichtigungskanal im Behördennetz (in-App, E-Mail, Push)? | T-013 | offen |

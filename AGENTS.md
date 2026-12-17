@@ -18,7 +18,9 @@ Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er m
 | `docs/01…05-*.md` | Userstories beider Visionen, OKR, MVP-Roadmap, Checkliste fürs Codegerüst |
 | `docs/wissen/` | **Wissensboard**: Entscheidungen, Nutzererkenntnisse, offene Fragen |
 | `prototyp/` | klickbarer UI-Prototyp (Demo-Daten) |
+| `docs/tickets/` | **Ticketsystem**: ein Ticket pro Arbeitspaket, Index und Session-Regeln in der README dort |
 | `.claude/skills/wissensboard/` | Skill zum Pflegen des Boards |
+| `.claude/skills/ticket/` | Skill für Tickets (anlegen, Session starten, übergeben, abschließen) |
 
 ## Arbeitsregeln
 1. **Neue Nutzer- oder Wissenserkenntnis = Board aktualisieren.** Dafür den Skill `wissensboard` nutzen, im selben Commit wie die Änderung.
@@ -26,4 +28,5 @@ Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er m
 3. Unbestätigtes als *Annahme* kennzeichnen, nicht als Fakt eintragen.
 4. Keine personenbezogenen Daten, Zugangsdaten oder echten Einsatzdaten ins Repo.
 5. Userstories in `docs/` mitziehen, wenn eine Erkenntnis sie ändert.
-6. Commits klein, mit klarer Nachricht. Kein Push ohne Freigabe des Nutzers (noch kein Remote).
+6. **Eine Session pro Ticket** (`docs/tickets/`). Skill `ticket` nutzen: erst Ticket lesen, Status setzen, nur den Ticket-Umfang bearbeiten, am Ende übergeben oder auf `Review` setzen. `erledigt` setzt der Nutzer.
+7. Commits klein, mit klarer Nachricht. Kein Push ohne Freigabe des Nutzers (noch kein Remote).

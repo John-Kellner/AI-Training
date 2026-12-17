@@ -38,3 +38,10 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 ## E-008 · 2026-12-17 · gültig – Wissensboard im Repo pflegen
 - **Entscheidung:** Neue Nutzer- und Wissenserkenntnisse werden mit dem Skill `wissensboard` in `AGENTS.md` bzw. `docs/wissen/` festgehalten, als Board für Agents und Entwickler.
 - **Quelle:** Nutzeranweisung.
+
+## E-009 · 2026-12-17 · gültig – Ticketsystem im Repo, eine Session pro Ticket
+- **Entscheidung:** Tickets als Markdown in `docs/tickets/`, Skill `ticket`. Jedes Ticket wird in einer eigenen Session bearbeitet. Erste 17 MVP-Tickets (T-001 bis T-017) aus den Userstories angelegt.
+- **Annahme:** Die Session-Größe orientiert sich an ca. 400k Token (Autocompact-Schwelle). Eine feste Grenze von 450k ist nicht belegt.
+- **Folgen:** Später Übertragung auf Issues eines Git-Servers möglich, sobald es einen Remote gibt.
+- **Quelle:** Nutzerantwort („Tickets im Repo mit Session pro Ticket").
+
