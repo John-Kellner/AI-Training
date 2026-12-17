@@ -74,3 +74,9 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Annahme:** Python 3.12, Node 22, PostgreSQL 16 (`pgvector/pgvector:pg16`), Keycloak 26.0, nginx 1.27; Frontend mit Vite und `vite-plugin-pwa`. Versionen sind gewählt, nicht gegen die Vorgaben der Behörden-IT geprüft.
 - **Folgen:** `docker compose up` und `pytest` sind noch nicht ausgeführt, weil auf dem Entwicklungsrechner Docker und Python fehlen (siehe Protokoll T-001). Offline-Anleitung: `infra/README.md`.
 - **Quelle:** Umsetzung T-001, nicht vom Nutzer bestätigt.
+
+## E-015 · 2026-12-17 · gültig – Testwerte für Drohnen, Grenzwerte, Wartung und Qualifikationen
+- **Entscheidung:** Bis echte Werte vorliegen, wird mit fiktiven Testwerten aus `docs/wissen/testwerte-drohnen.md` gebaut.
+- **Folgen:** Werte nur als Seed-Daten oder Konfiguration, nie fest im Code. T-004 und T-005 sind nicht mehr blockiert. F-003 bleibt offen, bis echte Werte da sind.
+- **Annahme:** Alle Testwerte sind erfunden und fachlich ungeprüft.
+- **Quelle:** Nutzerantwort („Erst Testwerte").
