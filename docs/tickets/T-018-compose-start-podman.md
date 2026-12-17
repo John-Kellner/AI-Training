@@ -15,7 +15,6 @@ Die modulare Compose-Umgebung startet nachweislich mit Podman. Das ist der offen
 ## Akzeptanzkriterien
 - [ ] Auf einem Rechner mit WSL2 + Podman (oder Linux-Server) `up -d db` startet die Datenbank, Health-Check grün
 - [ ] `up -d --build` startet db, backend, frontend; `http://localhost:8000/api/health` liefert `{"status": "ok"}`, Frontend unter Port 3000 erreichbar
-- [ ] `--profile auth up -d` startet zusätzlich Keycloak, Admin-Oberfläche auf Port 8080 erreichbar
 - [ ] Tatsächlicher RAM- und Plattenbedarf je Baustein gemessen und in `infra/README.md` statt der Richtwerte eingetragen
 - [ ] Offline-Paket (`podman save` / `podman load`) einmal praktisch durchgespielt
 

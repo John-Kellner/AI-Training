@@ -1,6 +1,8 @@
 # infra – Entwicklungsumgebung (modular)
 
-Keine Cloud-Dienste, keine Telemetrie (E-002). **Standard für alle Entwickler: WSL2 + Podman** (E-017). Die Compose-Datei funktioniert auch mit Docker. Image-Namen sind voll qualifiziert (`docker.io/...`, `quay.io/...`), damit Podman ohne Rückfrage zieht.
+Keine Cloud-Dienste, keine Telemetrie (E-002). **Standard für alle Entwickler: WSL2 + Podman** (E-017). Die Compose-Datei funktioniert auch mit Docker. Image-Namen sind voll qualifiziert (`docker.io/...`), damit Podman ohne Rückfrage zieht. **Kein Keycloak** (E-021): Das Backend meldet direkt am Active Directory an.
+
+**Ganz ohne Container** läuft alles lokal mit `infra\dev.ps1` (portables PostgreSQL, Backend und Frontend nativ). Siehe Abschnitt „Lokal ohne Container".
 
 **Modular (E-019):** Nicht jede Entwickler-VM hat die Ressourcen für alles. Jeder startet nur die Bausteine, die er für sein Ticket braucht. Für schwache Rechner oder Rechner ohne Virtualisierung gibt es eine leichte Variante ohne Container (portables PostgreSQL, E-018).
 
@@ -11,12 +13,11 @@ Keine Cloud-Dienste, keine Telemetrie (E-002). **Standard für alle Entwickler: 
 |---|---|---|---|---|
 | Podman-VM (WSL2) | `podman machine start` | 2 GB (Podman-Standard, anpassbar mit `podman machine init --memory`) | 1 GB Image + Container-Daten | alle Container |
 | `db` PostgreSQL 16 + pgvector | `podman-compose up -d db` | 150–300 MB | 400 MB Image | Backend, T-003, T-004 … |
-| `keycloak` + `keycloak-db` | `podman-compose --profile auth up -d` | 0,8–1,5 GB (Java) | 600 MB Images | nur Login (T-002 und später) |
 | `backend` als Container | `podman-compose up -d db backend` | 100–200 MB | 300 MB Image | Integrationstests, Compose-Test |
 | `frontend` als Container | `podman-compose up -d` | 20 MB im Betrieb, Build bis 1 GB | 200 MB Images | Compose-Test, PWA-Test |
-| Backend nativ (Python 3.12) | `uvicorn app.main:app --reload` in `backend/` | 100 MB | 150 MB `.venv` | Backend-Entwicklung |
-| Frontend nativ (Node 22) | `npm run dev` in `frontend/` | 300 MB | 400 MB `node_modules` | UI-Entwicklung (T-017 usw.) |
-| **Leicht:** portables PostgreSQL 16 | `infra\dev-db.ps1 start` | 50–150 MB | 130 MB | Rechner ohne Container (N-007) |
+| Backend nativ (Python 3.12) | `infra\dev.ps1 backend` | 100 MB | 150 MB `.venv` | Backend-Entwicklung |
+| Frontend nativ (Node 22) | `infra\dev.ps1 frontend` | 300 MB | 400 MB `node_modules` | UI-Entwicklung (T-017 usw.) |
+| **Leicht:** portables PostgreSQL 16 | `infra\dev.ps1 db start` | 50–150 MB | 130 MB | Rechner ohne Container (N-007) |
 
 ## Typische Kombinationen
 | Wer / was | Starten | Ressourcen gesamt (ca.) |
@@ -24,8 +25,8 @@ Keine Cloud-Dienste, keine Telemetrie (E-002). **Standard für alle Entwickler: 
 | UI-Arbeit, kein Backend nötig | Frontend nativ | 0,3 GB |
 | Backend-Arbeit (Standard) | Podman-VM mit `db`, Backend nativ | 2,3 GB |
 | Backend-Arbeit, schwacher Rechner | portables PostgreSQL, Backend nativ | 0,3 GB |
-| Login / Rollen (T-002) | `db` + Profil `auth`, Backend nativ | 3,5 GB |
-| Gesamttest wie im Betrieb | `podman-compose --profile auth up -d --build` | 4 GB |
+| Alles lokal ohne Container | `infra\dev.ps1 alle` | 0,6 GB |
+| Gesamttest wie im Betrieb | `podman-compose up -d --build` | 2,6 GB |
 
 Wichtig: Container-`db` und portables PostgreSQL nutzen beide Port 5432. Es darf immer nur eine der beiden laufen.
 
@@ -48,15 +49,24 @@ Im Ordner `infra/`:
 ```powershell
 ..\.tools\Scripts\podman-compose.exe up -d db                       # nur Datenbank
 ..\.tools\Scripts\podman-compose.exe up -d --build                  # db, backend, frontend
-..\.tools\Scripts\podman-compose.exe --profile auth up -d --build   # alles inkl. Keycloak
 ..\.tools\Scripts\podman-compose.exe ps
 ..\.tools\Scripts\podman-compose.exe down
 ```
 Mit Docker statt Podman: `docker compose ...` mit denselben Argumenten.
 
-- Frontend: http://localhost:3000 · Backend-Health: http://localhost:8000/api/health · Keycloak: http://localhost:8080 · Datenbank: `localhost:5432` (nur lokal)
+- Frontend: http://localhost:3000 · Backend-Health: http://localhost:8000/api/health · Datenbank: `localhost:5432` (nur lokal)
 
-Keycloak läuft hier im Entwicklungsmodus (`start-dev`). Realm, AD-Anbindung und Produktivbetrieb folgen in T-002.
+## Lokal ohne Container: `infra\dev.ps1` (E-019, E-021)
+Jeder Baustein läuft nativ und lässt sich einzeln starten. Voraussetzungen: Python 3.12 mit `backend\.venv`, Node 22 mit `frontend\node_modules`, portables PostgreSQL (nächster Abschnitt).
+```powershell
+powershell -ExecutionPolicy Bypass -File infra\dev.ps1 db start      # Datenbank im Hintergrund, Port 5432
+powershell -ExecutionPolicy Bypass -File infra\dev.ps1 backend       # Vordergrund, http://localhost:8000
+powershell -ExecutionPolicy Bypass -File infra\dev.ps1 frontend      # Vordergrund, http://localhost:5173, /api -> Backend
+powershell -ExecutionPolicy Bypass -File infra\dev.ps1 alle          # Datenbank starten, Backend und Frontend in eigenen Fenstern
+powershell -ExecutionPolicy Bypass -File infra\dev.ps1 status
+powershell -ExecutionPolicy Bypass -File infra\dev.ps1 db stop
+```
+Das Backend bekommt `DATABASE_URL` automatisch aus `infra\.env` (sonst Platzhalter aus `.env.example`).
 
 ## Leichte Variante ohne Container: portables PostgreSQL (E-018)
 Für Rechner ohne Virtualisierung (z. B. VM ohne geschachtelte Virtualisierung, N-007) oder mit wenig RAM. Kein Windows-Dienst, kein pgvector (erst Phase 2).
@@ -98,9 +108,7 @@ Auf einem Rechner mit Internet vorbereiten, dann per Datenträger in das Zielnet
 cd infra
 ..\.tools\Scripts\podman-compose.exe build
 podman pull docker.io/pgvector/pgvector:pg16
-podman pull docker.io/library/postgres:16-alpine
-podman pull quay.io/keycloak/keycloak:26.0
-podman save -m -o einsatzplaner-images.tar docker.io/pgvector/pgvector:pg16 docker.io/library/postgres:16-alpine quay.io/keycloak/keycloak:26.0 <backend-image> <frontend-image>
+podman save -m -o einsatzplaner-images.tar docker.io/pgvector/pgvector:pg16 <backend-image> <frontend-image>
 ```
 Die Namen der selbst gebauten Images zeigt `podman images`. Im Zielnetz: `podman load -i einsatzplaner-images.tar`, danach `up` ohne `--build`. Alternativ eine interne Registry betreiben und die Image-Namen anpassen.
 
@@ -114,4 +122,4 @@ Die Namen der selbst gebauten Images zeigt `podman images`. Im Zielnetz: `podman
 Empfohlen für den Betrieb: Images vor Ort fertig bauen und nur die fertigen Images ins Zielnetz bringen.
 
 ## Prüfstand
-Siehe Protokoll in `docs/tickets/T-001-projektgeruest.md`. Die modulare Compose-Datei ist nur als YAML geprüft. Ein echter Start mit Podman steht aus (F-012).
+Siehe Protokoll in `docs/tickets/T-001-projektgeruest.md`. Lokal ohne Container geprüft (2026-12-17): `dev.ps1` startet Backend (`/api/health` ok) und Frontend (Port 5173, `/api`-Weiterleitung ok) gegen das portable PostgreSQL. Die Compose-Datei ist nur als YAML geprüft. Ein echter Start mit Podman steht aus (T-018, F-012).

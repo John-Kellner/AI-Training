@@ -18,6 +18,7 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Quelle:** Nutzerantwort.
 
 ## E-004 · 2026-12-17 · gültig – Active Directory für Login und Rollen
+- **Hinweis:** Keycloak-Teil ersetzt durch E-021 (Backend meldet direkt am AD an).
 - **Folgen:** Kein eigenes Benutzerverzeichnis. Vorschlag: Keycloak als Broker per LDAPS, AD-Gruppen werden auf Rollen gemappt. Audit-Log speichert die AD-Kennung.
 - **Quelle:** Nutzerantwort.
 
@@ -47,6 +48,7 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 
 
 ## E-010 · 2026-12-17 · gültig – Tech-Stack bestätigt
+- **Hinweis:** Keycloak-Teil ersetzt durch E-021 (Backend meldet direkt am AD an).
 - **Entscheidung:** Backend FastAPI (Python), PostgreSQL mit pgvector, Frontend React als responsive PWA, Keycloak für Login (AD-Anbindung), Docker Compose für den Betrieb. Tests mit pytest und Playwright.
 - **Folgen:** T-001 ist nicht mehr blockiert. Beantwortet F-010. Alle Container-Images müssen offline installierbar sein (E-002).
 - **Quelle:** Nutzerantwort („Stack passt") auf den Vorschlag von Claude.
@@ -66,6 +68,7 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Quelle:** Nutzerantwort („Vorschlag übernehmen").
 
 ## E-014 · 2026-12-17 · gültig – Start mit normalem AD-Login, Kerberos-SSO später
+- **Hinweis:** Keycloak-Teil ersetzt durch E-021 (Backend meldet direkt am AD an).
 - **Entscheidung:** Anmeldung mit AD-Benutzername und Passwort über Keycloak. Kerberos-SSO wird später mit der IT geklärt und kann in Keycloak nachgerüstet werden.
 - **Folgen:** F-005 bleibt teilweise offen, blockiert T-002 aber nicht mehr.
 - **Quelle:** Nutzerantwort („Weiß ich nicht"), Vorgehen nach Vorschlag von Claude.
@@ -102,3 +105,9 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Entscheidung:** Text braucht mindestens 7:1 (WCAG AAA), Formen ohne Schrift (Rahmen, Fokus, Buttonflächen) mindestens 3:1. Alle Farben liegen zentral in `frontend/src/design/tokens.css`. `npm run kontrast` und ein Playwright-Test prüfen die Werte. Gemessen haben zwei Prototyp-Farben das Ziel verfehlt: Ampel-Grün #0A6B2B (6,66:1 mit Weiß, neu #0A5C25 mit 8,17:1) und Fokus-Orange #FF8A00 (2,36:1 auf Weiß, neu #9A3D00 mit 6,90:1).
 - **Folgen:** Das Corporate Design (F-006) muss dieselben Ziele einhalten, sonst gilt Lesbarkeit vor CD (E-006). Werte und Tabelle: `frontend/DESIGNSYSTEM.md`.
 - **Quelle:** Das Ziel 7:1 stammt aus dem Arbeitsauftrag für T-017. Das Ziel 3:1 für Formen und die neuen Farbwerte sind ein *Vorschlag* von Claude, vom Nutzer nicht bestätigt.
+
+## E-021 · 2026-12-17 · gültig – Kein Keycloak: Backend meldet direkt am Active Directory an
+- **Entscheidung:** Keycloak entfällt im ganzen Projekt (Entwicklung und Betrieb). Das Backend prüft Anmeldungen direkt gegen das AD (LDAPS-Bind) und liest die Rollen aus den AD-Gruppen (E-013).
+- **Folgen:** Ein Dienst weniger, kein Java nötig. Compose, `.env.example`, `infra/README.md`, AGENTS.md und T-002 angepasst. Sitzungs- bzw. Token-Verwaltung baut das Backend selbst (T-002). Kerberos-SSO (F-005) wäre später direkt im Backend nachzurüsten. Ersetzt den Keycloak-Teil von E-004, E-010 und E-014.
+- **Lokal:** Alles läuft ohne Container mit `infra\dev.ps1` (portables PostgreSQL, Backend und Frontend nativ). Geprüft: Backend `/api/health` ok, Frontend mit `/api`-Weiterleitung ok.
+- **Quelle:** Nutzerantwort („wir brauchen kein Keycloak", auf Rückfrage: ganz streichen).
