@@ -80,3 +80,9 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Folgen:** Werte nur als Seed-Daten oder Konfiguration, nie fest im Code. T-004 und T-005 sind nicht mehr blockiert. F-003 bleibt offen, bis echte Werte da sind.
 - **Annahme:** Alle Testwerte sind erfunden und fachlich ungeprüft.
 - **Quelle:** Nutzerantwort („Erst Testwerte").
+
+## E-017 · 2026-12-17 · gültig – Container-Laufzeit Podman statt Docker
+- **Entscheidung:** Für Container wird Podman genutzt (frei, Apache-2.0). Auf dem Windows-Entwicklungsrechner so wenig wie möglich installieren: WSL2 ohne Distribution, Podman-Kommandozeile ohne Desktop-App, `podman-compose` projektlokal in `.tools/`.
+- **Folgen:** Image-Namen voll qualifiziert (`docker.io/...`). Compose-Datei bleibt Docker-kompatibel. Anleitung und Rückbau in `infra/README.md`. Ergänzt E-010 (dort stand „Docker Compose").
+- **Offen:** Ob Podman auch auf den Servern der Behörde erlaubt ist, ist mit der IT zu klären.
+- **Quelle:** Nutzerantwort („lass uns Podman nehmen … ich will mein Dev-System nicht zumüllen").

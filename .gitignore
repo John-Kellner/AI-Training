@@ -1,3 +1,5 @@
 .env
 node_modules/
 __pycache__/
+# Projektlokale Werkzeuge (z. B. podman-compose), nicht systemweit installiert
+.tools/

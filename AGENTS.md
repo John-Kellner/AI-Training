@@ -10,7 +10,7 @@ Web-App/PWA für Behörden-UAV-Einsätze: Der Pilot sieht, wann, wie und wo er m
 - Eigenes On-Premise-Hosting, **keine Cloud-KI**. Modell ab Phase 2: Gemma 5 27B auf RTX PRO 6000 Blackwell (96 GB), hinter austauschbarer Schnittstelle.
 - Login und Rollen über das vorhandene Active Directory (Gruppen E-013, zunächst ohne SSO E-014).
 - Internet nur über den Behörden-Proxy (E-011). Datenquellen: DWD, DFS/dipul (E-012).
-- Tech-Stack (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose.
+- Tech-Stack (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Compose. Container-Laufzeit: Podman (E-017), Compose bleibt Docker-kompatibel.
 - UI: hell, sehr hoher Kontrast, große Touch-Ziele, Status nie nur über Farbe (Nutzung im Freien bei Tageslicht).
 - Offline-fähig im Feld (PWA mit Sync).
 

@@ -15,7 +15,7 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 ## Akzeptanzkriterien
 - [x] Tech-Stack bestätigt (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose
 - [x] Repo-Struktur backend/ frontend/ infra/
-- [ ] Docker Compose startet alle Dienste lokal
+- [ ] Compose startet alle Dienste lokal (Podman, E-017)
 - [x] Testkommandos laufen (pytest, Playwright): Playwright 1 Test grün, pytest 1 Test grün (2026-12-17)
 - [x] Alle Images offline installierbar dokumentiert (infra/README.md; Ablauf nicht praktisch geprüft)
 
