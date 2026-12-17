@@ -69,3 +69,8 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Entscheidung:** Anmeldung mit AD-Benutzername und Passwort über Keycloak. Kerberos-SSO wird später mit der IT geklärt und kann in Keycloak nachgerüstet werden.
 - **Folgen:** F-005 bleibt teilweise offen, blockiert T-002 aber nicht mehr.
 - **Quelle:** Nutzerantwort („Weiß ich nicht"), Vorgehen nach Vorschlag von Claude.
+
+## E-015 · 2026-12-17 · Annahme – Versionen und Gerüst-Details aus T-001
+- **Annahme:** Python 3.12, Node 22, PostgreSQL 16 (`pgvector/pgvector:pg16`), Keycloak 26.0, nginx 1.27; Frontend mit Vite und `vite-plugin-pwa`. Versionen sind gewählt, nicht gegen die Vorgaben der Behörden-IT geprüft.
+- **Folgen:** `docker compose up` und `pytest` sind noch nicht ausgeführt, weil auf dem Entwicklungsrechner Docker und Python fehlen (siehe Protokoll T-001). Offline-Anleitung: `infra/README.md`.
+- **Quelle:** Umsetzung T-001, nicht vom Nutzer bestätigt.

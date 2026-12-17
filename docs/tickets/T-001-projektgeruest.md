@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | in Arbeit |
+| Status | Review |
 | Phase | MVP |
 | Userstory | – |
 | Abhängig von | – |
@@ -14,13 +14,21 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 
 ## Akzeptanzkriterien
 - [x] Tech-Stack bestätigt (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose
-- [ ] Repo-Struktur backend/ frontend/ infra/
+- [x] Repo-Struktur backend/ frontend/ infra/
 - [ ] Docker Compose startet alle Dienste lokal
 - [ ] Testkommandos laufen (pytest, Playwright)
-- [ ] Alle Images offline installierbar dokumentiert
+- [x] Alle Images offline installierbar dokumentiert (infra/README.md; Ablauf nicht praktisch geprüft)
 
 ## Hinweise für die Session
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (–), passende Einträge in `docs/wissen/`.
 
 ## Übergabe und Protokoll
-_noch leer_
+**2026-12-17, Session T-001**
+
+Gebaut: `backend/` (FastAPI, `GET /api/health`, pytest-Test, Dockerfile), `frontend/` (React + Vite, PWA-Manifest und Service Worker über vite-plugin-pwa, leere Startseite, Playwright-Test, nginx-Dockerfile), `infra/` (docker-compose.yml mit pgvector/pgvector:pg16, Keycloak 26 mit eigener Postgres-DB, Backend, Frontend; `.env.example` nur Platzhalter; `infra/README.md` mit Start, Tests und Offline-Anleitung).
+
+**Geprüft:** Frontend `npm install`, `npm run build` (PWA wird erzeugt) und `npm run test:e2e` (Playwright, 1 Test grün).
+
+**Nicht geprüft (Umgebung):** Auf diesem Rechner fehlen Docker und Python. Daher sind `docker compose up` und `pytest` nicht gelaufen, die zwei Kriterien bleiben offen. Das Backend-Gerüst ist nur gelesen, nicht ausgeführt.
+
+**Nächste Schritte für den Nutzer:** Auf einem Rechner mit Docker und Python 3.12 `infra/README.md` durchgehen (`docker compose up --build`, `pytest`). Danach Kriterien abhaken. Offene Kleinigkeiten: PWA-Icons fehlen (leeres `icons`-Array), Keycloak läuft noch im `start-dev`-Modus (T-002), Image-Versionen sind Annahmen und im Zielnetz zu prüfen.
