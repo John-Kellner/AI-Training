@@ -25,3 +25,7 @@ Format: `N-NNN · Datum · Quelle` mit Erkenntnis und Konsequenz fürs Produkt.
 ## N-006 · 2026-12-17 · Vision 2 – Dokumentation
 - **Erkenntnis:** Dokumentation soll im Hintergrund automatisch entstehen, der Pilot bestätigt nur.
 - **Konsequenz:** Protokoll wird vorbefüllt, nach Bestätigung gesperrt, Korrektur nur als Nachtrag (US-8).
+
+## N-007 · 2026-12-17 · Technische Prüfung – Entwicklungsrechner ohne Container
+- **Erkenntnis:** Der Entwicklungsrechner ist selbst eine virtuelle Maschine (QEMU) ohne durchgereichte Hardware-Virtualisierung (keine VM-Monitor-Erweiterungen, kein SLAT). WSL2 und damit Podman (und Docker Desktop) können dort nicht starten (`HCS_E_SERVICE_NOT_AVAILABLE`).
+- **Konsequenz:** Container laufen nicht auf diesem Rechner. Sie brauchen einen Linux-Entwicklungsserver oder aktivierte geschachtelte Virtualisierung beim Host. Python und Node laufen lokal. Die gescheiterte Podman-VM ist wieder entfernt (ca. 1 GB).

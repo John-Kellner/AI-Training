@@ -23,6 +23,10 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (–), passende Einträge in `docs/wissen/`.
 
 ## Übergabe und Protokoll
+**2026-12-17, Podman-Versuch (Hauptsession)**
+
+WSL2 (ohne Distribution), Podman 5.8.10 (CLI) und `podman-compose` (in `.tools/`) installiert. Nach Neustart scheitert `podman machine init`: Der Rechner ist eine QEMU-VM ohne geschachtelte Virtualisierung (N-007). Halb angelegte VM und ca. 1 GB Image-Reste wieder entfernt. Das Compose-Kriterium bleibt offen, bis F-012 geklärt ist.
+
 **2026-12-17, Nachprüfung (Hauptsession)**
 
 Python 3.12.10 per winget installiert (python.org, Benutzer-Installation). Im Backend `.venv` angelegt, `pip install -e ".[dev]"`, `pytest -v`: **1 passed**. Hinweis: Starlette meldet eine Deprecation-Warnung (`httpx` im TestClient), harmlos, später bereinigen. Docker fehlt weiterhin, daher bleibt „Docker Compose startet alle Dienste" offen.
