@@ -1,23 +1,65 @@
-# infra – Container-Umgebung (Podman, Docker-kompatibel)
+# infra – Entwicklungsumgebung (modular)
 
-Lokale Umgebung: PostgreSQL + pgvector, Keycloak (mit eigener DB), Backend, Frontend. Keine Cloud-Dienste, keine Telemetrie (E-002).
-Container-Laufzeit ist **Podman** (E-017). Die Compose-Datei funktioniert auch mit Docker. Alle Image-Namen sind voll qualifiziert (`docker.io/...`, `quay.io/...`), damit Podman ohne Rückfrage zieht.
+Keine Cloud-Dienste, keine Telemetrie (E-002). **Standard für alle Entwickler: WSL2 + Podman** (E-017). Die Compose-Datei funktioniert auch mit Docker. Image-Namen sind voll qualifiziert (`docker.io/...`, `quay.io/...`), damit Podman ohne Rückfrage zieht.
 
-## Einmalige Einrichtung (Windows-Entwicklungsrechner)
+**Modular (E-019):** Nicht jede Entwickler-VM hat die Ressourcen für alles. Jeder startet nur die Bausteine, die er für sein Ticket braucht. Für schwache Rechner oder Rechner ohne Virtualisierung gibt es eine leichte Variante ohne Container (portables PostgreSQL, E-018).
+
+## Bausteine und Ressourcenbedarf
+> Richtwerte (Schätzung, nicht gemessen). Bitte mit echten Messwerten ergänzen.
+
+| Baustein | Wie starten | RAM (ca.) | Platte (ca.) | Gebraucht für |
+|---|---|---|---|---|
+| Podman-VM (WSL2) | `podman machine start` | 2 GB (Podman-Standard, anpassbar mit `podman machine init --memory`) | 1 GB Image + Container-Daten | alle Container |
+| `db` PostgreSQL 16 + pgvector | `podman-compose up -d db` | 150–300 MB | 400 MB Image | Backend, T-003, T-004 … |
+| `keycloak` + `keycloak-db` | `podman-compose --profile auth up -d` | 0,8–1,5 GB (Java) | 600 MB Images | nur Login (T-002 und später) |
+| `backend` als Container | `podman-compose up -d db backend` | 100–200 MB | 300 MB Image | Integrationstests, Compose-Test |
+| `frontend` als Container | `podman-compose up -d` | 20 MB im Betrieb, Build bis 1 GB | 200 MB Images | Compose-Test, PWA-Test |
+| Backend nativ (Python 3.12) | `uvicorn app.main:app --reload` in `backend/` | 100 MB | 150 MB `.venv` | Backend-Entwicklung |
+| Frontend nativ (Node 22) | `npm run dev` in `frontend/` | 300 MB | 400 MB `node_modules` | UI-Entwicklung (T-017 usw.) |
+| **Leicht:** portables PostgreSQL 16 | `infra\dev-db.ps1 start` | 50–150 MB | 130 MB | Rechner ohne Container (N-007) |
+
+## Typische Kombinationen
+| Wer / was | Starten | Ressourcen gesamt (ca.) |
+|---|---|---|
+| UI-Arbeit, kein Backend nötig | Frontend nativ | 0,3 GB |
+| Backend-Arbeit (Standard) | Podman-VM mit `db`, Backend nativ | 2,3 GB |
+| Backend-Arbeit, schwacher Rechner | portables PostgreSQL, Backend nativ | 0,3 GB |
+| Login / Rollen (T-002) | `db` + Profil `auth`, Backend nativ | 3,5 GB |
+| Gesamttest wie im Betrieb | `podman-compose --profile auth up -d --build` | 4 GB |
+
+Wichtig: Container-`db` und portables PostgreSQL nutzen beide Port 5432. Es darf immer nur eine der beiden laufen.
+
+## Einrichtung Standard: WSL2 + Podman (Windows)
 Möglichst wenig systemweit installieren:
-1. WSL2 ohne Distribution: `wsl --install --no-distribution` (Administrator, danach Neustart)
+1. WSL2 ohne Distribution: `wsl --install --no-distribution` (Administrator, danach Neustart). Voraussetzung: Hardware-Virtualisierung, bei einer VM also geschachtelte Virtualisierung. Ohne sie die leichte Variante nutzen.
 2. Podman-Kommandozeile ohne Desktop-App: `winget install --id RedHat.Podman --exact`
-3. Podman-VM anlegen und starten: `podman machine init` und `podman machine start`
+3. Podman-VM anlegen und starten: `podman machine init` (bei wenig RAM z. B. `--memory 1536`) und `podman machine start`
 4. Compose-Werkzeug **projektlokal** im Repo-Wurzelordner (Ordner `.tools/`, von Git ignoriert):
    ```powershell
    py -3.12 -m venv .tools   # oder voller Pfad zu python.exe
    .tools\Scripts\python.exe -m pip install podman-compose
    ```
+5. `copy infra\.env.example infra\.env` und Platzhalter ersetzen.
 
 Rückbau: `podman machine rm`, `winget uninstall RedHat.Podman`, Ordner `.tools/` löschen.
 
-## Entwicklung ohne Container: portables PostgreSQL (E-018)
-Auf dem aktuellen Entwicklungsrechner laufen keine Container (VM ohne geschachtelte Virtualisierung, N-007). Für Backend-Entwicklung und Tests gibt es deshalb eine portable Datenbank im Projekt, ohne Windows-Dienst.
+## Container starten und stoppen
+Im Ordner `infra/`:
+```powershell
+..\.tools\Scripts\podman-compose.exe up -d db                       # nur Datenbank
+..\.tools\Scripts\podman-compose.exe up -d --build                  # db, backend, frontend
+..\.tools\Scripts\podman-compose.exe --profile auth up -d --build   # alles inkl. Keycloak
+..\.tools\Scripts\podman-compose.exe ps
+..\.tools\Scripts\podman-compose.exe down
+```
+Mit Docker statt Podman: `docker compose ...` mit denselben Argumenten.
+
+- Frontend: http://localhost:3000 · Backend-Health: http://localhost:8000/api/health · Keycloak: http://localhost:8080 · Datenbank: `localhost:5432` (nur lokal)
+
+Keycloak läuft hier im Entwicklungsmodus (`start-dev`). Realm, AD-Anbindung und Produktivbetrieb folgen in T-002.
+
+## Leichte Variante ohne Container: portables PostgreSQL (E-018)
+Für Rechner ohne Virtualisierung (z. B. VM ohne geschachtelte Virtualisierung, N-007) oder mit wenig RAM. Kein Windows-Dienst, kein pgvector (erst Phase 2).
 
 Einmalig einrichten (Rechner mit Internet):
 1. Offizielle Windows-Binaries laden: `postgresql-16.16-1-windows-x64-binaries.zip` von EnterpriseDB (verlinkt auf postgresql.org).
@@ -34,26 +76,18 @@ powershell -ExecutionPolicy Bypass -File infra\dev-db.ps1 stop
 ```
 Hinweis: Wird `start` in einem Terminalfenster ausgeführt, hängt der Server an diesem Fenster. Fenster erst nach `stop` schließen.
 
-Kein pgvector (wird erst in Phase 2 gebraucht). Rückbau: `stop`, dann `.tools/pgsql`, `.tools/pgdata` und `.tools/pgdata.log` löschen.
+Rückbau: `stop`, dann `.tools/pgsql`, `.tools/pgdata` und `.tools/pgdata.log` löschen.
 
-## Start mit Containern
+## Backend und Frontend nativ
 ```powershell
-cd infra
-copy .env.example .env   # Platzhalter durch lokale Werte ersetzen
-..\.tools\Scripts\podman-compose.exe up --build -d
-..\.tools\Scripts\podman-compose.exe ps
-..\.tools\Scripts\podman-compose.exe down
+cd backend; python -m venv .venv; .venv\Scripts\activate; pip install -e ".[dev]"; uvicorn app.main:app --reload
+cd frontend; npm ci; npm run dev
 ```
-Mit Docker statt Podman: `docker compose up --build`.
-
-- Frontend: http://localhost:3000 · Backend-Health: http://localhost:8000/api/health · Keycloak: http://localhost:8080
-
-Keycloak läuft hier im Entwicklungsmodus (`start-dev`). Realm, AD-Anbindung und Produktivbetrieb folgen in T-002.
 
 ## Tests
 ```powershell
-cd backend; python -m venv .venv; .venv\Scripts\activate; pip install -e ".[dev]"; pytest
-cd frontend; npm ci; npx playwright install chromium; npm run test:e2e
+cd backend; .venv\Scripts\activate; pytest
+cd frontend; npx playwright install chromium; npm run test:e2e
 ```
 
 ## Offline-Installation (Behördennetz ohne Internet)
@@ -75,8 +109,9 @@ Die Namen der selbst gebauten Images zeigt `podman images`. Im Zielnetz: `podman
 - npm: `npm ci` auf dem Internet-Rechner, `node_modules` bzw. den npm-Cache (`npm config get cache`) mitnehmen; im Zielnetz `npm ci --offline`.
 - Playwright-Browser: Ordner `%LOCALAPPDATA%\ms-playwright` mitnehmen.
 - Basis-Images für den Build (`docker.io/library/python:3.12-slim`, `docker.io/library/node:22-alpine`, `docker.io/library/nginx:1.27-alpine`) ebenfalls mit `podman save` sichern.
+- Portables PostgreSQL: die ZIP von oben mitnehmen.
 
 Empfohlen für den Betrieb: Images vor Ort fertig bauen und nur die fertigen Images ins Zielnetz bringen.
 
 ## Prüfstand
-Siehe Protokoll in `docs/tickets/T-001-projektgeruest.md`.
+Siehe Protokoll in `docs/tickets/T-001-projektgeruest.md`. Die modulare Compose-Datei ist nur als YAML geprüft. Ein echter Start mit Podman steht aus (F-012).

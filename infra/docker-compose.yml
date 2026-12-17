@@ -1,4 +1,9 @@
 # Lokale Entwicklungsumgebung. Alles On-Premise, keine externen Dienste.
+# Modular (E-019): Jeder startet nur die Bausteine, die er braucht. Siehe infra/README.md.
+#   up -d db                      nur Datenbank (Backend/Frontend laufen nativ)
+#   up -d db backend              Datenbank + Backend
+#   up -d                         Datenbank + Backend + Frontend (ohne Keycloak)
+#   --profile auth up -d          zusätzlich Keycloak mit eigener Datenbank (ab T-002)
 name: einsatzplaner
 services:
   db:
@@ -13,9 +18,13 @@ services:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       retries: 10
+    ports:
+      # nur lokal erreichbar, damit ein nativ gestartetes Backend die DB nutzen kann
+      - "127.0.0.1:5432:5432"
 
   keycloak-db:
     image: docker.io/library/postgres:16-alpine
+    profiles: ["auth"]
     environment:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
@@ -25,6 +34,7 @@ services:
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
+    profiles: ["auth"]
     command: start-dev
     environment:
       KC_DB: postgres

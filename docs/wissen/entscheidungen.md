@@ -91,3 +91,9 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Entscheidung:** Solange auf dem Entwicklungsrechner keine Container laufen (N-007), wird PostgreSQL 16.16 portabel genutzt: offizielle Windows-Binaries von EnterpriseDB (Link von postgresql.org) in `.tools/pgsql`, Daten in `.tools/pgdata`, ohne Windows-Dienst. Bedienung über `infra/dev-db.ps1` (init, start, status, psql, stop).
 - **Folgen:** Nur auf `localhost`, Anmeldung mit scram-sha-256, Zugangsdaten aus `infra/.env` (sonst Platzhalter aus `.env.example`). Kein pgvector (erst Phase 2). Rückbau: stoppen und `.tools/pgsql` sowie `.tools/pgdata` löschen. Betrieb und Compose-Test bleiben bei Containern (E-017, F-012).
 - **Quelle:** Nutzerantwort („PostgreSQL portabel").
+- **Geltungsbereich (präzisiert durch E-019):** Gilt nur für schwache Rechner bzw. Rechner ohne Virtualisierung wie den des Nutzers (N-007). Standard für Kollegen ist WSL2 + Podman.
+
+## E-019 · 2026-12-17 · gültig – Modulare Entwicklungsumgebung, Podman als Standard
+- **Entscheidung:** Standard für alle Entwickler ist WSL2 + Podman (E-017). Die Entwicklungsumgebung ist modular: Jeder startet nur die Bausteine, die er braucht (z. B. nur Datenbank, Backend nativ, Frontend ohne Keycloak). Keycloak liegt im Compose-Profil `auth`, die Datenbank ist auf `127.0.0.1:5432` erreichbar. Für schwache Rechner gibt es die leichte Variante mit portablem PostgreSQL (E-018).
+- **Folgen:** `infra/README.md` listet Bausteine mit Ressourcenbedarf (Richtwerte, nicht gemessen) und typische Kombinationen. Container-`db` und portables PostgreSQL nie gleichzeitig (beide Port 5432). Der modulare Compose-Start ist noch nicht praktisch geprüft (F-012).
+- **Quelle:** Nutzervorgabe, aus einer Nebensession weitergeleitet: Kollegen arbeiten am Repo, „aber nicht jeder hat in seiner VM die Ressourcen für alles".
