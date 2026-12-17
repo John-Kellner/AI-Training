@@ -16,13 +16,17 @@ Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 - [x] Tech-Stack bestätigt (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose
 - [x] Repo-Struktur backend/ frontend/ infra/
 - [ ] Docker Compose startet alle Dienste lokal
-- [ ] Testkommandos laufen (pytest, Playwright)
+- [x] Testkommandos laufen (pytest, Playwright): Playwright 1 Test grün, pytest 1 Test grün (2026-12-17)
 - [x] Alle Images offline installierbar dokumentiert (infra/README.md; Ablauf nicht praktisch geprüft)
 
 ## Hinweise für die Session
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (–), passende Einträge in `docs/wissen/`.
 
 ## Übergabe und Protokoll
+**2026-12-17, Nachprüfung (Hauptsession)**
+
+Python 3.12.10 per winget installiert (python.org, Benutzer-Installation). Im Backend `.venv` angelegt, `pip install -e ".[dev]"`, `pytest -v`: **1 passed**. Hinweis: Starlette meldet eine Deprecation-Warnung (`httpx` im TestClient), harmlos, später bereinigen. Docker fehlt weiterhin, daher bleibt „Docker Compose startet alle Dienste" offen.
+
 **2026-12-17, Session T-001**
 
 Gebaut: `backend/` (FastAPI, `GET /api/health`, pytest-Test, Dockerfile), `frontend/` (React + Vite, PWA-Manifest und Service Worker über vite-plugin-pwa, leere Startseite, Playwright-Test, nginx-Dockerfile), `infra/` (docker-compose.yml mit pgvector/pgvector:pg16, Keycloak 26 mit eigener Postgres-DB, Backend, Frontend; `.env.example` nur Platzhalter; `infra/README.md` mit Start, Tests und Offline-Anleitung).
