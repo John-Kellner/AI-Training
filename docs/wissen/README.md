@@ -9,7 +9,7 @@ Gemeinsames „Board" für Entwickler und Agents. Hier steht, was wir über Nutz
 | [offene-fragen.md](offene-fragen.md) | Ungeklärtes, das Entscheidungen blockiert |
 
 ## Statusübersicht (Stand 2026-12-17)
-- Entscheidungen: 10 gültig
+- Entscheidungen: 14 gültig
 - Nutzererkenntnisse: 6
-- Offene Fragen: 10 (1 beantwortet)
+- Offene Fragen: 11 (4 beantwortet, 1 teilweise)
 - Tickets: siehe [../tickets/README.md](../tickets/README.md)

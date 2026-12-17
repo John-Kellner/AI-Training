@@ -2,11 +2,11 @@
 
 | Feld | Wert |
 |---|---|
-| Status | blockiert |
+| Status | offen |
 | Phase | MVP |
 | Userstory | US-13 |
 | Abhängig von | T-004 |
-| Blockiert durch | F-001, F-002 |
+| Blockiert durch | – |
 | Session | – |
 
 ## Ziel
@@ -21,6 +21,7 @@ Wetter- und Geozonenanbieter lassen sich ohne Codeänderung wechseln.
 
 ## Hinweise für die Session
 Vor dem Start lesen: `AGENTS.md`, `docs/tickets/README.md` (Session-Regeln), `docs/04-vision-einsatzplaner-userstories.md` (US-13), passende Einträge in `docs/wissen/`.
+Relevante Entscheidungen: E-011 (nur über Behörden-Proxy, Proxy konfigurierbar), E-012 (DWD für Wetter, DFS/dipul für Geozonen; Nutzungsbedingungen prüfen).
 
 ## Übergabe und Protokoll
 _noch leer_

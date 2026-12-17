@@ -17,12 +17,12 @@ Ticketsystem im Repo. Jedes Ticket ist eine Markdown-Datei `T-NNN-*.md`. Gepfleg
 | ID | Titel | Userstory | Abhängig von | Blocker | Status |
 |---|---|---|---|---|---|
 | [T-001](T-001-projektgeruest.md) | Projektgerüst und Entwicklungsumgebung | – | – | – | in Arbeit |
-| [T-002](T-002-login-ad-rollen.md) | Anmeldung über Active Directory und Rollen | US-10 | T-001 | F-004, F-005 | blockiert |
+| [T-002](T-002-login-ad-rollen.md) | Anmeldung über Active Directory und Rollen | US-10 | T-001 | – | offen |
 | [T-003](T-003-audit-log.md) | Audit-Log (nicht änderbar) | US-11 | T-001 | – | offen |
 | [T-004](T-004-datenmodell.md) | Datenmodell und Migrationen | – | T-001 | F-003 | blockiert |
 | [T-005](T-005-wartung-sperre.md) | Wartungsintervalle und automatische Sperre | US-6 | T-003, T-004 | F-003 | blockiert |
 | [T-006](T-006-wartung-dokumentation.md) | Wartungsdokumentation mit Checkliste, Foto und Unterschrift | US-7 | T-005 | – | offen |
-| [T-007](T-007-datenquellen.md) | Konfigurierbare Datenquellen für Wetter und Geozonen | US-13 | T-004 | F-001, F-002 | blockiert |
+| [T-007](T-007-datenquellen.md) | Konfigurierbare Datenquellen für Wetter und Geozonen | US-13 | T-004 | – | offen |
 | [T-008](T-008-csv-import.md) | CSV-Import mit Spalten-Mapping | US-12 | T-003, T-004 | – | offen |
 | [T-009](T-009-flugbarkeits-check.md) | Flugbarkeits-Check mit Ampel | US-1 | T-005, T-007 | – | offen |
 | [T-010](T-010-flugfenster.md) | Beste Flugfenster der nächsten Tage | US-2 | T-009 | – | offen |

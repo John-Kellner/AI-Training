@@ -50,3 +50,22 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Entscheidung:** Backend FastAPI (Python), PostgreSQL mit pgvector, Frontend React als responsive PWA, Keycloak für Login (AD-Anbindung), Docker Compose für den Betrieb. Tests mit pytest und Playwright.
 - **Folgen:** T-001 ist nicht mehr blockiert. Beantwortet F-010. Alle Container-Images müssen offline installierbar sein (E-002).
 - **Quelle:** Nutzerantwort („Stack passt") auf den Vorschlag von Claude.
+
+## E-011 · 2026-12-17 · gültig – Internetzugang nur über Behörden-Proxy
+- **Entscheidung:** Der Server ruft externe Datenquellen nur über den Proxy der Behörde auf freigegebene Adressen ab.
+- **Folgen:** Proxy-Einstellungen konfigurierbar (z. B. `HTTPS_PROXY`), Zieladressen für die Freigabe dokumentieren. Bei Ausfall der Quelle nie „grün" anzeigen. Beantwortet F-001.
+- **Quelle:** Nutzerantwort (Empfehlung von Claude gewählt).
+
+## E-012 · 2026-12-17 · gültig – Datenquellen: DWD (Wetter) und DFS/dipul (Geozonen)
+- **Folgen:** T-007 baut je einen Adapter. Nutzungsbedingungen und Abrufwege der Dienste sind in T-007 zu prüfen (nicht verifiziert). Beantwortet F-002.
+- **Quelle:** Nutzerantwort (Empfehlung von Claude gewählt).
+
+## E-013 · 2026-12-17 · gültig – AD-Gruppen nach Vorschlag, konfigurierbar
+- **Entscheidung:** `UAV-Pilot`, `UAV-Einsatzplaner`, `UAV-Wartung`, `UAV-Admin`, `UAV-Auditor`. Das Mapping Gruppe → Rolle ist konfigurierbar, damit die IT die Namen ändern kann.
+- **Folgen:** Beantwortet F-004.
+- **Quelle:** Nutzerantwort („Vorschlag übernehmen").
+
+## E-014 · 2026-12-17 · gültig – Start mit normalem AD-Login, Kerberos-SSO später
+- **Entscheidung:** Anmeldung mit AD-Benutzername und Passwort über Keycloak. Kerberos-SSO wird später mit der IT geklärt und kann in Keycloak nachgerüstet werden.
+- **Folgen:** F-005 bleibt teilweise offen, blockiert T-002 aber nicht mehr.
+- **Quelle:** Nutzerantwort („Weiß ich nicht"), Vorgehen nach Vorschlag von Claude.
