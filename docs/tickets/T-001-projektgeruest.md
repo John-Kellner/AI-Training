@@ -2,18 +2,18 @@
 
 | Feld | Wert |
 |---|---|
-| Status | blockiert |
+| Status | offen |
 | Phase | MVP |
 | Userstory | – |
 | Abhängig von | – |
-| Blockiert durch | F-010 |
+| Blockiert durch | – |
 | Session | – |
 
 ## Ziel
 Lauffähiges Grundgerüst, auf dem alle weiteren Tickets aufbauen.
 
 ## Akzeptanzkriterien
-- [ ] Tech-Stack bestätigt und als Entscheidung E-009 im Board festgehalten (Vorschlag: FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak)
+- [x] Tech-Stack bestätigt (E-010): FastAPI, PostgreSQL mit pgvector, React-PWA, Keycloak, Docker Compose
 - [ ] Repo-Struktur backend/ frontend/ infra/
 - [ ] Docker Compose startet alle Dienste lokal
 - [ ] Testkommandos laufen (pytest, Playwright)

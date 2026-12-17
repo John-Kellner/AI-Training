@@ -45,3 +45,8 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Folgen:** Später Übertragung auf Issues eines Git-Servers möglich, sobald es einen Remote gibt.
 - **Quelle:** Nutzerantwort („Tickets im Repo mit Session pro Ticket").
 
+
+## E-010 · 2026-12-17 · gültig – Tech-Stack bestätigt
+- **Entscheidung:** Backend FastAPI (Python), PostgreSQL mit pgvector, Frontend React als responsive PWA, Keycloak für Login (AD-Anbindung), Docker Compose für den Betrieb. Tests mit pytest und Playwright.
+- **Folgen:** T-001 ist nicht mehr blockiert. Beantwortet F-010. Alle Container-Images müssen offline installierbar sein (E-002).
+- **Quelle:** Nutzerantwort („Stack passt") auf den Vorschlag von Claude.
