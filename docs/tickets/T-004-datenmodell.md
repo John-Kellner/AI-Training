@@ -2,12 +2,12 @@
 
 | Feld | Wert |
 |---|---|
-| Status | offen |
+| Status | in Arbeit |
 | Phase | MVP |
 | Userstory | – |
 | Abhängig von | T-001 |
 | Blockiert durch | – |
-| Session | – |
+| Session | 2026-12-17, Claude (Nebensession T-004) |
 
 ## Ziel
 Fachliches Datenmodell mit Migrationen und erfundenen Seed-Daten.
