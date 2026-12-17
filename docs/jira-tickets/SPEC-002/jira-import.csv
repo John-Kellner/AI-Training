@@ -1,0 +1,134 @@
+﻿Issue ID,Parent,Issue Type,Summary,Description,Assignee,Priority,Story Points,Component,Sprint,Labels,Labels,Labels,Labels
+1,,Epic,SPEC-002: Prototyp v4 – Erweiterungen,Epic zur Spezifikation SPEC-002_prototyp-v4-erweiterungen.md,,Medium,,,,spec-002,,,
+2,1,Story,US-001 Einsatz auf echter Karte mit Geozonen planen,"Als *Fernpilotin* möchte ich *Route und Einsatzfläche auf einer echten Karte mit eingeblendeten Geozonen planen*, damit *die Planung der tatsächlichen Lage im Gelände entspricht*.
+
+h3. Akzeptanzkriterien
+# Gegeben die Einsatzplanung ist geöffnet, wenn die Karte lädt, dann erscheinen innerhalb von 3 Sekunden OpenStreetMap-Kacheln mit dem Hinweis „© OpenStreetMap-Mitwirkende“.
+# Gegeben das Geozonen-Overlay ist eingeschaltet, wenn ich in ein Gebiet mit Kontrollzone zoome, dann ist die Zone farbig markiert (Kontrast ≥ 3:1 zur Karte) und mit Zonentyp und Namen in der Legende benannt.
+# Gegeben eine gezeichnete Route, wenn ich speichere und neu lade, dann liegen alle Punkte mit denselben WGS84-Koordinaten (6 Nachkommastellen) wieder auf der Karte.
+# Gegeben ich bediene nur mit der Tastatur, wenn ich die Karte verschiebe und Punkte setze, dann gelingt das mit Pfeiltasten (Verschieben), +/− (Zoom) und Enter (Punkt setzen) ohne Maus, mit Fokusrahmen ≥ 2 px.
+
+h3. Hinweise
+Baut auf SPEC-001 US-001 auf. Kartenkacheln für Offline-Betrieb siehe US-003.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-001)_",mock-acc-0004,High,8,frontend,Sprint 1,spec-002,karte,geozonen,
+3,2,Subtask,"US-001 · OpenStreetMap-Karte mit Zoom, Verschieben und Zeichenwerkzeug",Teilaufgabe zu US-001 Einsatz auf echter Karte mit Geozonen planen,mock-acc-0004,High,3,frontend,Sprint 1,spec-002,karte,geozonen,
+4,2,Subtask,US-001 · Geozonen-Overlay mit Legende und Ein-/Ausblenden,Teilaufgabe zu US-001 Einsatz auf echter Karte mit Geozonen planen,mock-acc-0003,High,3,daten,Sprint 1,spec-002,karte,geozonen,
+5,2,Subtask,US-001 · Route/Fläche als WGS84-Koordinaten speichern,Teilaufgabe zu US-001 Einsatz auf echter Karte mit Geozonen planen,mock-acc-0002,High,2,backend,Sprint 1,spec-002,karte,geozonen,
+6,1,Story,US-002 Live-Wetter vom DWD in die Prüfung übernehmen,"Als *Fernpilot* möchte ich *echte aktuelle Wetterwerte des DWD für Ort und Startzeit meines Einsatzes sehen*, damit *die Wetterprüfung auf realen statt simulierten Daten beruht*.
+
+h3. Akzeptanzkriterien
+# Gegeben ein Einsatz mit Ort und Startzeit, wenn die Wetterprüfung läuft, dann werden Wind, Böen, Sicht und Niederschlag der nächsten DWD-Station live geladen und mit Zeitstempel (nicht älter als 60 Minuten) und Quelle „DWD“ angezeigt.
+# Gegeben die DWD-Schnittstelle antwortet nicht innerhalb von 5 Sekunden, wenn die Prüfung läuft, dann werden die zuletzt geladenen Werte mit Alter und deutlicher Warnung angezeigt.
+# Gegeben es liegen keine Werte vor, wenn die Prüfung läuft, dann wird kein Ergebnis „fliegbar“ angezeigt.
+
+h3. Hinweise
+Offene Frage der Spec: zulässiger Zugriffsweg im Dienstnetz (direkt oder Proxy).
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-002)_",mock-acc-0002,Highest,5,schnittstellen,Sprint 1,spec-002,wetter,dwd,
+7,6,Subtask,US-002 · DWD-Daten über offene Schnittstelle (z. B. Bright Sky) abrufen,Teilaufgabe zu US-002 Live-Wetter vom DWD in die Prüfung übernehmen,mock-acc-0002,Highest,3,schnittstellen,Sprint 1,spec-002,wetter,dwd,
+8,6,Subtask,US-002 · Anzeige Zeitstempel/Quelle und Rückfall mit Warnhinweis,Teilaufgabe zu US-002 Live-Wetter vom DWD in die Prüfung übernehmen,mock-acc-0001,Highest,2,frontend,Sprint 1,spec-002,wetter,dwd,
+9,1,Story,US-003 Prototyp als App installieren und offline öffnen,"Als *Fernpilotin* möchte ich *die Plattform auf meinem Tablet installieren und ohne Netz öffnen*, damit *ich auch in Funklöchern im Feld arbeiten kann*.
+
+h3. Akzeptanzkriterien
+# Gegeben Chrome oder Edge ab Version 120 auf Android bzw. Safari ab iOS 17, wenn ich „App installieren“ wähle, dann erscheint die Plattform mit eigenem Symbol auf dem Startbildschirm.
+# Gegeben die App wurde einmal online geöffnet, wenn ich sie im Flugmodus starte, dann lädt sie vollständig und zeigt den Hinweis „offline“.
+# Gegeben ich habe für einen Einsatz „Karte offline speichern“ gewählt, wenn ich offline die Planung öffne, dann ist der Kartenausschnitt des Einsatzgebiets sichtbar.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-003)_",mock-acc-0001,High,5,frontend,Sprint 2,spec-002,pwa,offline,
+10,9,Subtask,US-003 · Web-App-Manifest und Service Worker für die App-Shell,Teilaufgabe zu US-003 Prototyp als App installieren und offline öffnen,mock-acc-0001,High,3,frontend,Sprint 2,spec-002,pwa,offline,
+11,9,Subtask,US-003 · Kartenkacheln des Einsatzgebiets vorab speichern,Teilaufgabe zu US-003 Prototyp als App installieren und offline öffnen,mock-acc-0003,High,2,daten,Sprint 2,spec-002,pwa,offline,
+12,1,Story,US-004 Offline-Änderungen abgleichen und Konflikte zeigen,"Als *Fernpilot* möchte ich *offline erfasste Änderungen automatisch abgleichen lassen, sobald wieder Netz da ist*, damit *keine Eingabe aus dem Feld verloren geht*.
+
+h3. Akzeptanzkriterien
+# Gegeben ich habe offline eine Checkliste abgehakt, wenn die Verbindung zurückkommt, dann wird die Änderung innerhalb von 30 Sekunden ohne mein Zutun übertragen und die Anzeige „3 Änderungen ausstehend“ geht auf 0.
+# Gegeben derselbe Einsatz wurde online von jemand anderem geändert, wenn mein Abgleich läuft, dann wird ein Konflikt mit beiden Ständen angezeigt und nichts still überschrieben.
+# Gegeben ein Abgleich, wenn er abgeschlossen ist, dann stehen alle übertragenen Änderungen mit ursprünglichem Zeitpunkt im Audit-Log.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-004)_",mock-acc-0002,High,8,backend,Sprint 2,spec-002,pwa,offline,sync
+13,12,Subtask,US-004 · Lokale Änderungswarteschlange (IndexedDB) mit Statusanzeige,Teilaufgabe zu US-004 Offline-Änderungen abgleichen und Konflikte zeigen,mock-acc-0004,High,3,frontend,Sprint 2,spec-002,pwa,offline,sync
+14,12,Subtask,US-004 · Abgleich mit Konflikterkennung je Datensatz,Teilaufgabe zu US-004 Offline-Änderungen abgleichen und Konflikte zeigen,mock-acc-0002,High,5,backend,Sprint 2,spec-002,pwa,offline,sync
+15,1,Story,US-005 Feldmodus per Sprache bedienen,"Als *Fernpilotin* möchte ich *im Feldmodus Befehle wie „Punkt erledigt“ oder „Notfall“ sprechen*, damit *ich die App mit Handschuhen bedienen kann*.
+
+h3. Akzeptanzkriterien
+# Gegeben der Feldmodus mit aktivem Mikrofon, wenn ich „Punkt erledigt“ sage, dann wird der aktuelle Checklistenpunkt abgehakt und die Aktion angesagt und angezeigt.
+# Gegeben der Feldmodus, wenn ich „Notfall“ sage, dann öffnet sich innerhalb von 1 Sekunde die Notfallprozedur.
+# Gegeben ein Befehl wird nicht erkannt, wenn ich spreche, dann erscheint „Nicht verstanden“ und es wird nichts ausgeführt.
+# Gegeben die Sprachbedienung ist aktiv, wenn ich sie nutze, dann läuft die Erkennung lokal im Browser (`processLocally`) und es werden keine Audiodaten gespeichert oder übertragen.
+# Gegeben der Browser bietet keine lokale Spracherkennung für Deutsch, wenn ich den Feldmodus öffne, dann bleibt das Mikrofon aus, ein Hinweis nennt den Grund und ein Eingabefeld „Sprachbefehl eintippen“ ersetzt die Spracheingabe.
+# Gegeben ein Test mit je 20 Ansagen pro Befehl im Freien und mit Handschuhen, wenn die Befehle gesprochen werden, dann werden mindestens 90 % richtig erkannt.
+
+h3. Hinweise
+Datenschutz: Verarbeitung nur im Browser (Rahmenbedingung der Spec).
+
+Machbarkeit (SMART-A): Die Web Speech API erkennt standardmäßig serverseitig. Lokal und offline geht es nur mit `processLocally` und einem Sprachpaket; Edge dokumentiert Deutsch (de-DE), für Chrome vorab in einem kurzen Spike prüfen. AK5 sichert den Fall ohne lokale Erkennung ab.
+
+AK5 am 17.12.2026 an die Umsetzung in v4 angepasst (Entscheidung Ben).
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-005)_",mock-acc-0001,Medium,8,frontend,Sprint 3,spec-002,feldmodus,sprache,
+16,15,Subtask,US-005 · Spracherkennung im Browser für die Befehlsliste,Teilaufgabe zu US-005 Feldmodus per Sprache bedienen,mock-acc-0001,Medium,5,frontend,Sprint 3,spec-002,feldmodus,sprache,
+17,15,Subtask,US-005 · Sichtbare/hörbare Bestätigung und Notfall-Sprung,Teilaufgabe zu US-005 Feldmodus per Sprache bedienen,mock-acc-0001,Medium,3,ux,Sprint 3,spec-002,feldmodus,sprache,
+18,1,Story,"US-006 Vor Nachweisfristen, Wartung und Wetterumschwung warnen","Als *Verantwortlicher UAV-Betrieb* möchte ich *automatisch gewarnt werden, wenn Nachweise ablaufen, Wartung fällig ist oder das Wetter vor einem Einsatz umschlägt*, damit *nichts Sicherheitsrelevantes übersehen wird*.
+
+h3. Akzeptanzkriterien
+# Gegeben ein Pilotennachweis läuft in 30 Tagen ab, wenn die laufende Prüfung (mindestens täglich bis 06:00 Uhr) läuft, dann erhalten Pilot und Verantwortlicher eine Benachrichtigung; dasselbe erneut 7 Tage vorher.
+# Gegeben ein UAV erreicht sein Wartungsintervall in Betriebsstunden, wenn die Prüfung läuft, dann erhält die Technik am selben Tag 1 Benachrichtigung mit UAV und erreichtem Intervall (z. B. „50-h-Intervall erreicht“).
+# Gegeben ein Einsatz beginnt in höchstens 2 Stunden, wenn die aktuellen Wetterwerte die UAV-Grenzen neu überschreiten, dann wird die Pilotin innerhalb von 5 Minuten nach der Datenaktualisierung gewarnt.
+# Gegeben Push ist abgeschaltet, wenn eine Warnung entsteht, dann erscheint sie trotzdem in der Benachrichtigungsliste und der Zähler erhöht sich um 1.
+
+h3. Hinweise
+Offene Frage der Spec: Push im Dienstnetz zulässig?
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-006)_",mock-acc-0003,High,8,backend,Sprint 2,spec-002,benachrichtigung,,
+19,18,Subtask,"US-006 · Regeln für Nachweisfristen, Wartung und Wetterumschwung","Teilaufgabe zu US-006 Vor Nachweisfristen, Wartung und Wetterumschwung warnen",mock-acc-0003,High,5,backend,Sprint 2,spec-002,benachrichtigung,,
+20,18,Subtask,US-006 · Benachrichtigungsliste und optionale Push-Meldung,"Teilaufgabe zu US-006 Vor Nachweisfristen, Wartung und Wetterumschwung warnen",mock-acc-0001,High,3,frontend,Sprint 2,spec-002,benachrichtigung,,
+21,1,Story,US-007 Flugbuch- und Einsatzberichte als PDF erzeugen,"Als *Prüfer* möchte ich *Flugbuch- und Einsatzberichte per Knopfdruck als PDF erhalten*, damit *ich Prüfungen ohne manuelles Zusammenstellen durchführen kann*.
+
+h3. Akzeptanzkriterien
+# Gegeben Flüge im Zeitraum 01.11.–30.11., wenn ich den Flugbuchbericht für diesen Zeitraum erzeuge, dann enthält das PDF genau diese Flüge mit Summe der Flugzeit und liegt bei bis zu 500 Flügen nach höchstens 10 Sekunden vor.
+# Gegeben ein erzeugter Bericht, wenn ich ihn öffne, dann hat jede Seite Kopfzeile, Seitenzahl „Seite x von y“ und Ersteller mit Zeitpunkt.
+# Gegeben im Zeitraum gibt es keine Flüge, wenn ich den Bericht erzeuge, dann erhalte ich einen Hinweis statt eines leeren PDF.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-007)_",mock-acc-0002,Medium,5,backend,Sprint 3,spec-002,berichte,pdf,
+22,21,Subtask,"US-007 · PDF-Erzeugung mit Kopfzeile, Seitenzahlen, Erstellungsvermerk",Teilaufgabe zu US-007 Flugbuch- und Einsatzberichte als PDF erzeugen,mock-acc-0002,Medium,3,backend,Sprint 3,spec-002,berichte,pdf,
+23,21,Subtask,US-007 · Berichtsdialog mit Zeitraum- und Typfilter,Teilaufgabe zu US-007 Flugbuch- und Einsatzberichte als PDF erzeugen,mock-acc-0004,Medium,2,frontend,Sprint 3,spec-002,berichte,pdf,
+24,1,Story,US-008 Mit Strg+K suchen und Aktionen auslösen,"Als *Verantwortlicher UAV-Betrieb* möchte ich *mit Strg+K Einsätze, UAV und Personen finden und direkt Aktionen auslösen*, damit *ich jede Ansicht und Aktion mit höchstens 3 Tastendrücken nach dem Suchbegriff erreiche*.
+
+h3. Akzeptanzkriterien
+# Gegeben eine beliebige Ansicht, wenn ich Strg+K drücke, dann öffnet sich die Palette innerhalb von 200 ms mit Fokus im Suchfeld.
+# Gegeben ich tippe „DJI“, wenn Treffer existieren, dann erscheinen passende UAV innerhalb von 300 ms, und Enter öffnet den markierten Treffer.
+# Gegeben meiner Rolle fehlt das Recht auf eine Ansicht, wenn ich suche, dann erscheinen keine Inhalte und Aktionen dieser Ansicht in den Treffern.
+# Gegeben die Palette ist offen, wenn ich Esc drücke, dann schließt sie und der Fokus liegt wieder auf genau dem Element, das vor Strg+K fokussiert war.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-008)_",mock-acc-0004,Medium,5,frontend,Sprint 2,spec-002,bedienung,tastatur,
+25,24,Subtask,US-008 · Befehlspalette mit Tastatursteuerung,Teilaufgabe zu US-008 Mit Strg+K suchen und Aktionen auslösen,mock-acc-0004,Medium,3,frontend,Sprint 2,spec-002,bedienung,tastatur,
+26,24,Subtask,US-008 · Suchindex über Einsätze/UAV/Personen mit Rechteprüfung,Teilaufgabe zu US-008 Mit Strg+K suchen und Aktionen auslösen,mock-acc-0003,Medium,2,sicherheit,Sprint 2,spec-002,bedienung,tastatur,
+27,1,Story,US-009 Aktionen rückgängig machen statt vorher nachfragen,"Als *Techniker* möchte ich *nicht sicherheitskritische Aktionen ohne Rückfrage ausführen und innerhalb von 10 Sekunden rückgängig machen können*, damit *ich pro Aktion einen Bestätigungsklick spare*.
+
+h3. Akzeptanzkriterien
+# Gegeben ich archiviere eine Lagerbuchung, wenn die Aktion ausgeführt ist, dann erscheint 10 Sekunden lang „Rückgängig“ und ein Klick stellt den alten Zustand wieder her.
+# Gegeben eine sicherheitskritische Aktion wie „UAV freigeben“, wenn ich sie auslöse, dann erscheint weiterhin eine Bestätigung vorab.
+# Gegeben ich mache eine Aktion rückgängig, wenn das geschieht, dann stehen Aktion und Rücknahme als 2 Einträge im Audit-Log.
+
+h3. Hinweise
+Liste der sicherheitskritischen Aktionen mit dem Sicherheitsbeauftragten abstimmen.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-009)_",mock-acc-0001,Medium,3,frontend,Sprint 2,spec-002,bedienung,,
+28,1,Story,US-010 Kurze Einführung je Rolle beim ersten Start,"Als *neue Fernpilotin* möchte ich *beim ersten Start eine kurze Einführung für meine Rolle sehen*, damit *ich mich ohne Schulung zurechtfinde*.
+
+h3. Akzeptanzkriterien
+# Gegeben ich melde mich zum ersten Mal an, wenn die Startseite lädt, dann startet eine Tour mit höchstens 5 Schritten zu den Ansichten meiner Rolle.
+# Gegeben die Tour läuft, wenn ich „Überspringen“ wähle, dann endet sie und startet beim nächsten Login nicht erneut.
+# Gegeben ich habe die Tour beendet, wenn ich im Hilfemenü „Einführung“ wähle, dann startet sie erneut.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-010)_",mock-acc-0001,Low,3,ux,Sprint 3,spec-002,onboarding,,
+29,1,Story,US-011 Klickbare Testaufgaben mit Zeitmessung durchführen,"Als *Usability-Testleitung* möchte ich *Testszenarien wie „Plane einen Einsatz morgen um 9 Uhr“ mit Zeitmessung ablaufen lassen*, damit *ich die Ergebnisse echter Nutzertests direkt mit den Key Results vergleichen kann*.
+
+h3. Akzeptanzkriterien
+# Gegeben der Testmodus ist aktiv, wenn ich ein Szenario starte, dann erscheint die Aufgabe und die Zeitmessung läuft ab dem Klick auf „Start“.
+# Gegeben die Testperson erfüllt das Erfolgskriterium (Einsatz morgen 09:00 gespeichert), wenn sie speichert, dann stoppt die Zeit und das Szenario gilt als gelöst.
+# Gegeben mehrere Durchläufe, wenn ich exportiere, dann enthält die CSV Szenario, Pseudonym, Dauer, Erfolg und Zielwert aus den Key Results, aber keine Namen.
+
+_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-011)_",mock-acc-0004,High,5,test,Sprint 1,spec-002,usability,okr,
+30,29,Subtask,"US-011 · Testmodus mit Szenarien, Zeitmessung und Erfolgskriterium",Teilaufgabe zu US-011 Klickbare Testaufgaben mit Zeitmessung durchführen,mock-acc-0004,High,3,test,Sprint 1,spec-002,usability,okr,
+31,29,Subtask,US-011 · Pseudonymisierter Export der Ergebnisse (CSV),Teilaufgabe zu US-011 Klickbare Testaufgaben mit Zeitmessung durchführen,mock-acc-0003,High,2,daten,Sprint 1,spec-002,usability,okr,

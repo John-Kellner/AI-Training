@@ -1,0 +1,587 @@
+[
+  {
+    "lokale_id": 1,
+    "eltern_id": null,
+    "typ": "Epic",
+    "zusammenfassung": "SPEC-002: Prototyp v4 – Erweiterungen",
+    "beschreibung": "Epic zur Spezifikation SPEC-002_prototyp-v4-erweiterungen.md",
+    "zustaendig": "",
+    "jira_account_id": "",
+    "prioritaet": "Medium",
+    "story_points": null,
+    "komponente": "",
+    "labels": [
+      "spec-002"
+    ],
+    "quelle": "SPEC-002",
+    "sprint": ""
+  },
+  {
+    "lokale_id": 2,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-001 Einsatz auf echter Karte mit Geozonen planen",
+    "beschreibung": "Als *Fernpilotin* möchte ich *Route und Einsatzfläche auf einer echten Karte mit eingeblendeten Geozonen planen*, damit *die Planung der tatsächlichen Lage im Gelände entspricht*.\n\nh3. Akzeptanzkriterien\n# Gegeben die Einsatzplanung ist geöffnet, wenn die Karte lädt, dann erscheinen innerhalb von 3 Sekunden OpenStreetMap-Kacheln mit dem Hinweis „© OpenStreetMap-Mitwirkende“.\n# Gegeben das Geozonen-Overlay ist eingeschaltet, wenn ich in ein Gebiet mit Kontrollzone zoome, dann ist die Zone farbig markiert (Kontrast ≥ 3:1 zur Karte) und mit Zonentyp und Namen in der Legende benannt.\n# Gegeben eine gezeichnete Route, wenn ich speichere und neu lade, dann liegen alle Punkte mit denselben WGS84-Koordinaten (6 Nachkommastellen) wieder auf der Karte.\n# Gegeben ich bediene nur mit der Tastatur, wenn ich die Karte verschiebe und Punkte setze, dann gelingt das mit Pfeiltasten (Verschieben), +/− (Zoom) und Enter (Punkt setzen) ohne Maus, mit Fokusrahmen ≥ 2 px.\n\nh3. Hinweise\nBaut auf SPEC-001 US-001 auf. Kartenkacheln für Offline-Betrieb siehe US-003.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-001)_",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 8,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "karte",
+      "geozonen"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 3,
+    "eltern_id": 2,
+    "typ": "Subtask",
+    "zusammenfassung": "US-001 · OpenStreetMap-Karte mit Zoom, Verschieben und Zeichenwerkzeug",
+    "beschreibung": "Teilaufgabe zu US-001 Einsatz auf echter Karte mit Geozonen planen",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "karte",
+      "geozonen"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 4,
+    "eltern_id": 2,
+    "typ": "Subtask",
+    "zusammenfassung": "US-001 · Geozonen-Overlay mit Legende und Ein-/Ausblenden",
+    "beschreibung": "Teilaufgabe zu US-001 Einsatz auf echter Karte mit Geozonen planen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "daten",
+    "labels": [
+      "spec-002",
+      "karte",
+      "geozonen"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 5,
+    "eltern_id": 2,
+    "typ": "Subtask",
+    "zusammenfassung": "US-001 · Route/Fläche als WGS84-Koordinaten speichern",
+    "beschreibung": "Teilaufgabe zu US-001 Einsatz auf echter Karte mit Geozonen planen",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "High",
+    "story_points": 2,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "karte",
+      "geozonen"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 6,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-002 Live-Wetter vom DWD in die Prüfung übernehmen",
+    "beschreibung": "Als *Fernpilot* möchte ich *echte aktuelle Wetterwerte des DWD für Ort und Startzeit meines Einsatzes sehen*, damit *die Wetterprüfung auf realen statt simulierten Daten beruht*.\n\nh3. Akzeptanzkriterien\n# Gegeben ein Einsatz mit Ort und Startzeit, wenn die Wetterprüfung läuft, dann werden Wind, Böen, Sicht und Niederschlag der nächsten DWD-Station live geladen und mit Zeitstempel (nicht älter als 60 Minuten) und Quelle „DWD“ angezeigt.\n# Gegeben die DWD-Schnittstelle antwortet nicht innerhalb von 5 Sekunden, wenn die Prüfung läuft, dann werden die zuletzt geladenen Werte mit Alter und deutlicher Warnung angezeigt.\n# Gegeben es liegen keine Werte vor, wenn die Prüfung läuft, dann wird kein Ergebnis „fliegbar“ angezeigt.\n\nh3. Hinweise\nOffene Frage der Spec: zulässiger Zugriffsweg im Dienstnetz (direkt oder Proxy).\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-002)_",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "Highest",
+    "story_points": 5,
+    "komponente": "schnittstellen",
+    "labels": [
+      "spec-002",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 7,
+    "eltern_id": 6,
+    "typ": "Subtask",
+    "zusammenfassung": "US-002 · DWD-Daten über offene Schnittstelle (z. B. Bright Sky) abrufen",
+    "beschreibung": "Teilaufgabe zu US-002 Live-Wetter vom DWD in die Prüfung übernehmen",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "Highest",
+    "story_points": 3,
+    "komponente": "schnittstellen",
+    "labels": [
+      "spec-002",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 8,
+    "eltern_id": 6,
+    "typ": "Subtask",
+    "zusammenfassung": "US-002 · Anzeige Zeitstempel/Quelle und Rückfall mit Warnhinweis",
+    "beschreibung": "Teilaufgabe zu US-002 Live-Wetter vom DWD in die Prüfung übernehmen",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Highest",
+    "story_points": 2,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 9,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-003 Prototyp als App installieren und offline öffnen",
+    "beschreibung": "Als *Fernpilotin* möchte ich *die Plattform auf meinem Tablet installieren und ohne Netz öffnen*, damit *ich auch in Funklöchern im Feld arbeiten kann*.\n\nh3. Akzeptanzkriterien\n# Gegeben Chrome oder Edge ab Version 120 auf Android bzw. Safari ab iOS 17, wenn ich „App installieren“ wähle, dann erscheint die Plattform mit eigenem Symbol auf dem Startbildschirm.\n# Gegeben die App wurde einmal online geöffnet, wenn ich sie im Flugmodus starte, dann lädt sie vollständig und zeigt den Hinweis „offline“.\n# Gegeben ich habe für einen Einsatz „Karte offline speichern“ gewählt, wenn ich offline die Planung öffne, dann ist der Kartenausschnitt des Einsatzgebiets sichtbar.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-003)_",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "High",
+    "story_points": 5,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "pwa",
+      "offline"
+    ],
+    "quelle": "US-003",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 10,
+    "eltern_id": 9,
+    "typ": "Subtask",
+    "zusammenfassung": "US-003 · Web-App-Manifest und Service Worker für die App-Shell",
+    "beschreibung": "Teilaufgabe zu US-003 Prototyp als App installieren und offline öffnen",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "pwa",
+      "offline"
+    ],
+    "quelle": "US-003",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 11,
+    "eltern_id": 9,
+    "typ": "Subtask",
+    "zusammenfassung": "US-003 · Kartenkacheln des Einsatzgebiets vorab speichern",
+    "beschreibung": "Teilaufgabe zu US-003 Prototyp als App installieren und offline öffnen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 2,
+    "komponente": "daten",
+    "labels": [
+      "spec-002",
+      "pwa",
+      "offline"
+    ],
+    "quelle": "US-003",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 12,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-004 Offline-Änderungen abgleichen und Konflikte zeigen",
+    "beschreibung": "Als *Fernpilot* möchte ich *offline erfasste Änderungen automatisch abgleichen lassen, sobald wieder Netz da ist*, damit *keine Eingabe aus dem Feld verloren geht*.\n\nh3. Akzeptanzkriterien\n# Gegeben ich habe offline eine Checkliste abgehakt, wenn die Verbindung zurückkommt, dann wird die Änderung innerhalb von 30 Sekunden ohne mein Zutun übertragen und die Anzeige „3 Änderungen ausstehend“ geht auf 0.\n# Gegeben derselbe Einsatz wurde online von jemand anderem geändert, wenn mein Abgleich läuft, dann wird ein Konflikt mit beiden Ständen angezeigt und nichts still überschrieben.\n# Gegeben ein Abgleich, wenn er abgeschlossen ist, dann stehen alle übertragenen Änderungen mit ursprünglichem Zeitpunkt im Audit-Log.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-004)_",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "High",
+    "story_points": 8,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "pwa",
+      "offline",
+      "sync"
+    ],
+    "quelle": "US-004",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 13,
+    "eltern_id": 12,
+    "typ": "Subtask",
+    "zusammenfassung": "US-004 · Lokale Änderungswarteschlange (IndexedDB) mit Statusanzeige",
+    "beschreibung": "Teilaufgabe zu US-004 Offline-Änderungen abgleichen und Konflikte zeigen",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "pwa",
+      "offline",
+      "sync"
+    ],
+    "quelle": "US-004",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 14,
+    "eltern_id": 12,
+    "typ": "Subtask",
+    "zusammenfassung": "US-004 · Abgleich mit Konflikterkennung je Datensatz",
+    "beschreibung": "Teilaufgabe zu US-004 Offline-Änderungen abgleichen und Konflikte zeigen",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "High",
+    "story_points": 5,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "pwa",
+      "offline",
+      "sync"
+    ],
+    "quelle": "US-004",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 15,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-005 Feldmodus per Sprache bedienen",
+    "beschreibung": "Als *Fernpilotin* möchte ich *im Feldmodus Befehle wie „Punkt erledigt“ oder „Notfall“ sprechen*, damit *ich die App mit Handschuhen bedienen kann*.\n\nh3. Akzeptanzkriterien\n# Gegeben der Feldmodus mit aktivem Mikrofon, wenn ich „Punkt erledigt“ sage, dann wird der aktuelle Checklistenpunkt abgehakt und die Aktion angesagt und angezeigt.\n# Gegeben der Feldmodus, wenn ich „Notfall“ sage, dann öffnet sich innerhalb von 1 Sekunde die Notfallprozedur.\n# Gegeben ein Befehl wird nicht erkannt, wenn ich spreche, dann erscheint „Nicht verstanden“ und es wird nichts ausgeführt.\n# Gegeben die Sprachbedienung ist aktiv, wenn ich sie nutze, dann läuft die Erkennung lokal im Browser (`processLocally`) und es werden keine Audiodaten gespeichert oder übertragen.\n# Gegeben der Browser bietet keine lokale Spracherkennung für Deutsch, wenn ich den Feldmodus öffne, dann bleibt das Mikrofon aus, ein Hinweis nennt den Grund und ein Eingabefeld „Sprachbefehl eintippen“ ersetzt die Spracheingabe.\n# Gegeben ein Test mit je 20 Ansagen pro Befehl im Freien und mit Handschuhen, wenn die Befehle gesprochen werden, dann werden mindestens 90 % richtig erkannt.\n\nh3. Hinweise\nDatenschutz: Verarbeitung nur im Browser (Rahmenbedingung der Spec).\n\nMachbarkeit (SMART-A): Die Web Speech API erkennt standardmäßig serverseitig. Lokal und offline geht es nur mit `processLocally` und einem Sprachpaket; Edge dokumentiert Deutsch (de-DE), für Chrome vorab in einem kurzen Spike prüfen. AK5 sichert den Fall ohne lokale Erkennung ab.\n\nAK5 am 17.12.2026 an die Umsetzung in v4 angepasst (Entscheidung Ben).\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-005)_",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Medium",
+    "story_points": 8,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "feldmodus",
+      "sprache"
+    ],
+    "quelle": "US-005",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 16,
+    "eltern_id": 15,
+    "typ": "Subtask",
+    "zusammenfassung": "US-005 · Spracherkennung im Browser für die Befehlsliste",
+    "beschreibung": "Teilaufgabe zu US-005 Feldmodus per Sprache bedienen",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Medium",
+    "story_points": 5,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "feldmodus",
+      "sprache"
+    ],
+    "quelle": "US-005",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 17,
+    "eltern_id": 15,
+    "typ": "Subtask",
+    "zusammenfassung": "US-005 · Sichtbare/hörbare Bestätigung und Notfall-Sprung",
+    "beschreibung": "Teilaufgabe zu US-005 Feldmodus per Sprache bedienen",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Medium",
+    "story_points": 3,
+    "komponente": "ux",
+    "labels": [
+      "spec-002",
+      "feldmodus",
+      "sprache"
+    ],
+    "quelle": "US-005",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 18,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-006 Vor Nachweisfristen, Wartung und Wetterumschwung warnen",
+    "beschreibung": "Als *Verantwortlicher UAV-Betrieb* möchte ich *automatisch gewarnt werden, wenn Nachweise ablaufen, Wartung fällig ist oder das Wetter vor einem Einsatz umschlägt*, damit *nichts Sicherheitsrelevantes übersehen wird*.\n\nh3. Akzeptanzkriterien\n# Gegeben ein Pilotennachweis läuft in 30 Tagen ab, wenn die laufende Prüfung (mindestens täglich bis 06:00 Uhr) läuft, dann erhalten Pilot und Verantwortlicher eine Benachrichtigung; dasselbe erneut 7 Tage vorher.\n# Gegeben ein UAV erreicht sein Wartungsintervall in Betriebsstunden, wenn die Prüfung läuft, dann erhält die Technik am selben Tag 1 Benachrichtigung mit UAV und erreichtem Intervall (z. B. „50-h-Intervall erreicht“).\n# Gegeben ein Einsatz beginnt in höchstens 2 Stunden, wenn die aktuellen Wetterwerte die UAV-Grenzen neu überschreiten, dann wird die Pilotin innerhalb von 5 Minuten nach der Datenaktualisierung gewarnt.\n# Gegeben Push ist abgeschaltet, wenn eine Warnung entsteht, dann erscheint sie trotzdem in der Benachrichtigungsliste und der Zähler erhöht sich um 1.\n\nh3. Hinweise\nOffene Frage der Spec: Push im Dienstnetz zulässig?\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-006)_",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 8,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "benachrichtigung"
+    ],
+    "quelle": "US-006",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 19,
+    "eltern_id": 18,
+    "typ": "Subtask",
+    "zusammenfassung": "US-006 · Regeln für Nachweisfristen, Wartung und Wetterumschwung",
+    "beschreibung": "Teilaufgabe zu US-006 Vor Nachweisfristen, Wartung und Wetterumschwung warnen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 5,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "benachrichtigung"
+    ],
+    "quelle": "US-006",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 20,
+    "eltern_id": 18,
+    "typ": "Subtask",
+    "zusammenfassung": "US-006 · Benachrichtigungsliste und optionale Push-Meldung",
+    "beschreibung": "Teilaufgabe zu US-006 Vor Nachweisfristen, Wartung und Wetterumschwung warnen",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "benachrichtigung"
+    ],
+    "quelle": "US-006",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 21,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-007 Flugbuch- und Einsatzberichte als PDF erzeugen",
+    "beschreibung": "Als *Prüfer* möchte ich *Flugbuch- und Einsatzberichte per Knopfdruck als PDF erhalten*, damit *ich Prüfungen ohne manuelles Zusammenstellen durchführen kann*.\n\nh3. Akzeptanzkriterien\n# Gegeben Flüge im Zeitraum 01.11.–30.11., wenn ich den Flugbuchbericht für diesen Zeitraum erzeuge, dann enthält das PDF genau diese Flüge mit Summe der Flugzeit und liegt bei bis zu 500 Flügen nach höchstens 10 Sekunden vor.\n# Gegeben ein erzeugter Bericht, wenn ich ihn öffne, dann hat jede Seite Kopfzeile, Seitenzahl „Seite x von y“ und Ersteller mit Zeitpunkt.\n# Gegeben im Zeitraum gibt es keine Flüge, wenn ich den Bericht erzeuge, dann erhalte ich einen Hinweis statt eines leeren PDF.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-007)_",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "Medium",
+    "story_points": 5,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "berichte",
+      "pdf"
+    ],
+    "quelle": "US-007",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 22,
+    "eltern_id": 21,
+    "typ": "Subtask",
+    "zusammenfassung": "US-007 · PDF-Erzeugung mit Kopfzeile, Seitenzahlen, Erstellungsvermerk",
+    "beschreibung": "Teilaufgabe zu US-007 Flugbuch- und Einsatzberichte als PDF erzeugen",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "Medium",
+    "story_points": 3,
+    "komponente": "backend",
+    "labels": [
+      "spec-002",
+      "berichte",
+      "pdf"
+    ],
+    "quelle": "US-007",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 23,
+    "eltern_id": 21,
+    "typ": "Subtask",
+    "zusammenfassung": "US-007 · Berichtsdialog mit Zeitraum- und Typfilter",
+    "beschreibung": "Teilaufgabe zu US-007 Flugbuch- und Einsatzberichte als PDF erzeugen",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "Medium",
+    "story_points": 2,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "berichte",
+      "pdf"
+    ],
+    "quelle": "US-007",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 24,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-008 Mit Strg+K suchen und Aktionen auslösen",
+    "beschreibung": "Als *Verantwortlicher UAV-Betrieb* möchte ich *mit Strg+K Einsätze, UAV und Personen finden und direkt Aktionen auslösen*, damit *ich jede Ansicht und Aktion mit höchstens 3 Tastendrücken nach dem Suchbegriff erreiche*.\n\nh3. Akzeptanzkriterien\n# Gegeben eine beliebige Ansicht, wenn ich Strg+K drücke, dann öffnet sich die Palette innerhalb von 200 ms mit Fokus im Suchfeld.\n# Gegeben ich tippe „DJI“, wenn Treffer existieren, dann erscheinen passende UAV innerhalb von 300 ms, und Enter öffnet den markierten Treffer.\n# Gegeben meiner Rolle fehlt das Recht auf eine Ansicht, wenn ich suche, dann erscheinen keine Inhalte und Aktionen dieser Ansicht in den Treffern.\n# Gegeben die Palette ist offen, wenn ich Esc drücke, dann schließt sie und der Fokus liegt wieder auf genau dem Element, das vor Strg+K fokussiert war.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-008)_",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "Medium",
+    "story_points": 5,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "bedienung",
+      "tastatur"
+    ],
+    "quelle": "US-008",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 25,
+    "eltern_id": 24,
+    "typ": "Subtask",
+    "zusammenfassung": "US-008 · Befehlspalette mit Tastatursteuerung",
+    "beschreibung": "Teilaufgabe zu US-008 Mit Strg+K suchen und Aktionen auslösen",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "Medium",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "bedienung",
+      "tastatur"
+    ],
+    "quelle": "US-008",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 26,
+    "eltern_id": 24,
+    "typ": "Subtask",
+    "zusammenfassung": "US-008 · Suchindex über Einsätze/UAV/Personen mit Rechteprüfung",
+    "beschreibung": "Teilaufgabe zu US-008 Mit Strg+K suchen und Aktionen auslösen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "Medium",
+    "story_points": 2,
+    "komponente": "sicherheit",
+    "labels": [
+      "spec-002",
+      "bedienung",
+      "tastatur"
+    ],
+    "quelle": "US-008",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 27,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-009 Aktionen rückgängig machen statt vorher nachfragen",
+    "beschreibung": "Als *Techniker* möchte ich *nicht sicherheitskritische Aktionen ohne Rückfrage ausführen und innerhalb von 10 Sekunden rückgängig machen können*, damit *ich pro Aktion einen Bestätigungsklick spare*.\n\nh3. Akzeptanzkriterien\n# Gegeben ich archiviere eine Lagerbuchung, wenn die Aktion ausgeführt ist, dann erscheint 10 Sekunden lang „Rückgängig“ und ein Klick stellt den alten Zustand wieder her.\n# Gegeben eine sicherheitskritische Aktion wie „UAV freigeben“, wenn ich sie auslöse, dann erscheint weiterhin eine Bestätigung vorab.\n# Gegeben ich mache eine Aktion rückgängig, wenn das geschieht, dann stehen Aktion und Rücknahme als 2 Einträge im Audit-Log.\n\nh3. Hinweise\nListe der sicherheitskritischen Aktionen mit dem Sicherheitsbeauftragten abstimmen.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-009)_",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Medium",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-002",
+      "bedienung"
+    ],
+    "quelle": "US-009",
+    "sprint": "Sprint 2"
+  },
+  {
+    "lokale_id": 28,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-010 Kurze Einführung je Rolle beim ersten Start",
+    "beschreibung": "Als *neue Fernpilotin* möchte ich *beim ersten Start eine kurze Einführung für meine Rolle sehen*, damit *ich mich ohne Schulung zurechtfinde*.\n\nh3. Akzeptanzkriterien\n# Gegeben ich melde mich zum ersten Mal an, wenn die Startseite lädt, dann startet eine Tour mit höchstens 5 Schritten zu den Ansichten meiner Rolle.\n# Gegeben die Tour läuft, wenn ich „Überspringen“ wähle, dann endet sie und startet beim nächsten Login nicht erneut.\n# Gegeben ich habe die Tour beendet, wenn ich im Hilfemenü „Einführung“ wähle, dann startet sie erneut.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-010)_",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Low",
+    "story_points": 3,
+    "komponente": "ux",
+    "labels": [
+      "spec-002",
+      "onboarding"
+    ],
+    "quelle": "US-010",
+    "sprint": "Sprint 3"
+  },
+  {
+    "lokale_id": 29,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-011 Klickbare Testaufgaben mit Zeitmessung durchführen",
+    "beschreibung": "Als *Usability-Testleitung* möchte ich *Testszenarien wie „Plane einen Einsatz morgen um 9 Uhr“ mit Zeitmessung ablaufen lassen*, damit *ich die Ergebnisse echter Nutzertests direkt mit den Key Results vergleichen kann*.\n\nh3. Akzeptanzkriterien\n# Gegeben der Testmodus ist aktiv, wenn ich ein Szenario starte, dann erscheint die Aufgabe und die Zeitmessung läuft ab dem Klick auf „Start“.\n# Gegeben die Testperson erfüllt das Erfolgskriterium (Einsatz morgen 09:00 gespeichert), wenn sie speichert, dann stoppt die Zeit und das Szenario gilt als gelöst.\n# Gegeben mehrere Durchläufe, wenn ich exportiere, dann enthält die CSV Szenario, Pseudonym, Dauer, Erfolg und Zielwert aus den Key Results, aber keine Namen.\n\n_Quelle: SPEC-002 – Prototyp v4 – Erweiterungen (US-011)_",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 5,
+    "komponente": "test",
+    "labels": [
+      "spec-002",
+      "usability",
+      "okr"
+    ],
+    "quelle": "US-011",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 30,
+    "eltern_id": 29,
+    "typ": "Subtask",
+    "zusammenfassung": "US-011 · Testmodus mit Szenarien, Zeitmessung und Erfolgskriterium",
+    "beschreibung": "Teilaufgabe zu US-011 Klickbare Testaufgaben mit Zeitmessung durchführen",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "test",
+    "labels": [
+      "spec-002",
+      "usability",
+      "okr"
+    ],
+    "quelle": "US-011",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 31,
+    "eltern_id": 29,
+    "typ": "Subtask",
+    "zusammenfassung": "US-011 · Pseudonymisierter Export der Ergebnisse (CSV)",
+    "beschreibung": "Teilaufgabe zu US-011 Klickbare Testaufgaben mit Zeitmessung durchführen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 2,
+    "komponente": "daten",
+    "labels": [
+      "spec-002",
+      "usability",
+      "okr"
+    ],
+    "quelle": "US-011",
+    "sprint": "Sprint 1"
+  }
+]

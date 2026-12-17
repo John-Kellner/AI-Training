@@ -1,0 +1,18 @@
+# Sprints (Mock-Planung, je 2 Wochen). Liefert das „T“ (terminiert) der SMART-Prüfung:
+# jede Story nennt  sprint = "Sprint N"  und ist damit bis zum Sprintende fällig.
+# bestehende_last_sp aus team.toml zählt für den ersten Sprint.
+
+[[sprint]]
+name = "Sprint 1"
+start = 2027-01-04
+ende = 2027-01-15
+
+[[sprint]]
+name = "Sprint 2"
+start = 2027-01-18
+ende = 2027-01-29
+
+[[sprint]]
+name = "Sprint 3"
+start = 2027-02-01
+ende = 2027-02-12

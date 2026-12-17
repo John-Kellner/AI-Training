@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Geheimnisse (Jira-Zugang nur über Umgebungsvariablen)
+.env
+.env.*
+*.key
+*.pem
+
+# Werkzeug-Laufzeitdateien
+.github/modernize/
+.claude/settings.local.json
+
+# Betriebssystem / Editor / OneDrive
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+~$*

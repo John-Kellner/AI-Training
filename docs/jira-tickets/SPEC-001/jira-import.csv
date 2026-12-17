@@ -1,0 +1,52 @@
+﻿Issue ID,Parent,Issue Type,Summary,Description,Assignee,Priority,Story Points,Component,Sprint,Labels,Labels,Labels,Labels
+1,,Epic,SPEC-001: Einsatzplanung UAV-Plattform,Epic zur Spezifikation SPEC-001_einsatzplanung-uav.md,,Medium,,,,spec-001,,,
+2,1,Story,US-001 Route oder Einsatzfläche auf der Karte einzeichnen,"Als *Fernpilotin* möchte ich *eine Route oder ein Einsatzgebiet direkt auf der Karte einzeichnen*, damit *alle weiteren Prüfungen auf der tatsächlichen Flugstrecke beruhen*.
+
+h3. Akzeptanzkriterien
+# Gegeben ein neuer Einsatz, wenn ich den Modus „Route“ wähle und mindestens zwei Punkte setze, dann wird die Linie angezeigt und die Streckenlänge in km ausgegeben.
+# Gegeben ein neuer Einsatz, wenn ich den Modus „Fläche“ wähle und mindestens drei Punkte setze, dann wird die Fläche geschlossen dargestellt und ihre Größe in km² angezeigt.
+# Gegeben eine gezeichnete Geometrie, wenn ich speichere und die Seite neu lade, dann ist dieselbe Geometrie mit allen Punkten (Abweichung 0 m) wieder sichtbar.
+# Gegeben ich bediene nur mit der Tastatur, wenn ich Punkte setze oder entferne, dann gelingen alle Zeichenfunktionen mit Tab, Pfeiltasten, Enter und Entf ohne Maus, und der Fokusrahmen ist mindestens 2 px breit mit Kontrast ≥ 3:1.
+
+h3. Hinweise
+Im Prototyp unter „Einsatzplanung → Route oder Fläche einzeichnen“.
+
+_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-001)_",mock-acc-0004,High,5,frontend,Sprint 1,spec-001,einsatzplanung,karte,
+3,2,Subtask,US-001 · Kartenwerkzeug Linie/Fläche mit Tastaturbedienung,Teilaufgabe zu US-001 Route oder Einsatzfläche auf der Karte einzeichnen,mock-acc-0004,High,3,frontend,Sprint 1,spec-001,einsatzplanung,karte,
+4,2,Subtask,US-001 · Geometrie speichern und laden (API),Teilaufgabe zu US-001 Route oder Einsatzfläche auf der Karte einzeichnen,mock-acc-0003,High,2,backend,Sprint 1,spec-001,einsatzplanung,karte,
+5,1,Story,US-002 Wetter gegen die Grenzen des UAV prüfen,"Als *Fernpilot* möchte ich *das Wetter zur Startzeit automatisch gegen die Grenzen meines UAV prüfen lassen*, damit *ich nicht fliegbare Einsätze vor der Anfahrt erkenne*.
+
+h3. Akzeptanzkriterien
+# Gegeben ein Einsatz mit Startzeit und UAV, wenn die Prüfung läuft, dann werden Wind (m/s), Böen (m/s), Sicht (km) und Niederschlag (mm/h) der nächstgelegenen DWD-Station innerhalb von 3 Sekunden angezeigt.
+# Gegeben Böen über der Windgrenze des UAV, wenn die Prüfung läuft, dann ist das Ergebnis „Flug nicht möglich“ mit dem überschrittenen Wert als Begründung.
+# Gegeben Gegenwind größer als die Reisegeschwindigkeit auf einem Abschnitt, wenn die Prüfung läuft, dann wird genau dieser Abschnitt rot und mit „nicht fliegbar“ markiert.
+# Gegeben die DWD-Schnittstelle ist deaktiviert, wenn ich die Planung öffne, dann erscheint ein Warnhinweis und es wird kein Ergebnis „fliegbar“ angezeigt.
+
+h3. Hinweise
+Böenwerte sind als Grenzwert anzuwenden (Betriebshandbuch Kap. 4.2, siehe Prototyp).
+
+_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-002)_",mock-acc-0003,Highest,8,backend,Sprint 1,spec-001,einsatzplanung,wetter,dwd
+6,5,Subtask,"US-002 · DWD-Schnittstelle anbinden (Station, Startzeit)",Teilaufgabe zu US-002 Wetter gegen die Grenzen des UAV prüfen,mock-acc-0002,Highest,3,schnittstellen,Sprint 1,spec-001,einsatzplanung,wetter,dwd
+7,5,Subtask,US-002 · Prüflogik Wind/Böen/Sicht/Gegenwind gegen UAV-Parameter,Teilaufgabe zu US-002 Wetter gegen die Grenzen des UAV prüfen,mock-acc-0003,Highest,3,backend,Sprint 1,spec-001,einsatzplanung,wetter,dwd
+8,5,Subtask,US-002 · Ergebnisanzeige mit Ampel und Begründungen,Teilaufgabe zu US-002 Wetter gegen die Grenzen des UAV prüfen,mock-acc-0001,Highest,2,frontend,Sprint 1,spec-001,einsatzplanung,wetter,dwd
+9,1,Story,US-003 Berührte Geozonen erkennen und Stellen anmelden,"Als *Fernpilotin* möchte ich *sehen, welche Geozonen meine Route berührt und wen ich anmelden muss*, damit *ich alle Auflagen erfülle und nichts vergesse*.
+
+h3. Akzeptanzkriterien
+# Gegeben eine Route durch eine Kontrollzone, wenn die Geozonen geprüft werden, dann erscheint die Zone in der Liste mit Auflage, zuständiger Stelle, Telefonnummer und Funkfrequenz (alle 4 Angaben gefüllt).
+# Gegeben eine Route ohne berührte Geozone, wenn die Geozonen geprüft werden, dann wird „Keine Geozonen betroffen“ angezeigt.
+# Gegeben eine offene Anmeldung, wenn ich sie abhake, dann steht im Audit-Log genau 1 Eintrag mit Nutzer, Zone und sekundengenauem Zeitpunkt.
+
+h3. Hinweise
+Offene Frage aus der Spec: verbindliche Geozonen-Datenquelle (DIPUL).
+
+_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-003)_",mock-acc-0003,High,5,backend,Sprint 1,spec-001,einsatzplanung,geozonen,
+10,9,Subtask,US-003 · Schnitt Route/Fläche mit Geozonen berechnen,Teilaufgabe zu US-003 Berührte Geozonen erkennen und Stellen anmelden,mock-acc-0003,High,3,daten,Sprint 1,spec-001,einsatzplanung,geozonen,
+11,9,Subtask,US-003 · Liste zuständiger Stellen mit Abhaken und Protokoll,Teilaufgabe zu US-003 Berührte Geozonen erkennen und Stellen anmelden,mock-acc-0004,High,2,frontend,Sprint 1,spec-001,einsatzplanung,geozonen,
+12,1,Story,US-004 Planung an ein Crew-Mitglied übergeben,"Als *Fernpilot* möchte ich *die angefangene Planung an ein Crew-Mitglied auf der Anfahrt übergeben*, damit *ich während der Anfahrt fahren kann und die Planung spätestens bei Ankunft am Startplatz fertig ist*.
+
+h3. Akzeptanzkriterien
+# Gegeben eine angefangene Planung, wenn ich sie an ein Crew-Mitglied mit Hinweis übergebe, dann sieht dieses die Planung auf der Startseite unter „Als Nächstes zu tun“.
+# Gegeben eine übernommene Planung, wenn das Crew-Mitglied „Planung als fertig melden“ wählt, dann sehe ich innerhalb von 10 Sekunden den Status „Planung fertig“ und der Wechsel steht im Audit-Log.
+# Gegeben ein Nutzer ohne Änderungsrecht, wenn er die Planung öffnet, dann sieht er sie nur lesend und ein Änderungsversuch wird mit 403 abgewiesen und protokolliert.
+
+_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-004)_",mock-acc-0001,Medium,3,frontend,Sprint 1,spec-001,einsatzplanung,crew,

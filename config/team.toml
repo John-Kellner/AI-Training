@@ -1,0 +1,37 @@
+# Beteiligte Programmierer und ihre Zuständigkeiten (MOCK-Team, fiktive Personen).
+# Die Pipeline weist jede Teilaufgabe der Person zu, die die Komponente beherrscht
+# und relativ zur Kapazität am wenigsten ausgelastet ist. Die Story selbst bekommt,
+# wer die größte Teilaufgabe der Hauptkomponente trägt.
+# Eine feste Zuweisung geht per  zustaendig = "<kuerzel>"  in der Story.
+
+[[entwickler]]
+kuerzel = "lkr"
+name = "Lena Krause"
+jira_account_id = "mock-acc-0001"
+kompetenzen = ["frontend", "ux"]
+kapazitaet_sp = 20          # Story Points pro Sprint
+bestehende_last_sp = 4      # schon verplante SP im laufenden Sprint
+
+[[entwickler]]
+kuerzel = "jfi"
+name = "Jonas Fischer"
+jira_account_id = "mock-acc-0002"
+kompetenzen = ["backend", "schnittstellen"]
+kapazitaet_sp = 20
+bestehende_last_sp = 6
+
+[[entwickler]]
+kuerzel = "myi"
+name = "Mehmet Yılmaz"
+jira_account_id = "mock-acc-0003"
+kompetenzen = ["backend", "daten", "sicherheit"]
+kapazitaet_sp = 15
+bestehende_last_sp = 2
+
+[[entwickler]]
+kuerzel = "sne"
+name = "Sophie Neumann"
+jira_account_id = "mock-acc-0004"
+kompetenzen = ["frontend", "test"]
+kapazitaet_sp = 15
+bestehende_last_sp = 0

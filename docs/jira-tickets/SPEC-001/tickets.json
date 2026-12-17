@@ -1,0 +1,232 @@
+[
+  {
+    "lokale_id": 1,
+    "eltern_id": null,
+    "typ": "Epic",
+    "zusammenfassung": "SPEC-001: Einsatzplanung UAV-Plattform",
+    "beschreibung": "Epic zur Spezifikation SPEC-001_einsatzplanung-uav.md",
+    "zustaendig": "",
+    "jira_account_id": "",
+    "prioritaet": "Medium",
+    "story_points": null,
+    "komponente": "",
+    "labels": [
+      "spec-001"
+    ],
+    "quelle": "SPEC-001",
+    "sprint": ""
+  },
+  {
+    "lokale_id": 2,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-001 Route oder Einsatzfläche auf der Karte einzeichnen",
+    "beschreibung": "Als *Fernpilotin* möchte ich *eine Route oder ein Einsatzgebiet direkt auf der Karte einzeichnen*, damit *alle weiteren Prüfungen auf der tatsächlichen Flugstrecke beruhen*.\n\nh3. Akzeptanzkriterien\n# Gegeben ein neuer Einsatz, wenn ich den Modus „Route“ wähle und mindestens zwei Punkte setze, dann wird die Linie angezeigt und die Streckenlänge in km ausgegeben.\n# Gegeben ein neuer Einsatz, wenn ich den Modus „Fläche“ wähle und mindestens drei Punkte setze, dann wird die Fläche geschlossen dargestellt und ihre Größe in km² angezeigt.\n# Gegeben eine gezeichnete Geometrie, wenn ich speichere und die Seite neu lade, dann ist dieselbe Geometrie mit allen Punkten (Abweichung 0 m) wieder sichtbar.\n# Gegeben ich bediene nur mit der Tastatur, wenn ich Punkte setze oder entferne, dann gelingen alle Zeichenfunktionen mit Tab, Pfeiltasten, Enter und Entf ohne Maus, und der Fokusrahmen ist mindestens 2 px breit mit Kontrast ≥ 3:1.\n\nh3. Hinweise\nIm Prototyp unter „Einsatzplanung → Route oder Fläche einzeichnen“.\n\n_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-001)_",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 5,
+    "komponente": "frontend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "karte"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 3,
+    "eltern_id": 2,
+    "typ": "Subtask",
+    "zusammenfassung": "US-001 · Kartenwerkzeug Linie/Fläche mit Tastaturbedienung",
+    "beschreibung": "Teilaufgabe zu US-001 Route oder Einsatzfläche auf der Karte einzeichnen",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "karte"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 4,
+    "eltern_id": 2,
+    "typ": "Subtask",
+    "zusammenfassung": "US-001 · Geometrie speichern und laden (API)",
+    "beschreibung": "Teilaufgabe zu US-001 Route oder Einsatzfläche auf der Karte einzeichnen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 2,
+    "komponente": "backend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "karte"
+    ],
+    "quelle": "US-001",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 5,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-002 Wetter gegen die Grenzen des UAV prüfen",
+    "beschreibung": "Als *Fernpilot* möchte ich *das Wetter zur Startzeit automatisch gegen die Grenzen meines UAV prüfen lassen*, damit *ich nicht fliegbare Einsätze vor der Anfahrt erkenne*.\n\nh3. Akzeptanzkriterien\n# Gegeben ein Einsatz mit Startzeit und UAV, wenn die Prüfung läuft, dann werden Wind (m/s), Böen (m/s), Sicht (km) und Niederschlag (mm/h) der nächstgelegenen DWD-Station innerhalb von 3 Sekunden angezeigt.\n# Gegeben Böen über der Windgrenze des UAV, wenn die Prüfung läuft, dann ist das Ergebnis „Flug nicht möglich“ mit dem überschrittenen Wert als Begründung.\n# Gegeben Gegenwind größer als die Reisegeschwindigkeit auf einem Abschnitt, wenn die Prüfung läuft, dann wird genau dieser Abschnitt rot und mit „nicht fliegbar“ markiert.\n# Gegeben die DWD-Schnittstelle ist deaktiviert, wenn ich die Planung öffne, dann erscheint ein Warnhinweis und es wird kein Ergebnis „fliegbar“ angezeigt.\n\nh3. Hinweise\nBöenwerte sind als Grenzwert anzuwenden (Betriebshandbuch Kap. 4.2, siehe Prototyp).\n\n_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-002)_",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "Highest",
+    "story_points": 8,
+    "komponente": "backend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 6,
+    "eltern_id": 5,
+    "typ": "Subtask",
+    "zusammenfassung": "US-002 · DWD-Schnittstelle anbinden (Station, Startzeit)",
+    "beschreibung": "Teilaufgabe zu US-002 Wetter gegen die Grenzen des UAV prüfen",
+    "zustaendig": "Jonas Fischer",
+    "jira_account_id": "mock-acc-0002",
+    "prioritaet": "Highest",
+    "story_points": 3,
+    "komponente": "schnittstellen",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 7,
+    "eltern_id": 5,
+    "typ": "Subtask",
+    "zusammenfassung": "US-002 · Prüflogik Wind/Böen/Sicht/Gegenwind gegen UAV-Parameter",
+    "beschreibung": "Teilaufgabe zu US-002 Wetter gegen die Grenzen des UAV prüfen",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "Highest",
+    "story_points": 3,
+    "komponente": "backend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 8,
+    "eltern_id": 5,
+    "typ": "Subtask",
+    "zusammenfassung": "US-002 · Ergebnisanzeige mit Ampel und Begründungen",
+    "beschreibung": "Teilaufgabe zu US-002 Wetter gegen die Grenzen des UAV prüfen",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Highest",
+    "story_points": 2,
+    "komponente": "frontend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "wetter",
+      "dwd"
+    ],
+    "quelle": "US-002",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 9,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-003 Berührte Geozonen erkennen und Stellen anmelden",
+    "beschreibung": "Als *Fernpilotin* möchte ich *sehen, welche Geozonen meine Route berührt und wen ich anmelden muss*, damit *ich alle Auflagen erfülle und nichts vergesse*.\n\nh3. Akzeptanzkriterien\n# Gegeben eine Route durch eine Kontrollzone, wenn die Geozonen geprüft werden, dann erscheint die Zone in der Liste mit Auflage, zuständiger Stelle, Telefonnummer und Funkfrequenz (alle 4 Angaben gefüllt).\n# Gegeben eine Route ohne berührte Geozone, wenn die Geozonen geprüft werden, dann wird „Keine Geozonen betroffen“ angezeigt.\n# Gegeben eine offene Anmeldung, wenn ich sie abhake, dann steht im Audit-Log genau 1 Eintrag mit Nutzer, Zone und sekundengenauem Zeitpunkt.\n\nh3. Hinweise\nOffene Frage aus der Spec: verbindliche Geozonen-Datenquelle (DIPUL).\n\n_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-003)_",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 5,
+    "komponente": "backend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "geozonen"
+    ],
+    "quelle": "US-003",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 10,
+    "eltern_id": 9,
+    "typ": "Subtask",
+    "zusammenfassung": "US-003 · Schnitt Route/Fläche mit Geozonen berechnen",
+    "beschreibung": "Teilaufgabe zu US-003 Berührte Geozonen erkennen und Stellen anmelden",
+    "zustaendig": "Mehmet Yılmaz",
+    "jira_account_id": "mock-acc-0003",
+    "prioritaet": "High",
+    "story_points": 3,
+    "komponente": "daten",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "geozonen"
+    ],
+    "quelle": "US-003",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 11,
+    "eltern_id": 9,
+    "typ": "Subtask",
+    "zusammenfassung": "US-003 · Liste zuständiger Stellen mit Abhaken und Protokoll",
+    "beschreibung": "Teilaufgabe zu US-003 Berührte Geozonen erkennen und Stellen anmelden",
+    "zustaendig": "Sophie Neumann",
+    "jira_account_id": "mock-acc-0004",
+    "prioritaet": "High",
+    "story_points": 2,
+    "komponente": "frontend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "geozonen"
+    ],
+    "quelle": "US-003",
+    "sprint": "Sprint 1"
+  },
+  {
+    "lokale_id": 12,
+    "eltern_id": 1,
+    "typ": "Story",
+    "zusammenfassung": "US-004 Planung an ein Crew-Mitglied übergeben",
+    "beschreibung": "Als *Fernpilot* möchte ich *die angefangene Planung an ein Crew-Mitglied auf der Anfahrt übergeben*, damit *ich während der Anfahrt fahren kann und die Planung spätestens bei Ankunft am Startplatz fertig ist*.\n\nh3. Akzeptanzkriterien\n# Gegeben eine angefangene Planung, wenn ich sie an ein Crew-Mitglied mit Hinweis übergebe, dann sieht dieses die Planung auf der Startseite unter „Als Nächstes zu tun“.\n# Gegeben eine übernommene Planung, wenn das Crew-Mitglied „Planung als fertig melden“ wählt, dann sehe ich innerhalb von 10 Sekunden den Status „Planung fertig“ und der Wechsel steht im Audit-Log.\n# Gegeben ein Nutzer ohne Änderungsrecht, wenn er die Planung öffnet, dann sieht er sie nur lesend und ein Änderungsversuch wird mit 403 abgewiesen und protokolliert.\n\n_Quelle: SPEC-001 – Einsatzplanung UAV-Plattform (US-004)_",
+    "zustaendig": "Lena Krause",
+    "jira_account_id": "mock-acc-0001",
+    "prioritaet": "Medium",
+    "story_points": 3,
+    "komponente": "frontend",
+    "labels": [
+      "spec-001",
+      "einsatzplanung",
+      "crew"
+    ],
+    "quelle": "US-004",
+    "sprint": "Sprint 1"
+  }
+]

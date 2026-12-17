@@ -1,0 +1,28 @@
+# Jira-Ziel. Derzeit MOCK: Tickets landen lokal in jira-mock/ (issues.json + board.html),
+# es gibt keine Verbindung zu einer echten Jira-Instanz.
+#
+# Für eine echte Anbindung später: modus = "echt", echte URL/Key eintragen und
+# Zugangsdaten als Umgebungsvariablen JIRA_EMAIL / JIRA_API_TOKEN setzen (nie in Dateien).
+
+modus = "mock"                                   # "mock" | "echt"
+basis_url = "https://mock-jira.example.org"     # Mock-Adresse, wird nicht aufgerufen
+projekt_key = "UAV"
+
+# ID des Story-Points-Felds (nur für "echt" relevant), z. B. "customfield_10016"
+story_points_feld = "customfield_10016"
+
+# Komponenten nur übertragen, wenn sie im Jira-Projekt angelegt sind.
+komponenten_uebertragen = true
+
+# Namen der Vorgangstypen, wie sie im Jira-Projekt heißen.
+[vorgangstypen]
+epic = "Epic"
+story = "Story"
+subtask = "Subtask"
+
+# Priorität in der Story (links) → Name in Jira (rechts)
+[prioritaeten]
+Kritisch = "Highest"
+Hoch = "High"
+Mittel = "Medium"
+Niedrig = "Low"

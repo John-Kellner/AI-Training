@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UAV-Einsatzplattform – Klick-Prototyp v3</title>
+<style>
+/* ===== v2 · Gestaltung angelehnt an Apple Human Interface Guidelines =====
+   Systemschrift, gruppierte Hintergründe, Materialien mit Unschärfe, Kapsel-Buttons,
+   Segmented Controls. Akzentfarben in den kontrastverstärkten Varianten (≥ 4,5:1). */
+:root{
+  --bg:#f2f2f7; --surface:#ffffff; --surface-2:#f2f2f7; --text:#000000; --muted:#5c5c63;
+  --line:#8e8e93; --line-soft:rgba(60,60,67,.18); --sep:rgba(60,60,67,.22);
+  --primary:#0062cc; --on-primary:#ffffff; --primary-soft:rgba(0,98,204,.10);
+  --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.20);
+  --ok:#1b7a35; --ok-bg:#e6f4ea; --warn:#a03c00; --warn-bg:#fff1e3; --bad:#c4001a; --bad-bg:#ffe9eb;
+  --info:#0062cc; --info-bg:#e8f1fc; --danger-btn:#d70015; --focus:#0062cc;
+  --material:rgba(249,249,251,.78); --material-side:rgba(242,242,247,.86);
+  --tap:48px; --gap:8px; --radius:12px; --radius-l:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#1c1c1e; --surface-2:#2c2c2e; --text:#ffffff; --muted:#aeaeb2;
+  --line:#8e8e93; --line-soft:rgba(84,84,88,.55); --sep:rgba(84,84,88,.65);
+  --primary:#7dbbff; --on-primary:#00172f; --primary-soft:rgba(100,174,255,.16);
+  --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.36);
+  --ok:#5fd57e; --ok-bg:rgba(48,209,88,.16); --warn:#ffb340; --warn-bg:rgba(255,159,10,.16); --bad:#ff8f8a; --bad-bg:rgba(255,69,58,.18);
+  --info:#7dbbff; --info-bg:rgba(100,174,255,.16); --danger-btn:#ff6961; --focus:#7dbbff;
+  --material:rgba(28,28,30,.78); --material-side:rgba(28,28,30,.9);
+  --shadow:none;
+  color-scheme:dark;
+}
+@media (pointer: coarse){ :root{ --tap:56px; --gap:10px; } }
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);overflow-x:hidden}
+body{font-size:17px;line-height:1.47;letter-spacing:-.01em;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+@media (pointer: coarse){ button .kbd{display:none} input[type=checkbox],input[type=radio]{width:48px;height:48px;min-height:48px} }
+h1,h2,h3{line-height:1.2;margin:0 0 .5rem;letter-spacing:-.02em}
+h1{font-size:2.125rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:600}
+h3{font-size:1.0625rem;font-weight:600}
+p{margin:.25rem 0 .75rem}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:999;background:var(--primary);color:var(--on-primary);padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+
+/* Fokusring wie in macOS: Akzentfarbe, deutlich sichtbar */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px;box-shadow:0 0 0 6px var(--primary-soft)}
+.map:focus-visible{outline-offset:-3px}
+
+/* Schaltflächen: „tinted“ als Standard, „filled“ für Primäraktionen, „plain“ für Nebenaktionen */
+button,.btn{font:inherit;font-size:1rem;min-height:var(--tap);min-width:var(--tap);padding:0 18px;border-radius:var(--radius);
+  border:0;background:var(--fill);color:var(--primary);font-weight:600;cursor:pointer;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;touch-action:manipulation;
+  transition:background-color .15s,transform .08s,filter .15s}
+button:hover,.btn:hover{background:var(--fill-2);text-decoration:none}
+button:active,.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary);filter:brightness(1.08)}
+.btn-danger{background:var(--danger-btn);color:#fff}
+:root[data-theme="dark"] .btn-danger{color:#2a0000}
+.btn-danger:hover{background:var(--danger-btn);filter:brightness(1.08)}
+.btn-ghost{background:transparent}
+.btn-ghost:hover{background:var(--fill)}
+button.locked,.btn.locked{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+button.locked::after{content:"🔒";font-size:.8em}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:center}
+label{font-weight:600;display:block;margin-bottom:6px;font-size:.9375rem}
+input,select,textarea{font:inherit;min-height:var(--tap);width:100%;padding:10px 14px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);color:var(--text);transition:border-color .15s,box-shadow .15s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--primary);outline:none;box-shadow:0 0 0 4px var(--primary-soft),0 0 0 1px var(--primary)}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+textarea{min-height:104px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:26px;height:26px;min-height:26px;accent-color:var(--primary);padding:0;flex:0 0 auto}
+@media (pointer: coarse){ input[type=checkbox],input[type=radio]{width:48px;height:48px;min-height:48px} }
+.field{margin-bottom:16px}
+.hint{color:var(--muted);font-size:.875rem;font-weight:400}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+fieldset{border:0!important;background:var(--surface-2);border-radius:var(--radius)!important;padding:12px 14px}
+fieldset legend{padding:0 4px}
+
+/* Fensteraufbau: Seitenleiste + Inhalt, Kopf als Material mit Unschärfe */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:100vh;min-height:100dvh}
+header.top{grid-column:1/-1;display:flex;align-items:center;gap:var(--gap);padding:8px 20px;background:var(--material);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid var(--sep);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.0625rem;display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;letter-spacing:-.02em}
+.brand small{font-weight:400;color:var(--muted);display:block;font-size:.75rem;letter-spacing:0}
+.brand-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,#1f7cf0,#004a9f);color:#fff;display:grid;place-items:center;flex:0 0 auto;
+  box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 0 0 .5px rgba(255,255,255,.25)}
+nav.side{background:var(--material-side);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-right:.5px solid var(--sep);
+  padding:14px 10px;overflow-y:auto;position:sticky;top:65px;height:calc(100dvh - 65px)}
+nav.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.side a{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:0 12px;border-radius:10px;
+  color:var(--text);text-decoration:none;font-weight:500;font-size:.9688rem}
+nav.side a svg{color:var(--primary)}
+nav.side a:hover{background:var(--fill);text-decoration:none}
+nav.side a[aria-current="page"]{background:var(--primary);color:var(--on-primary);font-weight:600}
+nav.side a[aria-current="page"] svg{color:inherit}
+nav.side .kbd{margin-left:auto}
+@media (max-width:1439px){ nav.side .kbd{display:none} }
+nav.side svg{flex:0 0 auto}
+nav.side p.hint{margin-top:16px;padding:12px!important;background:var(--fill);border-radius:12px}
+main{padding:28px 32px;min-width:0;padding-bottom:120px}
+.wrap{max-width:1800px;margin:0 auto}
+.menu-btn{display:none}
+.top-actions{display:flex;gap:var(--gap);align-items:center;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:8px}
+.who label{margin:0;font-weight:500;color:var(--muted);font-size:.875rem}
+.who select{width:auto;max-width:300px;background-color:var(--fill);border-color:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.presence{display:flex;align-items:center;margin-right:4px}
+.presence span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;
+  border:2px solid var(--surface);margin-left:-8px;background:linear-gradient(160deg,#6e6e73,#48484a);color:#fff}
+.kbd{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;background:transparent;box-shadow:inset 0 0 0 1px currentColor;border-radius:6px;padding:1px 7px;color:inherit;font-weight:500}
+
+/* Sicherheitsaktionen: auf Touchgeräten als Leiste im Daumenbereich (wie eine iOS-Tab-Bar) */
+.safety-bar{display:none}
+.safety-inline{display:flex;gap:var(--gap)}
+.safety-inline button{border-radius:999px}
+@media (max-width: 1023px), (pointer: coarse){
+  .safety-inline{display:none}
+  .safety-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:var(--gap);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:var(--material);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep)}
+  .safety-bar button{flex:1;min-height:60px;font-size:1.0625rem;border-radius:16px}
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px){
+  .safety-bar{top:auto;bottom:0;left:auto;right:0;width:148px;flex-direction:column;height:100dvh;padding:76px 12px 12px;border-top:0;border-left:.5px solid var(--sep)}
+  main{padding-right:164px}
+  .safety-bar button{flex:1}
+}
+@media (max-width: 1023px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:inline-flex}
+  nav.side{position:fixed;left:0;top:0;bottom:0;height:100dvh;width:min(86vw,320px);z-index:80;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+    background:var(--surface);box-shadow:0 0 40px rgba(0,0,0,.25)}
+  nav.side.open{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:70}
+  main{padding:18px 16px;padding-bottom:120px}
+  .brand small{display:none}
+  header.top{position:static;padding:8px 14px}
+  h1{font-size:1.75rem}
+}
+@media (max-width: 520px){
+  .who label{display:none}
+  .who{flex:1;min-width:0}
+  .who select{max-width:none;min-width:0;width:100%}
+  .top-actions{width:100%;flex-wrap:nowrap}
+  .presence{display:none}
+  .brand{font-size:1rem}
+  h1{font-size:1.625rem}
+}
+
+/* Inhaltsflächen: gruppierte Karten ohne Rahmen, großzügige Radien */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.grid-2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+@media (min-width:1920px){ .grid{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))} body{font-size:18px} }
+.card{background:var(--surface);border:0;border-radius:var(--radius-l);padding:20px;box-shadow:var(--shadow);min-width:0}
+:root[data-theme="dark"] .card{box-shadow:inset 0 0 0 .5px var(--line-soft)}
+.card h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.card-head .btn-ghost{min-height:var(--tap)}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:20px}
+.kpi{background:var(--surface);border-radius:18px;padding:16px 18px;min-width:0;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .kpi{box-shadow:inset 0 0 0 .5px var(--line-soft)}
+.kpi b{display:block;font-size:2rem;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.875rem;font-weight:500}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.page-head p{color:var(--muted);margin:0;font-size:1rem}
+.page-head .btn-primary,.page-head button{border-radius:999px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:normal;max-width:100%;border:0;letter-spacing:0}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.t-ok{color:var(--ok)} .t-warn{color:var(--warn)} .t-bad{color:var(--bad)} .muted{color:var(--muted)}
+.bar{height:8px;border-radius:999px;background:var(--fill-2);overflow:hidden;border:0}
+.bar>i{display:block;height:100%;background:var(--primary);border-radius:999px}
+.bar.ok>i{background:#248a3d} .bar.warn>i{background:#c93400} .bar.bad>i{background:#d70015}
+:root[data-theme="dark"] .bar.ok>i{background:#30d158} :root[data-theme="dark"] .bar.warn>i{background:#ff9f0a} :root[data-theme="dark"] .bar.bad>i{background:#ff453a}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:12px 0;border-bottom:.5px solid var(--sep);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.list li:last-child{border-bottom:0}
+.grow{flex:1;min-width:0}
+.callout{border-left:0;background:var(--info-bg);padding:12px 16px;border-radius:14px;margin:8px 0 14px}
+.callout.warn{background:var(--warn-bg)}
+.callout.bad{background:var(--bad-bg)}
+.callout.ok{background:var(--ok-bg)}
+
+/* Segmented Control (Tabs, Planungsart) und Schritte */
+.tabs{display:inline-flex;gap:var(--gap);flex-wrap:wrap;margin-bottom:14px;background:var(--fill);padding:4px;border-radius:14px}
+.tabs button{background:transparent;color:var(--text);font-weight:500;border-radius:10px;min-height:calc(var(--tap) - 8px)}
+@media (pointer: coarse){ .tabs button{min-height:48px} }
+.tabs button:hover{background:var(--fill)}
+.tabs [aria-selected="true"]{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+:root[data-theme="dark"] .tabs [aria-selected="true"]{background:#636366;color:#fff}
+.stepper{display:flex;gap:var(--gap);flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.stepper button{border-radius:999px;background:var(--surface);color:var(--text);font-weight:500;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .stepper button{background:var(--surface-2)}
+.stepper button[aria-current="step"],:root[data-theme="dark"] .stepper button[aria-current="step"]{background:var(--primary);color:var(--on-primary);font-weight:600}
+
+/* Tabellen als ruhige Listen; unter 760 px als gruppierte Zellen */
+table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rt th,.rt td{text-align:left;padding:11px 10px;border-bottom:.5px solid var(--sep);vertical-align:top}
+.rt th{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.rt tbody tr:last-child td{border-bottom:0}
+.rt tr:hover td{background:var(--surface-2)}
+@media (max-width:760px){
+  .rt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}
+  .rt tr{border:0;border-radius:14px;margin-bottom:10px;padding:4px 14px;background:var(--surface-2)}
+  .rt tr:hover td{background:transparent}
+  .rt td{border-bottom:.5px solid var(--sep);padding:9px 0;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px}
+  .rt td:last-child{border-bottom:0}
+  .rt td::before{content:attr(data-label);font-weight:500;color:var(--muted);font-size:.875rem}
+  .rt td[data-label=""]{grid-template-columns:1fr}
+  .rt td[data-label=""]::before{display:none}
+}
+
+/* Tooltips wie macOS-Hilfetexte */
+[data-tip]{position:relative}
+[data-tip]:hover::before,[data-tip]:focus-visible::before{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:var(--material);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--text);padding:6px 10px;border-radius:8px;font-size:.8125rem;font-weight:500;
+  white-space:normal;width:max-content;max-width:260px;z-index:100;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.18),0 0 0 .5px var(--sep)}
+@media (pointer:coarse){ [data-tip]:hover::before{display:none} }
+
+/* Karte */
+.map-wrap{position:relative}
+.map{width:100%;max-width:1200px;height:auto;display:block;border-radius:18px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#eef3ea;touch-action:none;cursor:crosshair}
+:root[data-theme="dark"] .map{background:#1e2a22}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.875rem;margin-top:10px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid}
+
+/* Checkliste im Stil der App „Erinnerungen“ */
+.ck-item{display:flex;align-items:center;gap:14px;padding:6px 8px;border-radius:14px;flex-wrap:nowrap;border-bottom:.5px solid var(--sep)}
+.ck-item:last-child{border-bottom:0}
+.ck-item.cur{background:var(--primary-soft)}
+.ck-toggle{min-width:var(--tap);width:var(--tap);padding:0;font-size:1.25rem;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:#fff}
+.ck-toggle:hover{background:var(--fill)}
+.ck-item.done .ck-toggle{background:#248a3d;box-shadow:none;color:#fff}
+:root[data-theme="dark"] .ck-item.done .ck-toggle{background:#30d158;color:#002b0c}
+.ck-item.done .ck-text{color:var(--muted)}
+.ck-item.def .ck-text{color:var(--bad)}
+.ck-text{flex:1;min-width:0}
+
+/* Risiko-Matrix */
+.matrix{display:grid;grid-template-columns:auto repeat(5,minmax(48px,1fr));gap:8px;max-width:540px}
+.matrix button{padding:0;min-width:48px;border-radius:12px;font-variant-numeric:tabular-nums}
+.matrix .ax{font-size:.75rem;color:var(--muted);display:grid;place-items:center;text-align:center;font-weight:500}
+.r-low{background:var(--ok-bg);color:var(--ok)} .r-mid{background:var(--warn-bg);color:var(--warn)} .r-high{background:var(--bad-bg);color:var(--bad)}
+.matrix button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px currentColor;font-weight:800}
+
+/* KI-Chat im Stil von „Nachrichten“ */
+.chat{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow-y:auto;padding:4px}
+.msg{padding:10px 14px;border-radius:20px;max-width:min(100%,820px)}
+.msg.me{align-self:flex-end;background:var(--primary);color:var(--on-primary);border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--surface-2);border:0;border-bottom-left-radius:6px}
+.claim{padding:6px 10px;border-radius:10px;margin:4px 0}
+.claim.unsure{background:var(--warn-bg);border-left:0}
+.claim.sure{border-left:0;padding-left:2px}
+.src-btn{min-height:30px;min-width:30px;padding:0 8px;font-size:.8125rem;border-radius:999px;vertical-align:baseline}
+@media (pointer:coarse){ .src-btn{min-height:48px;min-width:48px} }
+
+/* Sheets, HUD-Meldungen */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(96vw,760px);width:100%;background:var(--surface);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:.5px solid var(--sep);gap:8px}
+.dlg-head h2{font-size:1.125rem}
+.dlg-head .btn-ghost{border-radius:50%;background:var(--fill)}
+.dlg-body{padding:20px;max-height:70vh;overflow-y:auto}
+.dlg-foot{padding:14px 20px;border-top:.5px solid var(--sep);display:flex;gap:var(--gap);justify-content:flex-end;flex-wrap:wrap}
+.dlg-foot button{border-radius:999px}
+#toasts{position:fixed;right:20px;bottom:100px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,420px)}
+.toast{background:var(--material);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--text);border:0;padding:12px 16px 12px 44px;border-radius:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 .5px var(--sep);position:relative;font-weight:500}
+.toast::before{content:"✓";position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:#248a3d;color:#fff}
+.toast.bad::before{content:"!";background:#d70015} .toast.warn::before{content:"!";background:#c93400}
+.flight-banner{background:var(--ok-bg);color:var(--ok);border:0;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-weight:600;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.alarm-banner{background:var(--bad-bg);color:var(--bad);border:0;border-radius:16px;padding:12px 16px;margin-bottom:18px;font-weight:600;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status-line{font-size:.8125rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;border-top:.5px solid var(--sep);padding-top:12px}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.chips .btn-ghost{background:var(--fill);border-radius:999px;font-weight:500}
+.hbar{display:grid;grid-template-columns:minmax(80px,140px) 1fr auto;gap:10px;align-items:center;margin:8px 0}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+@media print{ nav.side,header.top,.safety-bar,#toasts{display:none!important} .app{display:block} }
+
+/* ===================== v3: Informationsarchitektur & Zustände ===================== */
+.eyebrow{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:32px;border-radius:28px;background:var(--surface);box-shadow:var(--shadow);margin:0 0 8px}
+:root[data-theme="dark"] .hero{box-shadow:inset 0 0 0 .5px var(--line-soft)}
+.hero-s{padding:24px;gap:24px;margin-bottom:24px}
+.hero h2{font-size:clamp(1.5rem,3vw,2.25rem);font-weight:700;letter-spacing:-.025em;margin:4px 0 6px}
+.hero-actions{margin-top:20px}
+.hero-actions button{border-radius:999px}
+.hero-actions .btn-primary{min-height:56px;padding:0 28px;font-size:1.0625rem}
+.hero details.more{padding:0;margin-top:16px}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:20px;gap:16px;border-radius:24px}.hero .ring{width:108px;height:108px}.hero .ring>div{width:86px;height:86px}.hero .ring b{font-size:1.75rem}.hero-actions .btn-primary{flex:1 1 100%}}
+.why{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.why li{padding-left:22px;position:relative}
+.why li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.ring{--p:0;--c:var(--primary);width:144px;height:144px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--fill-2) 0);display:grid;place-items:center;flex:0 0 auto}
+.ring>div{width:116px;height:116px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring b{font-size:2.25rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ring span{font-size:.75rem;color:var(--muted);font-weight:600}
+.r-ok{--c:#248a3d}.r-warn{--c:#c93400}.r-bad{--c:#d70015}
+:root[data-theme="dark"] .r-ok{--c:#30d158}:root[data-theme="dark"] .r-warn{--c:#ff9f0a}:root[data-theme="dark"] .r-bad{--c:#ff453a}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9375rem;padding:6px 14px 6px 12px;border-radius:999px;max-width:100%}
+.verdict.big{font-size:1.0625rem;padding:8px 16px 8px 14px;margin-top:6px}
+.verdict .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.v-go{background:var(--ok-bg);color:var(--ok)}.v-cond{background:var(--warn-bg);color:var(--warn)}.v-nogo{background:var(--bad-bg);color:var(--bad)}.v-open{background:var(--fill);color:var(--muted)}
+.section{margin-top:40px}
+.section-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;margin:0 0 12px}
+.section-h h2{font-size:inherit;margin:0}
+.glance{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.glance .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;text-align:left;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);min-height:132px;font-weight:400;text-decoration:none;width:100%}
+:root[data-theme="dark"] .glance .tile{box-shadow:inset 0 0 0 .5px var(--line-soft)}
+.glance .tile:hover{background:var(--surface);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tile-big{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.tile-sub{color:var(--muted);font-size:.875rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.d-go{background:#248a3d}.d-cond{background:#c93400}.d-nogo{background:#d70015}.d-open{background:var(--line)}
+:root[data-theme="dark"] .d-go{background:#30d158}:root[data-theme="dark"] .d-cond{background:#ff9f0a}:root[data-theme="dark"] .d-nogo{background:#ff453a}
+details.more{margin-top:12px;padding:0 20px}
+details.more>summary{min-height:56px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;list-style:none;border-radius:12px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(45deg)}
+details.more[open]{padding-bottom:20px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:28px 16px;color:var(--muted)}
+.empty .ico{width:48px;height:48px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:1.25rem;font-weight:700}
+.empty.done .ico{background:var(--ok-bg);color:var(--ok);animation:pop .4s ease-out}
+.subnav{margin-bottom:24px}
+.cnt{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#d70015;color:#fff;font-size:.75rem;font-weight:700;display:inline-grid;place-items:center;letter-spacing:0}
+nav.side a[aria-current="page"] .cnt{background:#fff;color:#b00012}
+:root[data-theme="dark"] .cnt{background:#ff6961;color:#2a0000}
+/* Rückmeldungen: ruhig, kurz, abschaltbar über prefers-reduced-motion */
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.view-enter{animation:fadein .22s ease-out}
+.toast{animation:fadein .25s ease-out}
+.just{animation:pop .32s ease-out}
+.skeleton{background:linear-gradient(90deg,var(--fill) 25%,var(--fill-2) 50%,var(--fill) 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-radius:8px;height:14px;margin:12px 0}
+.typing{display:inline-flex;gap:6px;align-items:center}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+/* Tab-Bar (Smartphone/kleines Tablet): 5 Bereiche statt 12 Menüpunkte */
+.tabbar{display:none}
+@media (max-width:1023px){
+  nav.side,.menu-btn{display:none!important}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:61;gap:2px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+    background:var(--material);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep)}
+  .tabbar a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;min-width:48px;font-size:.6875rem;font-weight:600;color:var(--muted);text-decoration:none;border-radius:12px}
+  .tabbar a[aria-current="page"]{color:var(--primary)}
+  .tabbar .cnt{position:absolute;top:2px;left:calc(50% + 4px);margin:0}
+  .safety-bar{bottom:calc(64px + env(safe-area-inset-bottom))}
+  main{padding-bottom:210px}
+  #toasts{bottom:150px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px) and (max-width:1023px){
+  .safety-bar{top:0;height:auto;bottom:calc(64px + env(safe-area-inset-bottom));padding-top:12px}
+  main{padding-bottom:90px}
+}
+/* Feldmodus: reduziert, große Ziele, ein Schritt pro Bildschirm */
+body.fm-on{overflow:hidden}
+.field-mode{position:fixed;inset:0;z-index:300;background:var(--bg);color:var(--text);display:flex;flex-direction:column;gap:16px;
+  padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:auto;animation:fadein .2s ease-out}
+.fm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:900px;width:100%;margin:0 auto}
+.fm-head b{font-size:1.125rem}
+.fm-head button{border-radius:999px}
+.fm-progress{display:flex;flex-direction:column;gap:8px;font-weight:600;color:var(--muted);max-width:900px;width:100%;margin:0 auto}
+.fm-progress .bar{height:12px}
+.fm-center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:900px;width:100%;margin:0 auto}
+.fm-step{font-size:clamp(1.75rem,6vw,3rem);font-weight:700;line-height:1.15;letter-spacing:-.03em;margin:12px 0}
+.fm-big{font-size:clamp(3.5rem,16vw,7rem);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;margin:8px 0}
+.fm-sub{font-size:1.125rem;color:var(--muted)}
+.fm-check{width:96px;height:96px;border-radius:50%;background:#248a3d;color:#fff;font-size:3rem;display:grid;place-items:center;animation:pop .4s ease-out}
+.fm-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;width:100%;margin:0 auto}
+.fm-actions button{min-height:76px;font-size:1.25rem;border-radius:20px}
+.fm-actions .btn-primary{grid-column:1/-1;min-height:96px;font-size:1.5rem}
+.fm-actions .fm-wide{grid-column:1/-1}
+@media (orientation:landscape) and (max-height:600px){.fm-actions{grid-template-columns:repeat(4,1fr)}.fm-actions .btn-primary{grid-column:span 2;min-height:76px}.fm-actions .fm-wide{grid-column:span 2}}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="app">
+  <header class="top" role="banner">
+    <button class="menu-btn btn-ghost" id="menuBtn" data-act="menu" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidenav">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <div class="brand"><span class="brand-logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3m4 0l3-3M7 17l3-3m4 0l3 3"/><rect x="9" y="9" width="6" height="6" rx="1"/></g></svg></span>
+      <span>UAV-Einsatzplattform<small>Klick-Prototyp v3 · Beispieldaten</small></span></div>
+    <div class="top-actions">
+      <div class="presence" aria-label="Gleichzeitig angemeldet" id="presence"></div>
+      <button class="btn-ghost" data-act="search" data-tip="Suche (/ oder Strg+K)" aria-label="Suche öffnen">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="btn-ghost" data-act="theme" id="themeBtn" data-tip="Tag-/Nachtmodus umschalten" aria-label="Farbmodus umschalten">◐</button>
+      <button class="btn-ghost" data-act="help" data-tip="Tastenkürzel und Hilfe (?)" aria-label="Hilfe und Tastenkürzel">?</button>
+      <div class="who"><label for="userSel">Angemeldet als</label><select id="userSel" aria-label="Benutzer wechseln (Login simulieren)"></select></div>
+      <div class="safety-inline" id="safetyInline"></div>
+    </div>
+  </header>
+  <nav class="side" id="sidenav" aria-label="Hauptnavigation"></nav>
+  <main id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+</div>
+<div class="safety-bar" id="safetyBar" role="region" aria-label="Sicherheitskritische Aktionen"></div>
+<nav class="tabbar" id="tabbar" aria-label="Bereiche"></nav>
+<div id="fieldMode" hidden></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="sr-live" class="sr-only" aria-live="assertive"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgInner"></div></dialog>
+
+<script>
+"use strict";
+/* =========================================================================
+   UAV-Einsatzplattform – Klick-Prototyp
+   Ein Dokument, offline lauffähig. Alle Daten sind Beispieldaten, die im
+   localStorage des Browsers liegen. "Server" und "API" werden im Browser
+   simuliert (Rechteprüfung, Versionierung, Audit-Log mit Hash-Kette).
+   ========================================================================= */
+const KEY = 'uav-prototyp-v3';
+const NOW = new Date();
+const PX_M = 10; // Kartenmaßstab: 1 px = 10 m
+
+/* ---------- Hilfsfunktionen ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt1 = n => (Math.round(n*10)/10).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmt0 = n => Math.round(n).toLocaleString('de-DE');
+function dAt(off,h=0,m=0){const x=new Date(NOW);x.setDate(x.getDate()+off);x.setHours(h,m,0,0);return x.toISOString();}
+function dayOff(iso){const a=new Date(iso);a.setHours(0,0,0,0);const b=new Date(NOW);b.setHours(0,0,0,0);return Math.round((a-b)/864e5);}
+function fDate(iso){return new Date(iso).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});}
+function fDT(iso){return new Date(iso).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function fTime(iso){return new Date(iso).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function fTS(iso){return new Date(iso).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function relDay(iso){const o=dayOff(iso);return o===0?'heute':o===1?'morgen':o===-1?'gestern':o>0?`in ${o} Tagen`:`vor ${-o} Tagen`;}
+function daysUntil(iso){return Math.round((new Date(iso)-NOW)/864e5);}
+function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(16).padStart(14,'0');}
+const badge=(t,c)=>`<span class="badge b-${c}">${esc(t)}</span>`;
+const bar=(pct,c)=>`<div class="bar ${c||''}" role="img" aria-label="${Math.round(pct)} %"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`;
+function table(cols,rows,cap){return `<table class="rt">${cap?`<caption class="sr-only">${esc(cap)}</caption>`:''}<thead><tr>${cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+  rows.length?rows.map(r=>`<tr>${r.map((v,i)=>`<td data-label="${esc(cols[i])}">${v}</td>`).join('')}</tr>`).join(''):`<tr><td data-label="" colspan="${cols.length}"><div class="empty"><span class="ico" aria-hidden="true">○</span><span>Keine Einträge</span></div></td></tr>`}</tbody></table>`;}
+
+/* ---------- Icons ---------- */
+const IC={
+ dash:'M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z',
+ plan:'M4 19l5-14 5 9 3-5 3 10zM4 19h16',
+ check:'M9 11l3 3 8-8M4 5h3M4 12h3M4 19h16',
+ log:'M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5',
+ fleet:'M12 4v4M4 8h16M7 8l-2 8h14l-2-8M9 20h6',
+ maint:'M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9a4 4 0 0 1-1-1z',
+ logi:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+ safety:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5',
+ crew:'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 3-6 6-6s6 2.5 6 6M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-4.5-5.6',
+ ai:'M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z',
+ audit:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4',
+ more:'M4 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M10.4 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M16.8 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0',
+ admin:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.4-1.4.2-2-3-1-1 2h-2l-1-2-3 1 .2 2L6.6 7.2 4.6 7 3.6 10l2 1v2l-2 1 1 3 2-.2 1.4 1.4-.2 2 3 1 1-2h2l1 2 3-1-.2-2 1.4-1.4 2 .2 1-3-2-1z'
+};
+const icon=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+
+/* ---------- Ansichten & Rechte ---------- */
+const VIEWS=[
+ {id:'dash',label:'Heute',key:'d',perm:'dash.view'},
+ {id:'plan',label:'Einsatzplanung',key:'p',perm:'plan.view'},
+ {id:'check',label:'Checkliste',key:'c',perm:'check.view'},
+ {id:'log',label:'Flugbuch',key:'f',perm:'log.view'},
+ {id:'fleet',label:'Flotte & Parameter',key:'u',perm:'fleet.view'},
+ {id:'maint',label:'Wartung & Mängel',key:'w',perm:'maint.view'},
+ {id:'logi',label:'Logistik',key:'l',perm:'logi.view'},
+ {id:'safety',label:'Sicherheit',key:'s',perm:'safety.view'},
+ {id:'crew',label:'Personal & Nachweise',key:'n',perm:'crew.view'},
+ {id:'ai',label:'KI-Assistent',key:'k',perm:'ai.view'},
+ {id:'audit',label:'Audit-Log',key:'a',perm:'audit.view'},
+ {id:'admin',label:'Administration',key:'r',perm:'admin.view'},
+];
+/* v3: 5 Bereiche statt 12 Menüpunkte (Hick's Law); Unterbereiche als Segmented Control */
+const GROUPS=[
+ {id:'heute',label:'Heute',icon:'dash',views:['dash']},
+ {id:'einsatz',label:'Einsätze',icon:'plan',views:['plan','check','log']},
+ {id:'flotte',label:'Flotte',icon:'fleet',views:['fleet','maint','logi']},
+ {id:'meld',label:'Meldungen',icon:'safety',views:['safety']},
+ {id:'mehr',label:'Mehr',icon:'more',views:['crew','ai','audit','admin']},
+];
+const viewById=id=>VIEWS.find(v=>v.id===id);
+const groupOf=id=>GROUPS.find(g=>g.views.includes(id))||GROUPS[0];
+const firstAllowed=g=>g.views.find(id=>can(viewById(id).perm));
+function groupCount(g){let n=0;
+ if(g.id==='meld'&&can('safety.view'))n=S.reports.filter(r=>r.status==='neu').length;
+ if(g.id==='flotte'&&can('maint.view'))n=S.uavs.filter(u=>u.status!=='bereit'||u.interval-u.since<0).length;
+ return n?`<span class="cnt" aria-label="${n} offen">${n}</span>`:'';}
+function subnav(v){const g=groupOf(v.id);const vs=g.views.filter(id=>can(viewById(id).perm));if(vs.length<2)return'';
+ return`<div class="tabs subnav" role="tablist" aria-label="${g.label}">${vs.map(id=>`<button role="tab" aria-selected="${id===v.id}" data-act="goto" data-id="${id}">${viewById(id).label}</button>`).join('')}</div>`;}
+const PERM_LABELS={
+ 'dash.view':'Lagebild sehen','plan.view':'Einsätze sehen','plan.write':'Einsätze anlegen/ändern','plan.handover':'Planung übernehmen (Crew)',
+ 'check.view':'Checklisten sehen','check.write':'Checklisten abhaken','flight.start':'Flug starten/beenden','emergency':'Notfall melden',
+ 'log.view':'Flugbuch sehen','log.write':'Flugbuch eintragen','fleet.view':'Flotte sehen','fleet.write':'Fahrzeugparameter ändern',
+ 'maint.view':'Wartung sehen','maint.report':'Mängel melden','maint.write':'Wartung/Mängel bearbeiten, UAV sperren',
+ 'logi.view':'Logistik sehen','logi.write':'Bestand/Wareneingang/Inventur buchen','safety.view':'Sicherheitsmeldungen sehen',
+ 'safety.report':'Sicherheitsmeldung aufnehmen','safety.write':'Gefahren bewerten, Maßnahmen festlegen','crew.view':'Personal & Nachweise sehen',
+ 'crew.write':'Nachweise pflegen','ai.view':'KI-Assistent nutzen','audit.view':'Audit-Log einsehen','admin.view':'Administration einsehen',
+ 'admin.write':'Rollen, Rechte, Schnittstellen, Backup/Update'
+};
+const ALL_VIEW=VIEWS.map(v=>v.perm);
+function defaultRoles(){return{
+ pilot:{name:'Pilot',perms:['dash.view','plan.view','plan.handover','check.view','check.write','flight.start','emergency','log.view','log.write','fleet.view','maint.view','maint.report','safety.view','safety.report','crew.view','ai.view']},
+ techniker:{name:'Techniker',perms:['dash.view','plan.view','fleet.view','fleet.write','maint.view','maint.report','maint.write','log.view','logi.view','safety.view','safety.report','ai.view','emergency']},
+ logistiker:{name:'Logistiker',perms:['dash.view','logi.view','logi.write','fleet.view','maint.view','safety.view','safety.report','ai.view','emergency']},
+ sicherheit:{name:'Sicherheitsbeauftragter',perms:['dash.view','plan.view','safety.view','safety.report','safety.write','log.view','fleet.view','maint.view','crew.view','audit.view','ai.view','emergency']},
+ vuab:{name:'Verantwortlicher UAV-Betrieb',perms:[...ALL_VIEW.filter(p=>p!=='admin.view'),'plan.write','plan.handover','check.write','flight.start','emergency','log.write','fleet.write','maint.report','crew.write','safety.report']},
+ leitstelle:{name:'Leitstelle (Führung)',perms:['dash.view','plan.view','plan.write','check.view','log.view','fleet.view','maint.view','logi.view','safety.view','safety.report','crew.view','ai.view','emergency']},
+ admin:{name:'Administrator',perms:[...ALL_VIEW,'admin.write']},
+ pruefer:{name:'Prüfer (nur lesen)',perms:[...ALL_VIEW]},
+};}
+
+/* ---------- Wetter (DWD, simuliert) ---------- */
+const STATIONS={
+ P:{name:'Potsdam',id:'10379',w:5,amp:1.5,ph:4,g:1.4,dir:240,t:3,rain:h=>((h%24)>=15&&(h%24)<=17)?0.8:0},
+ B:{name:'Berlin-Tempelhof',id:'10384',w:3.5,amp:1,ph:4,g:1.35,dir:200,t:2,rain:()=>0},
+ F:{name:'Frankfurt (Oder)',id:'10393',w:7,amp:4,ph:2,g:1.5,dir:275,t:1,rain:h=>((h%24)>=5&&(h%24)<=9)?3.2:0},
+};
+function wx(st,iso){const b=STATIONS[st];const t=new Date(iso);const h=dayOff(iso)*24+t.getHours()+t.getMinutes()/60;
+ const wind=Math.max(0.5,b.w+b.amp*Math.sin((h-b.ph)/24*2*Math.PI)+0.6*Math.sin(h*1.7));
+ return{wind,gust:wind*b.g,dir:(b.dir+18*Math.sin(h/5)+360)%360,temp:b.t+4*Math.sin((h-9)/24*2*Math.PI)+(S.wxShift||0)*0,
+  rain:b.rain(Math.floor(h)),vis:b.rain(Math.floor(h))>2?4:15};}
+function dwdWarnings(st){return st==='F'?[{lvl:'warn',txt:'Amtliche WARNUNG vor STURMBÖEN (Stufe 2) – morgens Böen bis 17 m/s aus West'}]:st==='P'?[{lvl:'info',txt:'Vorabinformation: leichter Regen am Nachmittag'}]:[];}
+const RAIN_LIM={kein:0.1,leicht:2.5,mittel:7.5};
+const RAIN_TXT={kein:'nicht regenfest',leicht:'leichter Regen (≤ 2,5 mm/h)',mittel:'mäßiger Regen (≤ 7,5 mm/h)'};
+function dirTxt(d){return ['N','NO','O','SO','S','SW','W','NW'][Math.round(d/45)%8];}
+
+/* ---------- Geozonen (Beispieldaten, fiktiv) ---------- */
+const ZONES=[
+ {id:'Z1',name:'Kontrollzone Flugplatz Musterstadt (CTR)',type:'Kontrollzone',shape:'circle',cx:690,cy:90,r:110,auth:'Flugsicherung Tower Musterstadt',tel:'+49 331 555-0101',funk:'TWR 118,805 MHz',auflage:'Flugverkehrskontrollfreigabe erforderlich, max. 50 m AGL'},
+ {id:'Z2',name:'Naturschutzgebiet Havelauen',type:'Naturschutzgebiet',shape:'rect',x:120,y:250,w:220,h:150,auth:'Untere Naturschutzbehörde Landkreis',tel:'+49 331 555-0230',funk:'kein Funk – telefonische Anmeldung',auflage:'Anmeldung vorab, Mindesthöhe 100 m über Brutgebieten meiden'},
+ {id:'Z3',name:'Justizvollzugsanstalt Musterstadt',type:'Sicherheitsobjekt',shape:'rect',x:470,y:330,w:70,h:60,auth:'JVA Musterstadt, Sicherheitsdienst',tel:'+49 331 555-0377',funk:'BOS-Digitalfunk TG „JVA-MU“',auflage:'Überflug nur mit Zustimmung der Anstaltsleitung'},
+ {id:'Z4',name:'Hubschrauberlandeplatz Klinikum',type:'Landeplatz',shape:'circle',cx:420,cy:150,r:45,auth:'Integrierte Rettungsleitstelle',tel:'+49 331 555-0112',funk:'BOS-Digitalfunk TG „RLS-Muster“',auflage:'Abstimmung mit RTH-Betrieb, Ausweichhöhe festlegen'},
+ {id:'Z5',name:'Wohngebiet Nord',type:'Wohngrundstücke',shape:'rect',x:220,y:40,w:160,h:110,auth:'Ordnungsamt Musterstadt',tel:'+49 331 555-0450',funk:'kein Funk – telefonische Anmeldung',auflage:'Überflug nur im behördlichen Einsatz, Privatsphäre beachten'},
+ {id:'Z6',name:'Bundesstraße B 2',type:'Bundesfernstraße',shape:'rect',x:560,y:180,w:14,h:320,auth:'Straßenverkehrsbehörde / Autobahnpolizei',tel:'+49 331 555-0520',funk:'BOS-Digitalfunk TG „VK-Süd“',auflage:'Seitlicher Abstand 10 m, Querung nur zügig'},
+];
+function inZone(p,z){return z.shape==='circle'?Math.hypot(p[0]-z.cx,p[1]-z.cy)<=z.r:(p[0]>=z.x&&p[0]<=z.x+z.w&&p[1]>=z.y&&p[1]<=z.y+z.h);}
+function inPoly(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))c=!c;}return c;}
+function zonesHit(mode,pts){if(pts.length<2)return[];const segs=[];for(let i=0;i<pts.length-1;i++)segs.push([pts[i],pts[i+1]]);if(mode==='area'&&pts.length>2)segs.push([pts[pts.length-1],pts[0]]);
+ return ZONES.filter(z=>{for(const[a,b]of segs){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);for(let k=0;k<=n;k++){const t=k/n;if(inZone([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],z))return true;}}
+  if(mode==='area'&&pts.length>2){const c=z.shape==='circle'?[z.cx,z.cy]:[z.x+z.w/2,z.y+z.h/2];if(inPoly(c,pts))return true;}return false;});}
+
+/* ---------- Routen-, Wind- und Reichweitenprüfung ---------- */
+function legsOf(mode,pts){const L=[];if(pts.length<2)return L;
+ const add=(a,b,kind)=>{const dx=b[0]-a[0],dy=b[1]-a[1];const d=Math.hypot(dx,dy)*PX_M;if(d<1)return;L.push({d,hdg:(Math.atan2(dx,-dy)*180/Math.PI+360)%360,kind});};
+ for(let i=0;i<pts.length-1;i++)add(pts[i],pts[i+1],'Strecke');
+ if(mode==='route')add(pts[pts.length-1],pts[0],'Rückflug');
+ else if(pts.length>2){add(pts[pts.length-1],pts[0],'Rand');
+  let a=0;for(let i=0,j=pts.length-1;i<pts.length;j=i++)a+=(pts[j][0]+pts[i][0])*(pts[j][1]-pts[i][1]);a=Math.abs(a/2)*PX_M*PX_M;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const wide=(Math.max(...xs)-Math.min(...xs))>=(Math.max(...ys)-Math.min(...ys));
+  const sweep=60;const total=a/sweep;const n=Math.max(2,Math.round(Math.sqrt(a)/sweep));
+  for(let k=0;k<n;k++)L.push({d:total/n,hdg:wide?(k%2?270:90):(k%2?180:0),kind:'Suchmuster'});}
+ return L;}
+function evalRoute(mode,pts,u,w){
+ const p=u.params,legs=legsOf(mode,pts),reasons=[];let need=0,dist=0,maxH=0,maxT=0,maxC=0;let impossible=false;
+ for(const l of legs){const rel=(w.dir-l.hdg)*Math.PI/180;const hw=w.wind*Math.cos(rel);const hg=w.gust*Math.cos(rel);const cg=Math.abs(w.gust*Math.sin(rel));
+  maxH=Math.max(maxH,hg);maxT=Math.max(maxT,-hg);maxC=Math.max(maxC,cg);
+  const gs=p.cruise-hw;if(gs<1.5){impossible=true;continue;}
+  const factor=Math.max(0.7,1+p.windfaktor*hw/p.cruise);l.hw=hw;l.gs=gs;l.min=l.d/gs/60*factor;need+=l.min;dist+=l.d;}
+ const avail=p.endurance*0.8;
+ if(maxH>p.windFront)reasons.push(`Gegenwind (Böen) ${fmt1(maxH)} m/s > Grenze ${p.windFront} m/s`);
+ if(maxT>p.windHeck)reasons.push(`Rückenwind (Böen) ${fmt1(maxT)} m/s > Grenze ${p.windHeck} m/s`);
+ if(maxC>p.windSeite)reasons.push(`Seitenwind (Böen) ${fmt1(maxC)} m/s > Grenze ${p.windSeite} m/s`);
+ if(w.temp<p.tMin||w.temp>p.tMax)reasons.push(`Temperatur ${fmt1(w.temp)} °C außerhalb ${p.tMin} … ${p.tMax} °C`);
+ if(w.rain>RAIN_LIM[p.regen])reasons.push(`Niederschlag ${fmt1(w.rain)} mm/h > Regenfestigkeit (${RAIN_TXT[p.regen]})`);
+ if(w.gust>p.vmax*0.66)reasons.push(`Böen ${fmt1(w.gust)} m/s > 2/3 der Höchstgeschwindigkeit (${p.vmax} m/s)`);
+ if(impossible)reasons.push('Gegenwind größer als Reisegeschwindigkeit – Strecke nicht fliegbar');
+ const rangeOk=need<=avail;if(!rangeOk&&legs.length)reasons.push(`Energiebedarf ${fmt1(need)} min > verfügbar ${fmt1(avail)} min (80 % von ${p.endurance} min)`);
+ return{legs,need,avail,dist,maxH,maxT,maxC,reasons,ok:legs.length>0&&reasons.length===0,limitOk:reasons.filter(r=>!r.startsWith('Energie')).length===0,rangeOk};}
+function riskOf(e,ev,hits){let s=0;const notes=[];
+ if(hits.some(z=>z.type==='Kontrollzone')){s+=2;notes.push('Flugbetrieb in kontrolliertem Luftraum');}
+ if(hits.some(z=>z.type==='Wohngrundstücke'||z.type==='Bundesfernstraße')){s+=2;notes.push('Bodenrisiko: Überflug bewohnter Gebiete/Verkehrswege');}
+ if(hits.some(z=>z.type==='Landeplatz')){s+=1;notes.push('Mögliche Begegnung mit Rettungshubschrauber');}
+ if(ev&&!ev.limitOk){s+=3;notes.push('Fahrzeuggrenzen bei aktuellem Wetter überschritten');}
+ else if(ev&&ev.maxC>0.8*(uavById(e.uav)?.params.windSeite||99)){s+=1;notes.push('Seitenwind nahe Grenzwert');}
+ return{level:s>=5?'hoch':s>=2?'mittel':'niedrig',cls:s>=5?'bad':s>=2?'warn':'ok',notes};}
+
+/* ---------- Seed-Daten ---------- */
+function seed(){
+ const users=[
+  {id:'u1',name:'Jana Weber',role:'pilot',fn:'Fernpilotin'},{id:'u2',name:'Deniz Kaya',role:'pilot',fn:'Fernpilot / Luftraumbeobachter'},
+  {id:'u3',name:'Tobias Brandt',role:'techniker',fn:'Techniker'},{id:'u4',name:'Sabine Lorenz',role:'logistiker',fn:'Logistikerin'},
+  {id:'u5',name:'Markus Hoffmann',role:'vuab',fn:'Verantwortlicher UAV-Betrieb'},{id:'u6',name:'Ayşe Demir',role:'sicherheit',fn:'Sicherheitsbeauftragte'},
+  {id:'u7',name:'Frank Albers',role:'leitstelle',fn:'Führung Leitstelle'},{id:'u8',name:'Lea Schubert',role:'admin',fn:'Administratorin'},
+  {id:'u9',name:'Dr. Paul Richter',role:'pruefer',fn:'Prüfer'},{id:'u10',name:'Nils Becker',role:'pilot',fn:'Fernpilot'},
+ ];
+ const P=(endurance,cruise,vmax,front,heck,seite,regen,tMin,tMax,wf)=>({endurance,cruise,vmax,windFront:front,windHeck:heck,windSeite:seite,regen,tMin,tMax,windfaktor:wf});
+ const uavs=[
+  {id:'UAV-01',name:'Falke 1',model:'Quadrokopter, mittel (9 kg)',size:'mittel',status:'bereit',total:312.5,since:41.2,interval:50,params:P(38,15,23,12,14,10,'leicht',-20,50,1.0),version:1},
+  {id:'UAV-02',name:'Falke 2',model:'Quadrokopter, mittel (9 kg)',size:'mittel',status:'bereit',total:188.0,since:12.0,interval:50,params:P(38,15,23,12,14,10,'leicht',-20,50,1.0),version:1},
+  {id:'UAV-03',name:'Sperling',model:'Kleinmultikopter (0,9 kg)',size:'klein',status:'bereit',total:96.4,since:29.5,interval:30,params:P(30,12,19,8,10,7,'kein',-10,40,0.7),version:1},
+  {id:'UAV-04',name:'Adler',model:'VTOL-Starrflügler, groß (14 kg)',size:'groß',status:'bereit',total:421.0,since:70.0,interval:100,params:P(90,22,30,14,16,9,'mittel',-20,45,1.4),version:1},
+  {id:'UAV-05',name:'Falke 3',model:'Quadrokopter, mittel (9 kg)',size:'mittel',status:'gesperrt',total:355.8,since:52.0,interval:50,params:P(38,15,23,12,14,10,'leicht',-20,50,1.0),version:1},
+ ];
+ const C=(t,off)=>({type:t,until:dAt(off)});
+ const pilots={
+  u1:{hours:182.4,certs:[C('EU-Fernpilotenzeugnis A1/A3',420),C('EU-Fernpilotenzeugnis A2',210),C('Befähigung STS / Kategorie „speziell“',38),C('Medizinische Tauglichkeit',300)]},
+  u2:{hours:96.1,certs:[C('EU-Fernpilotenzeugnis A1/A3',700),C('EU-Fernpilotenzeugnis A2',690),C('Befähigung STS / Kategorie „speziell“',500),C('Medizinische Tauglichkeit',120)]},
+  u10:{hours:44.0,certs:[C('EU-Fernpilotenzeugnis A1/A3',300),C('EU-Fernpilotenzeugnis A2',-12),C('Befähigung STS / Kategorie „speziell“',90),C('Medizinische Tauglichkeit',25)]},
+  u5:{hours:410.2,certs:[C('EU-Fernpilotenzeugnis A1/A3',500),C('EU-Fernpilotenzeugnis A2',480),C('Befähigung STS / Kategorie „speziell“',260),C('Medizinische Tauglichkeit',200)]},
+ };
+ const ops=[
+  {id:'E-2026-117',title:'Lageerkundung Brandstelle Gewerbegebiet',place:'Musterstadt, Gewerbegebiet Süd',start:dAt(-1,10,0),dur:1.5,station:'P',uav:'UAV-01',crew:['u1','u2'],mode:'route',pts:[[480,460],[620,420],[700,470]],status:'abgeschlossen',contacted:{},owner:'u5',handover:null,version:3},
+  {id:'E-2026-118',title:'Vermisstensuche Havelauen',place:'Musterstadt, Havelauen',start:dAt(0,13,0),dur:2,station:'P',uav:'UAV-02',crew:['u1','u2'],mode:'route',pts:[[90,450],[160,300],[300,280],[330,380],[200,420]],status:'in Vorbereitung',contacted:{},owner:'u5',handover:null,version:2},
+  {id:'E-2026-119',title:'Lageerkundung Stadtfest',place:'Musterstadt, Marktplatz Nord',start:dAt(1,9,0),dur:3,station:'B',uav:'UAV-01',crew:['u5','u2'],mode:'area',pts:[[240,60],[360,62],[372,140],[250,148]],status:'geplant',contacted:{Z5:true},owner:'u5',handover:null,version:1},
+  {id:'E-2026-120',title:'Grenzraumüberwachung Abschnitt Ost',place:'Oderufer, Abschnitt Ost',start:dAt(2,8,0),dur:4,station:'F',uav:'UAV-04',crew:['u10','u1'],mode:'route',pts:[[40,480],[600,470],[760,300],[780,40]],status:'geplant',contacted:{},owner:'u7',handover:null,version:1},
+  {id:'E-2026-121',title:'Ausbildungsflug Gruppe 2',place:'Übungsgelände Nord',start:dAt(3,10,0),dur:2,station:'P',uav:'UAV-05',crew:['u2'],mode:'route',pts:[],status:'Entwurf',contacted:{},owner:'u5',handover:null,version:1},
+ ];
+ const flights=[
+  {id:'F-0412',date:dAt(-1,10,20),uav:'UAV-01',pilot:'u1',op:'E-2026-117',min:34,landings:1,note:'Wärmebild, keine Auffälligkeiten'},
+  {id:'F-0411',date:dAt(-1,11,10),uav:'UAV-01',pilot:'u2',op:'E-2026-117',min:28,landings:1,note:'Akkuwechsel nach 1. Flug'},
+  {id:'F-0410',date:dAt(-4,9,0),uav:'UAV-04',pilot:'u5',op:'E-2026-109',min:72,landings:1,note:'Streckenflug Grenzraum, Böen bis 11 m/s'},
+  {id:'F-0409',date:dAt(-6,14,30),uav:'UAV-03',pilot:'u2',op:'Übung',min:22,landings:2,note:'Innenraumtraining'},
+  {id:'F-0408',date:dAt(-9,8,45),uav:'UAV-02',pilot:'u1',op:'E-2026-104',min:31,landings:1,note:'Vermisstensuche, Person gefunden'},
+  {id:'F-0407',date:dAt(-15,16,0),uav:'UAV-05',pilot:'u10',op:'Übung',min:18,landings:1,note:'Vibration Motor 3 bemerkt → Mangel M-31'},
+  {id:'F-0406',date:dAt(-21,10,0),uav:'UAV-04',pilot:'u5',op:'E-2026-098',min:85,landings:1,note:''},
+  {id:'F-0405',date:dAt(-40,11,0),uav:'UAV-02',pilot:'u2',op:'Übung',min:26,landings:3,note:''},
+  {id:'F-0404',date:dAt(-95,9,30),uav:'UAV-03',pilot:'u10',op:'Übung',min:20,landings:2,note:''},
+ ];
+ const defects=[
+  {id:'M-31',uav:'UAV-05',title:'Vibration Motor 3 im Schwebeflug',sev:'kritisch',status:'offen',date:dAt(-15),by:'u10'},
+  {id:'M-32',uav:'UAV-04',title:'Haarriss Landekufe rechts',sev:'gering',status:'offen',date:dAt(-4),by:'u5'},
+  {id:'M-29',uav:'UAV-01',title:'Gimbal-Kalibrierung driftet',sev:'mittel',status:'behoben',date:dAt(-30),by:'u1'},
+ ];
+ const stock=[
+  {id:'A-100',name:'Flugakku Falke (TB-Serie)',cat:'Akku',qty:12,min:8,loc:'Regal A1',counted:null},
+  {id:'A-101',name:'Flugakku Sperling',cat:'Akku',qty:3,min:6,loc:'Regal A1',counted:null},
+  {id:'A-102',name:'Akku Fernsteuerung',cat:'Akku',qty:2,min:4,loc:'Regal A2',counted:null},
+  {id:'P-200',name:'Propellersatz Falke',cat:'Ersatzteil',qty:10,min:6,loc:'Regal B1',counted:null},
+  {id:'P-201',name:'Landekufe Adler (Ersatz)',cat:'Ersatzteil',qty:0,min:1,loc:'Regal B3',counted:null},
+  {id:'G-300',name:'Ladegerät Mehrfach',cat:'Gerät',qty:4,min:2,loc:'Regal C1',counted:null},
+  {id:'G-301',name:'Wärmebildkamera (Payload)',cat:'Gerät',qty:2,min:1,loc:'Tresor',counted:null},
+  {id:'S-400',name:'Warnweste „UAV-Crew“',cat:'Sicherung',qty:15,min:10,loc:'Fahrzeug 2',counted:null},
+  {id:'S-401',name:'Absperrband (Rolle)',cat:'Sicherung',qty:5,min:3,loc:'Fahrzeug 2',counted:null},
+ ];
+ const receipts=[{date:dAt(-3,9,12),item:'A-100',qty:4,doc:'LS-55120',by:'u4'},{date:dAt(-12,14,5),item:'P-200',qty:6,doc:'LS-54877',by:'u4'}];
+ const reports=[
+  {id:'S-13',date:dAt(-2,17,40),type:'Gefahr',title:'Akku-Aufblähung beim Laden (Flugakku Falke)',desc:'Beim Laden im Fahrzeug wurde ein aufgeblähter Akku festgestellt. Akku isoliert.',by:'u3',status:'neu',p:null,s:null,measure:'',resp:'',due:''},
+  {id:'S-12',date:dAt(-8,10,5),type:'Beinahe-Vorfall',title:'Annäherung an Vogelschwarm über Havel',desc:'Schwarm kreuzte die Flugbahn in 40 m Höhe, Ausweichmanöver erfolgreich.',by:'u1',status:'Maßnahme',p:2,s:3,measure:'Briefing-Hinweis Vogelzug, Ausweichhöhe festlegen',resp:'u6',due:dAt(10)},
+  {id:'S-11',date:dAt(-40,12,0),type:'Vorfall',title:'Verbindungsabbruch, RTH ausgelöst',desc:'Kurzzeitiger Abbruch der Steuerverbindung, automatische Rückkehr.',by:'u2',status:'abgeschlossen',p:2,s:2,measure:'Antennenausrichtung in Checkliste aufgenommen',resp:'u3',due:dAt(-20)},
+ ];
+ const S={users,uavs,pilots,ops,flights,defects,stock,receipts,reports,roles:defaultRoles(),
+  connectors:[
+   {id:'dwd',name:'DWD Wetter (dwd.api.bund.dev)',type:'REST',on:true,desc:'Stationsdaten, Vorhersagen, Warnungen'},
+   {id:'geo',name:'Geozonen (DIPUL-WMS)',type:'MCP',on:true,desc:'Geografische Gebiete nach LuftVO'},
+   {id:'db',name:'Betriebsdatenbank (Flotte, Flugbuch, Personal)',type:'intern',on:true,desc:'Zentrale Datenhaltung'},
+   {id:'docs',name:'Dokumentenablage (RAG-Index)',type:'MCP',on:true,desc:'Betriebshandbuch, Wartungspläne, Dienstanweisungen'},
+   {id:'adsb',name:'Luftlage (ADS-B / FLARM)',type:'MCP',on:true,desc:'Verkehrslage im Umkreis 10 km'},
+  ],
+  backups:[{date:dAt(-1,2,0),size:'48,2 MB',by:'automatisch'}],version:'1.4.2',
+  audit:[],user:'u5',view:'dash',checklists:{'E-2026-118':{done:{},def:{},cur:0}},
+  draft:null,activeOp:'E-2026-118',flight:null,alarm:null,theme:null,chat:[],ui:{}};
+ return S;}
+
+let S;
+function load(){try{return JSON.parse(localStorage.getItem(KEY));}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+S=load();
+if(!S){S=seed();
+ const seedAudit=[['u8','Login','System','OK',-26],['u5','Einsatz angelegt','E-2026-118','OK',-25],['u10','Mangel gemeldet','M-31 / UAV-05','OK',-24],['u3','UAV gesperrt','UAV-05','OK',-23],
+  ['u9','Bearbeiten Flugbuch','F-0410','403',-22],['u8','Rechteänderung','Rolle Prüfer: nur Lesen bestätigt','OK',-21],['u4','Wareneingang gebucht','A-100 (+4)','OK',-20],['u5','Login','System','OK',-1]];
+ for(const[a,ac,t,r,h]of seedAudit)writeAudit(a,ac,t,r,new Date(NOW.getTime()+h*3600e3).toISOString());
+ save();}
+
+/* ---------- Simulierte Server-API: Rechteprüfung + Audit ---------- */
+function me(){return S.users.find(u=>u.id===S.user);}
+function userName(id){return S.users.find(u=>u.id===id)?.name||id;}
+function uavById(id){return S.uavs.find(u=>u.id===id);}
+function opById(id){return S.ops.find(o=>o.id===id);}
+function can(p){const u=me();return !!(u&&S.roles[u.role]&&S.roles[u.role].perms.includes(p));}
+function writeAudit(actor,action,target,result,ts){const prev=S.audit.length?S.audit[S.audit.length-1].hash:'0'.repeat(14);
+ const e={n:S.audit.length+1,ts:ts||new Date().toISOString(),actor,action,target,result,prev};e.hash=hash(prev+'|'+e.ts+'|'+actor+'|'+action+'|'+target+'|'+result);S.audit.push(e);}
+function audit(action,target,result='OK'){writeAudit(S.user,action,target,result);save();}
+/** Jede schreibende Aktion läuft hier durch: Rechte prüfen → 403 oder ausführen → protokollieren. */
+function api(perm,action,target,fn){
+ if(!can(perm)){audit(action,target,'403');toast(`403 – Keine Berechtigung: „${PERM_LABELS[perm]||perm}“ ist für die Rolle ${S.roles[me().role].name} nicht freigegeben.`,'bad');return false;}
+ const r=fn();if(r===false)return false;audit(action,target,'OK');save();return true;}
+const W=(perm)=>can(perm)?'':' locked';
+const tipLock=(perm)=>can(perm)?'':` data-tip="Keine Berechtigung für Ihre Rolle (403)"`;
+
+/* ---------- Bereitschaft eines Einsatzes ---------- */
+function certState(c){const d=daysUntil(c.until);return d<0?'bad':d<=60?'warn':'ok';}
+function pilotValid(uid){const p=S.pilots[uid];if(!p)return null;return p.certs.every(c=>daysUntil(c.until)>=0);}
+function recency(uid){const since=new Date(NOW.getTime()-90*864e5);return S.flights.filter(f=>f.pilot===uid&&new Date(f.date)>=since).length;}
+function readiness(e){const u=uavById(e.uav);const checks=[];
+ const hoursLeft=u?u.interval-u.since:0;
+ checks.push({l:'UAV einsatzbereit',ok:!!u&&u.status==='bereit'&&hoursLeft>=e.dur,why:!u?'kein UAV':u.status!=='bereit'?`${u.name} ist ${u.status}`:hoursLeft<e.dur?`nur ${fmt1(hoursLeft)} h bis Wartung`:''});
+ const pilotsIn=e.crew.filter(c=>S.pilots[c]);
+ checks.push({l:'Crew vollständig (Fernpilot + Luftraumbeobachter)',ok:e.crew.length>=2&&pilotsIn.length>=1,why:e.crew.length<2?'zu wenig Personal':''});
+ const bad=e.crew.filter(c=>S.pilots[c]&&!pilotValid(c));
+ checks.push({l:'Nachweise der Crew gültig',ok:bad.length===0,why:bad.length?bad.map(userName).join(', ')+': Nachweis abgelaufen':''});
+ const planned=e.pts.length>=(e.mode==='area'?3:2);checks.push({l:'Route/Fläche geplant',ok:planned,why:planned?'':'noch nicht eingezeichnet'});
+ let ev=null;if(planned&&u){ev=evalRoute(e.mode,e.pts,u,wx(e.station,e.start));}
+ checks.push({l:'Wetter & Fahrzeuggrenzen eingehalten',ok:!!ev&&ev.ok,why:ev?ev.reasons[0]||'':'keine Route'});
+ const hits=planned?zonesHit(e.mode,e.pts):[];const open=hits.filter(z=>!e.contacted[z.id]);
+ checks.push({l:'Zuständige Stellen angemeldet',ok:planned&&open.length===0,why:open.length?`${open.length} von ${hits.length} offen`:''});
+ if(dayOff(e.start)===0){const cl=S.checklists[e.id];const n=CHECK.flat().length;const d=cl?Object.values(cl.done).filter(Boolean).length:0;checks.push({l:'Vorflug-Checkliste',ok:d===n,why:`${d}/${n}`});}
+ const pct=Math.round(checks.filter(c=>c.ok).length/checks.length*100);return{pct,checks,ev,hits,cls:pct>=85?'ok':pct>=50?'warn':'bad'};}
+
+/* ---------- Checkliste ---------- */
+const CHECK_SECTIONS=['Vor der Anfahrt','Am Startplatz','UAV-Vorflugkontrolle','Unmittelbar vor dem Start'];
+const CHECK=[
+ ['Einsatzauftrag und Rahmenbedingungen geklärt','Geozonen geprüft, zuständige Stellen angemeldet','DWD-Wetter mit Fahrzeuggrenzen abgeglichen','Flug- und Steuerakkus geladen','Nachweise der Crew gültig'],
+ ['Start- und Landeplatz gesichert und abgesperrt','Hindernisse und Personen im Umfeld geprüft','Funkverbindung zur Leitstelle getestet','Luftraumbeobachter eingewiesen'],
+ ['Sichtprüfung Rahmen, Arme, Propeller','Akkus eingesetzt und verriegelt','Kompass/IMU kalibriert, GNSS ≥ 12 Satelliten','Rückkehrhöhe (RTH) gesetzt','Kamera/Payload Funktionstest'],
+ ['Fernsteuerung verbunden, Failsafe aktiv','Notfallverfahren besprochen','Startfreigabe der Leitstelle eingeholt'],
+];
+const CHECK_FLAT=CHECK.flatMap((sec,si)=>sec.map(t=>({t,si})));
+
+/* ---------- Toasts, Dialoge ---------- */
+function toast(msg,cls='ok'){const t=document.createElement('div');t.className='toast '+cls;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),cls==='bad'?7000:4200);}
+function say(msg){$('#sr-live').textContent='';setTimeout(()=>$('#sr-live').textContent=msg,30);}
+let lastFocus=null;
+function openDlg(title,body,foot=''){lastFocus=document.activeElement;const d=$('#dlg');
+ $('#dlgInner').innerHTML=`<div class="dlg-head"><h2 id="dlgTitle" style="margin:0">${title}</h2><button class="btn-ghost" data-act="closeDlg" aria-label="Dialog schließen">✕</button></div><div class="dlg-body">${body}</div>${foot?`<div class="dlg-foot">${foot}</div>`:''}`;
+ if(!d.open)d.showModal();const f=d.querySelector('[autofocus]')||d.querySelector('.dlg-body input,.dlg-body select,.dlg-body textarea,.dlg-body button,.dlg-foot button');f&&f.focus();}
+function closeDlg(){const d=$('#dlg');if(d.open)d.close();}
+$('#dlg').addEventListener('close',()=>{lastFocus&&document.contains(lastFocus)&&lastFocus.focus();});
+
+/* ---------- Rahmen: Navigation, Kopf, Sicherheitsleiste ---------- */
+function renderChrome(){
+ const sel=$('#userSel');sel.innerHTML=S.users.map(u=>`<option value="${u.id}" ${u.id===S.user?'selected':''}>${esc(u.name)} – ${esc(S.roles[u.role].name)}</option>`).join('');
+ const others=S.users.filter(u=>['u1','u3','u7','u5'].includes(u.id)&&u.id!==S.user).slice(0,3);
+ $('#presence').innerHTML=others.map(u=>`<span data-tip="${esc(u.name)} ist online">${u.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</span>`).join('')+`<span class="sr-only">${others.length} weitere Nutzer online</span>`;
+ const cg=groupOf(S.view);const gl=GROUPS.filter(g=>firstAllowed(g));
+ $('#sidenav').innerHTML=`<ul>${gl.map(g=>`<li><a href="#${firstAllowed(g)}" ${cg===g?'aria-current="page"':''}>${icon(g.icon)}<span>${g.label}</span>${groupCount(g)}</a></li>`).join('')}</ul>
+  <p class="hint" style="padding:12px">Rolle: <b>${esc(S.roles[me().role].name)}</b><br>Eingabe erkannt: <b id="inputMode"></b></p>
+  <button data-act="fieldOn" style="width:100%">Feldmodus starten</button>`;
+ $('#tabbar').innerHTML=gl.map(g=>`<a href="#${firstAllowed(g)}" ${cg===g?'aria-current="page"':''}>${icon(g.icon,24)}<span>${g.label}</span>${groupCount(g)}</a>`).join('');
+ updateInputMode();
+ const fl=S.flight;const startLbl=fl?'Flug beenden':'Flug starten';
+ const html=`<button class="btn-primary${W('flight.start')}" data-act="flight"${tipLock('flight.start')}>${fl?'■':'▶'} ${startLbl}</button><button class="btn-danger${W('emergency')}" data-act="emergency"${tipLock('emergency')}>⚠ Notfall melden</button>`;
+ $('#safetyInline').innerHTML=html;$('#safetyBar').innerHTML=html;
+ document.documentElement.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
+function updateInputMode(){const el=$('#inputMode');if(!el)return;const coarse=matchMedia('(pointer: coarse)').matches,anyFine=matchMedia('(any-pointer: fine)').matches;
+ el.textContent=coarse?(anyFine?'Touch + Maus':'Touch'):'Maus/Tastatur';}
+['(pointer: coarse)','(any-pointer: fine)'].forEach(q=>matchMedia(q).addEventListener('change',updateInputMode));
+
+function render(){
+ const fid=document.activeElement&&document.activeElement.id;
+ renderChrome();
+ let v=VIEWS.find(x=>x.id===S.view)||VIEWS[0];
+ if(!can(v.perm)){audit('Ansicht öffnen',v.label,'403');v=VIEWS.find(x=>can(x.perm));S.view=v.id;save();renderChrome();}
+ let html='';
+ if(S.alarm)html+=`<div class="alarm-banner" role="alert">⚠ NOTFALL gemeldet ${fTime(S.alarm.ts)} von ${esc(userName(S.alarm.by))}: ${esc(S.alarm.type)} – Leitstelle alarmiert. <button class="btn-danger" data-act="alarmAck">Quittieren</button></div>`;
+ if(S.flight){const op=opById(S.flight.op);html+=`<div class="flight-banner" role="status">● Flug läuft: ${esc(op?.title||'')} · ${esc(uavById(S.flight.uav)?.name)} · seit <span id="flightClock">${flightClock()}</span></div>`;}
+ html+=subnav(v)+R[v.id]();
+ html+=`<div class="status-line"><span>Stand: ${fTS(new Date().toISOString())}</span><span>Daten: Beispieldaten (lokal gespeichert)</span><span>Version ${esc(S.version)}</span><span>Tastenkürzel: <span class="kbd">?</span></span></div>`;
+ $('#view').innerHTML=html;
+ if(R[v.id+'After'])R[v.id+'After']();
+ renderField();
+ if(fid&&!S.field){const el=document.getElementById(fid);if(el&&!el.closest('dialog'))el.focus({preventScroll:true});}}
+function go(id,focus=true){const changed=S.view!==id;if(changed){S.view=id;save();}if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);render();closeNav();
+ if(changed){const w=$('#view');w.classList.remove('view-enter');void w.offsetWidth;w.classList.add('view-enter');}
+ if(focus){const h=$('#view h1');if(h){h.setAttribute('tabindex','-1');h.focus();}window.scrollTo(0,0);}}
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(VIEWS.some(v=>v.id===id))go(id);});
+function closeNav(){$('#sidenav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');document.querySelector('.scrim')?.remove();}
+function flightClock(){if(!S.flight)return'';const s=Math.floor((Date.now()-new Date(S.flight.start))/1000);return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')} min`;}
+setInterval(()=>{['#flightClock','#heroClock','#fmClock'].forEach(id=>{const c=$(id);if(c)c.textContent=flightClock();});},1000);
+
+/* =========================================================================
+   Ansichten
+   ========================================================================= */
+const R={};
+const head=(t,sub,actions='')=>`<div class="page-head"><div><h1 id="h1" tabindex="-1">${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="btn-row">${actions}</div></div>`;
+
+/* ----- Lagebild / Dashboard ----- */
+/* v3: rollenbasierte Startseite – zuerst die eine anstehende Aufgabe, dann Details (Progressive Disclosure) */
+R.dash=()=>{const u=me();const first=u.name.replace(/^Dr\. /,'').split(' ')[0];const h=new Date().getHours();
+ const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
+ const upcoming=S.ops.filter(o=>dayOff(o.start)>=0&&dayOff(o.start)<=5&&o.status!=='abgeschlossen').sort((a,b)=>a.start.localeCompare(b.start));
+ return head('Heute',`${greet}, ${esc(first)} · ${fDate(new Date().toISOString())}`)+heroFor(u.role,upcoming)+
+ `<section class="section" aria-labelledby="s-todo"><div class="section-h"><h2 id="s-todo">Als Nächstes zu tun</h2></div><div class="card">${tasksFor()}</div></section>
+ <section class="section" aria-labelledby="s-lage"><div class="section-h"><h2 id="s-lage">Lage auf einen Blick</h2></div>${glance()}</section>
+ ${can('plan.view')?`<section class="section" aria-labelledby="s-ops"><div class="section-h"><h2 id="s-ops">Kommende Einsätze</h2><a href="#plan">Alle anzeigen</a></div>
+  ${upcoming.length?`<div class="card"><ul class="list">${upcoming.map(o=>`<li style="align-items:center"><div class="grow"><b>${esc(o.title)}</b><br><span class="muted">${fDT(o.start)} · ${esc(uavById(o.uav)?.name||'–')}</span></div>${verdictPill(verdict(o))}<button class="btn-ghost" data-act="openOp" data-id="${o.id}" aria-label="${esc(o.title)} öffnen">Öffnen</button></li>`).join('')}</ul></div>`:empty('Keine Einsätze in den nächsten Tagen')}</section>`:''}
+ <section class="section" aria-labelledby="s-det"><div class="section-h"><h2 id="s-det">Details</h2></div>
+  <details class="more card" data-key="dWx" ${S.ui.dWx?'open':''}><summary>Wetter DWD – Vorhersage und Warnungen</summary>${wxPanel(stationNow(),'t-wx')}</details>
+  <details class="more card" data-key="dAir" ${S.ui.dAir?'open':''}><summary>Luftlage – Verkehr und NOTAM</summary>${airList()}</details>
+  ${can('fleet.view')?`<details class="more card" data-key="dFleet" ${S.ui.dFleet?'open':''}><summary>Flotte – Status aller UAV</summary>${fleetList()}</details>`:''}</section>`;};
+function stationNow(){return(opById(S.activeOp)||{station:'P'}).station;}
+function empty(t,done){return`<div class="empty${done?' done':''}"><span class="ico" aria-hidden="true">${done?'✓':'○'}</span><span>${esc(t)}</span></div>`;}
+function airList(){return S.connectors.find(c=>c.id==='adsb').on?`<ul class="list">
+    <li><span class="badge b-warn">RTH</span><div class="grow">Rettungshubschrauber im Anflug Klinikum, 2,1 km NO, 300 ft, ETA 6 min</div></li>
+    <li><span class="badge b-info">Segelflug</span><div class="grow">Windenstart-Betrieb Flugplatz Musterstadt aktiv (NOTAM)</div></li>
+    <li><span class="badge b-info">ED-R</span><div class="grow">Temporäres Flugbeschränkungsgebiet „Stadtfest“, ${fDate(dAt(1))} 08–20 Uhr</div></li>
+    <li><span class="badge b-ok">BOS</span><div class="grow">Polizeihubschrauber Übungsflug, 8 km W, entfernt sich</div></li></ul>`:'<p class="callout warn">Schnittstelle „Luftlage“ ist deaktiviert (Administration → Datenquellen).</p>';}
+function fleetList(){return`<ul class="list">${S.uavs.map(u=>{const left=u.interval-u.since;return`<li><div class="grow"><b>${esc(u.name)}</b> <span class="muted">${u.id} · ${esc(u.model)}</span><br>
+    ${uavStatusBadge(u)} <span class="hint">${left<0?`Wartung seit ${fmt1(-left)} h überfällig`:`${fmt1(left)} h bis Wartung`}</span></div></li>`;}).join('')}</ul>`;}
+function dur(m){const h=Math.floor(m/60),mm=m%60;return h?`${h} h ${String(mm).padStart(2,'0')} min`:`${mm} min`;}
+function glance(){const st=stationNow();const w=wx(st,new Date().toISOString());const op=opById(S.activeOp)||S.ops[1];const u=uavById(op.uav)||S.uavs[0];const p=u.params;
+ const lim=Math.min(p.windFront,p.windHeck,p.windSeite);const dwd=S.connectors.find(c=>c.id==='dwd').on;
+ const wl=!dwd?['open','Keine Daten']:(w.gust<=lim*0.7&&w.rain<=RAIN_LIM[p.regen])?['go','Gut']:(w.gust<=lim&&w.rain<=RAIN_LIM[p.regen])?['cond','Grenzwertig']:['nogo','Ungeeignet'];
+ const blocked=S.uavs.filter(x=>x.status!=='bereit'||x.interval-x.since<0);const ready=S.uavs.length-blocked.length;
+ const nw=S.reports.filter(r=>r.status==='neu').length;const open=S.reports.filter(r=>r.status!=='abgeschlossen').length;const adsb=S.connectors.find(c=>c.id==='adsb').on;
+ const tile=(lvl,label,big,sub,attr)=>`<button class="tile" ${attr}><span class="eyebrow">${label}</span><span class="tile-big"><span class="dot d-${lvl}" aria-hidden="true"></span>${big}</span><span class="tile-sub">${sub}</span></button>`;
+ return`<div class="glance">
+  ${tile(wl[0],'Flugwetter jetzt',wl[1],dwd?`${STATIONS[st].name}: ${fmt1(w.wind)} m/s, Böen ${fmt1(w.gust)} m/s · bewertet für ${esc(u.name)}`:'Schnittstelle DWD deaktiviert','data-act="openDetail" data-key="dWx"')}
+  ${tile(adsb?'cond':'open','Luftlage',adsb?'1 Hinweis':'Keine Daten',adsb?'Rettungshubschrauber im Anflug Klinikum, 2,1 km NO':'Schnittstelle deaktiviert','data-act="openDetail" data-key="dAir"')}
+  ${can('fleet.view')?tile(blocked.length?(ready<3?'nogo':'cond'):'go','Flotte',`${ready} von ${S.uavs.length} bereit`,blocked.length?blocked.map(x=>`${esc(x.name)}: ${x.status!=='bereit'?'gesperrt':'Wartung überfällig'}`).join(' · '):'Alle UAV einsatzbereit',`data-act="goto" data-id="${can('maint.view')?'maint':'fleet'}"`):''}
+  ${can('safety.view')?tile(nw?'cond':'go','Sicherheit',`${open} offen`,nw?`${nw} neue Meldung${nw>1?'en':''} zu bewerten`:'Keine neuen Meldungen','data-act="goto" data-id="safety"'):''}
+ </div>`;}
+function heroFor(role,upcoming){
+ const H=({eyebrow,title,sub,pct,cls,label,v,items,primary,secondary})=>`<section class="hero" aria-labelledby="heroT">${pct!=null?ring(pct,cls,label):''}<div class="hero-main"><div class="eyebrow">${eyebrow}</div><h2 id="heroT">${title}</h2>${sub?`<p class="muted" style="margin:0 0 8px">${sub}</p>`:''}${v?verdictPill(v,true):''}
+  ${items&&items.length?`<ul class="why">${items.slice(0,3).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<div class="btn-row hero-actions">${primary||''}${secondary||''}</div></div></section>`;
+ if(['pilot','vuab','leitstelle'].includes(role)){
+  if(S.flight){const op=opById(S.flight.op);return H({eyebrow:'Flug läuft',title:esc(op.title),sub:`${esc(uavById(S.flight.uav).name)} · seit <span id="heroClock">${flightClock()}</span>`,v:verdict(op),primary:`<button class="btn-primary" data-act="fieldOn">Feldmodus öffnen</button>`});}
+  const op=upcoming.find(o=>o.id===S.activeOp)||upcoming[0];
+  if(!op)return H({eyebrow:'Nächster Einsatz',title:'Kein Einsatz geplant',primary:can('plan.write')?`<button class="btn-primary" data-act="newOp">Neuer Einsatz</button>`:''});
+  const r=readiness(op);const v=verdict(op);const mins=Math.round((new Date(op.start)-Date.now())/60000);const isToday=dayOff(op.start)===0;
+  const when=mins<0?'läuft seit '+dur(-mins):isToday?'in '+dur(mins):relDay(op.start)+', '+fTime(op.start)+' Uhr';
+  const cl=S.checklists[op.id];const d=cl?Object.values(cl.done).filter(Boolean).length:0;
+  const primary=role==='pilot'&&isToday?`<button class="btn-primary" data-act="fieldOn">${d?'Checkliste fortsetzen':'Vorbereitung starten'} · ${d}/${CHECK_FLAT.length}</button>`:`<button class="btn-primary" data-act="openOp" data-id="${op.id}">Einsatz öffnen</button>`;
+  const secondary=role==='pilot'?`<button data-act="openOp" data-id="${op.id}">Planung ansehen</button>`:isToday&&can('check.view')?`<button data-act="fieldOn">Feldmodus</button>`:'';
+  return H({eyebrow:`Nächster Einsatz · ${when}`,title:esc(op.title),sub:`${fDT(op.start)} · ${esc(op.place)} · ${esc(uavById(op.uav)?.name||'')}`,pct:r.pct,cls:r.cls,label:'bereit',v,items:v.why,primary,secondary});}
+ if(role==='techniker'){const bad=S.uavs.filter(u=>u.status!=='bereit'||u.interval-u.since<2);const ok=S.uavs.length-bad.length;const def=S.defects.filter(d=>d.status==='offen');
+  return H({eyebrow:'Flotte',title:`${ok} von ${S.uavs.length} UAV einsatzbereit`,pct:Math.round(ok/S.uavs.length*100),cls:ok===S.uavs.length?'ok':ok>=3?'warn':'bad',label:'bereit',
+   v:bad.length?{lvl:bad.some(u=>u.status!=='bereit')?'nogo':'cond',txt:`${bad.length} UAV brauchen die Technik`}:{lvl:'go',txt:'Alle UAV einsatzbereit'},
+   items:[...bad.map(u=>`${u.name}: ${u.status!=='bereit'?'gesperrt':u.interval-u.since<0?'Wartung überfällig':'Wartung fällig'}`),...def.map(d=>`${d.id}: ${d.title}`)],
+   primary:`<button class="btn-primary" data-act="goto" data-id="maint">Zur Wartung</button>`});}
+ if(role==='logistiker'){const low=S.stock.filter(s=>s.qty<s.min);const pct=Math.round((S.stock.length-low.length)/S.stock.length*100);
+  return H({eyebrow:'Material',title:low.length?`${low.length} Artikel unter Mindestbestand`:'Bestand vollständig',pct,cls:low.length?'warn':'ok',label:'im Soll',
+   v:low.length?{lvl:'cond',txt:'Nachbestellung nötig'}:{lvl:'go',txt:'Alles vorrätig'},items:low.map(s=>`${s.name}: ${s.qty} von mindestens ${s.min}`),
+   primary:`<button class="btn-primary" data-act="logiGo" data-tab="eingang">Wareneingang buchen</button>`,secondary:`<button data-act="logiGo" data-tab="inventur">Inventur</button>`});}
+ if(role==='sicherheit'){const nw=S.reports.filter(r=>r.status==='neu');const rest=S.reports.filter(r=>r.status!=='neu'&&r.status!=='abgeschlossen');
+  return H({eyebrow:'Sicherheit',title:nw.length?`${nw.length} neue Meldung${nw.length>1?'en':''} zu bewerten`:'Keine neuen Meldungen',
+   v:nw.length?{lvl:'cond',txt:'Bewertung ausstehend'}:{lvl:'go',txt:'Alles bewertet'},items:[...nw.map(r=>r.title),...rest.map(r=>`${r.id}: Maßnahme läuft`)],
+   primary:nw.length?`<button class="btn-primary" data-act="openRepGo" data-id="${nw[0].id}">Jetzt bewerten</button>`:`<button class="btn-primary" data-act="goto" data-id="safety">Meldungen ansehen</button>`});}
+ if(role==='admin'){const b=S.backups[0];const age=Math.round((Date.now()-new Date(b.date))/36e5);const upd=S.version!=='1.5.0';
+  return H({eyebrow:'System',title:upd?'Update 1.5.0 verfügbar':'System ist aktuell',v:upd||age>24?{lvl:'cond',txt:upd?'Sicherheitsupdate ausstehend':'Sicherung älter als 24 h'}:{lvl:'go',txt:'System läuft stabil'},
+   items:[`Letzte Sicherung vor ${age} h (${fDT(b.date)})`,`Installierte Version ${S.version}`,`${S.connectors.filter(c=>c.on).length} von ${S.connectors.length} Schnittstellen aktiv`],
+   primary:`<button class="btn-primary" data-act="goto" data-id="admin">${upd?'Update installieren':'Zur Administration'}</button>`,secondary:`<button data-act="backup">Sicherung erstellen</button>`});}
+ return H({eyebrow:'Prüfung',title:'Lesezugriff auf alle Bereiche',sub:'Änderungen sind gesperrt. Jeder Schreibversuch wird mit 403 abgewiesen und im Audit-Log protokolliert.',
+  v:{lvl:'go',txt:`Audit-Log: ${S.audit.length} Einträge`},primary:`<button class="btn-primary" data-act="goto" data-id="audit">Audit-Log öffnen</button>`,secondary:`<button data-act="verify">Integrität prüfen</button>`});}
+/* Status vor Daten: Ampel mit Klartext statt Zahlenkolonnen */
+function verdict(e){const r=readiness(e);const u=uavById(e.uav);
+ if(e.pts.length<(e.mode==='area'?3:2))return{lvl:'open',txt:'Planung unvollständig',why:['Route oder Fläche fehlt noch']};
+ if(!S.connectors.find(c=>c.id==='dwd').on)return{lvl:'open',txt:'Nicht beurteilbar',why:['Wetterdaten (DWD) nicht verfügbar']};
+ const hard=[];if(!u||u.status!=='bereit')hard.push(`${u?u.name:'UAV'} ist gesperrt`);else if(u.interval-u.since<e.dur)hard.push(`${u.name}: Wartung fällig`);
+ e.crew.filter(c=>pilotValid(c)===false).forEach(c=>hard.push(`${userName(c)}: Nachweis abgelaufen`));
+ if(r.ev)hard.push(...r.ev.reasons);
+ if(hard.length)return{lvl:'nogo',txt:'Flug nicht möglich',why:hard};
+ const soft=[];r.hits.filter(z=>!e.contacted[z.id]).forEach(z=>soft.push(`Anmelden: ${z.auth}, ${z.tel}`));
+ r.hits.filter(z=>e.contacted[z.id]).forEach(z=>soft.push(`Auflage: ${z.auflage}`));
+ if(e.crew.length<2)soft.push('Crew unvollständig');
+ const ck=r.checks.find(c=>c.l==='Vorflug-Checkliste');if(ck&&!ck.ok)soft.push(`Vorflug-Checkliste offen (${ck.why})`);
+ if(soft.length)return{lvl:'cond',txt:'Flug möglich mit Auflagen',why:soft};
+ return{lvl:'go',txt:'Flug möglich',why:[]};}
+const VCLS={go:'v-go',cond:'v-cond',nogo:'v-nogo',open:'v-open'};
+function verdictPill(v,big){return`<span class="verdict ${VCLS[v.lvl]}${big?' big':''}"><span class="dot" aria-hidden="true"></span>${esc(v.txt)}</span>`;}
+function ring(p,cls,label){return`<div class="ring r-${cls}" style="--p:${p}" role="img" aria-label="${p} Prozent ${label}"><div><b>${p}</b><span>% ${label}</span></div></div>`;}
+const STEP_OF={'UAV einsatzbereit':'stamm','Crew vollständig (Fernpilot + Luftraumbeobachter)':'stamm','Nachweise der Crew gültig':'stamm','Route/Fläche geplant':'route','Wetter & Fahrzeuggrenzen eingehalten':'pruef','Zuständige Stellen angemeldet':'zonen','Vorflug-Checkliste':'check'};
+function statusCard(e,r,risk){const v=verdict(e);const nx=r.checks.find(c=>!c.ok);const st=nx&&STEP_OF[nx.l];
+ return`<section class="hero hero-s" aria-label="Beurteilung">${ring(r.pct,r.cls,'bereit')}<div class="hero-main"><div class="eyebrow">Beurteilung</div>${verdictPill(v,true)}
+ ${v.why.length?`<ul class="why">${v.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+ <div class="btn-row hero-actions">${nx?(st==='check'?`<button class="btn-primary" data-act="goto" data-id="check">Nächster Schritt: ${esc(nx.l)}</button>`:`<button class="btn-primary" data-act="step" data-step="${st}">Nächster Schritt: ${esc(nx.l)}</button>`):''}${badge('Risiko '+risk.level,risk.cls)}</div>
+ <details class="more" data-key="opChecks" ${S.ui.opChecks?'open':''}><summary>Alle Prüfpunkte (${r.checks.filter(c=>c.ok).length} von ${r.checks.length} erfüllt)</summary><ul class="list">${r.checks.map(c=>`<li>${badge(c.ok?'✓ erfüllt':'✕ offen',c.ok?'ok':'bad')}<div class="grow">${esc(c.l)}${!c.ok&&c.why?`<br><span class="hint">${esc(c.why)}</span>`:''}</div></li>`).join('')}</ul></details></div></section>`;}
+function uavStatusBadge(u){const left=u.interval-u.since;if(u.status==='gesperrt')return badge('gesperrt','bad');if(left<0)return badge('Wartung überfällig','bad');if(left<2)return badge('Wartung fällig','warn');
+ if(S.defects.some(d=>d.uav===u.id&&d.status==='offen'))return badge('bereit (Mangel offen)','warn');return badge('einsatzbereit','ok');}
+function tasksFor(){const r=me().role,items=[];
+ const cl=S.checklists[S.activeOp];const n=CHECK_FLAT.length;const d=cl?Object.values(cl.done).filter(Boolean).length:0;
+ if(['pilot','vuab'].includes(r)){items.push([`Vorflug-Checkliste ${S.activeOp}: ${d}/${n} erledigt`,'#check',d===n?'ok':'warn']);
+  const ho=S.ops.find(o=>o.handover&&o.handover.to===S.user&&!o.handover.taken);if(ho)items.push([`Planung „${ho.title}“ wurde an Sie übergeben – übernehmen`,'#plan','warn']);}
+ if(['techniker','vuab'].includes(r)){S.uavs.forEach(u=>{const left=u.interval-u.since;if(left<5)items.push([`${u.name}: ${left<0?'Wartung überfällig':'Wartung in '+fmt1(left)+' h'}`,'#maint',left<0?'bad':'warn']);});
+  S.defects.filter(x=>x.status==='offen').forEach(x=>items.push([`Mangel ${x.id} beheben: ${x.title}`,'#maint',x.sev==='kritisch'?'bad':'warn']));}
+ if(['logistiker'].includes(r))S.stock.filter(s=>s.qty<s.min).forEach(s=>items.push([`Unter Mindestbestand: ${s.name} (${s.qty}/${s.min})`,'#logi','warn']));
+ if(['sicherheit'].includes(r))S.reports.filter(x=>x.status==='neu').forEach(x=>items.push([`Meldung bewerten: ${x.title}`,'#safety','warn']));
+ if(['vuab','sicherheit'].includes(r))Object.entries(S.pilots).forEach(([id,p])=>p.certs.forEach(c=>{const s=certState(c);if(s!=='ok')items.push([`${userName(id)}: ${c.type} ${s==='bad'?'abgelaufen':'läuft ab in '+daysUntil(c.until)+' Tagen'}`,'#crew',s]);}));
+ if(r==='leitstelle')S.ops.filter(o=>dayOff(o.start)<=1&&dayOff(o.start)>=0).forEach(o=>{const rd=readiness(o);items.push([`${o.title}: Bereitschaft ${rd.pct} %`,'#plan',rd.cls]);});
+ if(r==='admin'){items.push([`Letzte Sicherung: ${fDT(S.backups[0].date)}`,'#admin','ok']);items.push(['Update 1.5.0 verfügbar','#admin','warn']);}
+ if(r==='pruefer')items.push(['Sie haben ausschließlich Lesezugriff. Änderungen werden mit 403 abgewiesen und protokolliert.','#audit','info']);
+ if(!items.length)return empty('Alles erledigt – keine offenen Aufgaben',true);
+ return`<ul class="list">${items.slice(0,8).map(([t,h,c])=>`<li>${badge(c==='ok'?'erledigt':c==='bad'?'dringend':c==='info'?'Hinweis':'offen',c)}<div class="grow">${esc(t)}</div><a class="btn btn-ghost" href="${h}" aria-label="Zu: ${esc(t)}">→</a></li>`).join('')}</ul>`;}
+function wxPanel(st,hid){const on=S.connectors.find(c=>c.id==='dwd').on;const s=STATIONS[st];
+if(S.ui.wxLoading)return`<h2 id="${hid}">Wetter DWD · ${esc(s.name)}</h2><p class="muted" role="status">Daten werden beim DWD abgerufen …</p><div class="skeleton" style="width:55%"></div><div class="skeleton"></div><div class="skeleton" style="width:80%"></div><div class="skeleton"></div>`;
+ if(!on)return`<h2 id="${hid}">Wetter (DWD)</h2><p class="callout warn">Schnittstelle „DWD Wetter“ ist deaktiviert. Prüfungen gegen Fahrzeuggrenzen sind nicht möglich.</p>`;
+ const w=wx(st,new Date().toISOString());const hrs=[...Array(8)].map((_,i)=>{const t=new Date(NOW);t.setMinutes(0,0,0);t.setHours(t.getHours()+i*2);return t.toISOString();});
+ return`<div class="card-head"><h2 id="${hid}">Wetter DWD · ${esc(s.name)} <span class="muted" style="font-weight:400">(${s.id})</span></h2><button class="btn-ghost" data-act="wxRefresh" data-tip="Daten neu abrufen (simuliert)">↻</button></div>
+ ${dwdWarnings(st).map(x=>`<p class="callout ${x.lvl==='warn'?'warn':''}">${esc(x.txt)}</p>`).join('')}
+ <p><b style="font-size:1.4rem">${fmt1(w.temp)} °C</b> · Wind ${fmt1(w.wind)} m/s aus ${dirTxt(w.dir)} (${Math.round(w.dir)}°) · Böen ${fmt1(w.gust)} m/s · Niederschlag ${fmt1(w.rain)} mm/h · Sicht ${w.vis} km</p>
+ ${table(['Zeit','Wind','Böen','Richtung','Temp.','Regen'],hrs.map(t=>{const x=wx(st,t);return[fTime(t),fmt1(x.wind)+' m/s',`<span class="${x.gust>12?'t-bad':x.gust>9?'t-warn':''}">${fmt1(x.gust)} m/s</span>`,dirTxt(x.dir),fmt1(x.temp)+' °C',fmt1(x.rain)+' mm/h'];}),'Vorhersage')}
+ <p class="hint">Quelle: Deutscher Wetterdienst, Stationsübersicht (Schnittstelle dwd.api.bund.dev). Im Prototyp offline simuliert.</p>`;}
+
+/* ----- Einsatzplanung ----- */
+R.plan=()=>{
+ if(S.ui.op)return opDetail(opById(S.ui.op));
+ const ops=[...S.ops].sort((a,b)=>a.start.localeCompare(b.start));
+ return head('Einsatzplanung','Einsätze mit Ort, Zeit, Crew und UAV – inklusive Bereitschaftsgrad.',`<button class="btn-primary${W('plan.write')}" data-act="newOp"${tipLock('plan.write')}>＋ Neuer Einsatz <span class="kbd" aria-hidden="true">e</span></button>`)+
+ `<div class="card">${table(['Einsatz','Zeit','UAV','Crew','Status','Beurteilung',''],ops.map(o=>{const r=readiness(o);return[
+  `<b>${esc(o.title)}</b><br><span class="muted">${o.id} · ${esc(o.place)}</span>`,`${fDT(o.start)}<br><span class="muted">${relDay(o.start)}, ${fmt1(o.dur)} h</span>`,
+  esc(uavById(o.uav)?.name||'–'),o.crew.map(userName).map(esc).join('<br>'),
+  badge(o.status,o.status==='abgeschlossen'?'ok':o.status==='Entwurf'?'warn':'info')+(o.handover&&!o.handover.taken?'<br>'+badge('Übergabe an '+userName(o.handover.to),'warn'):''),
+  o.status==='abgeschlossen'?'–':`${verdictPill(verdict(o))}<div class="hint" style="margin-top:6px">Bereitschaft ${r.pct} %</div>`,
+  `<button data-act="openOp" data-id="${o.id}" aria-label="${esc(o.title)} öffnen">Öffnen</button>`];}),'Einsätze')}</div>`;};
+
+function opDetail(e){if(!e){S.ui.op=null;return R.plan();}
+ const u=uavById(e.uav);const r=readiness(e);const ev=r.ev;const w=wx(e.station,e.start);const hits=r.hits;const risk=riskOf(e,ev,hits);
+ const step=S.ui.step||'stamm';
+ const steps=[['stamm','1 Stammdaten'],['route','2 Route/Fläche'],['pruef','3 Prüfung & Optimierung'],['zonen','4 Anmeldung Stellen'],['ueber','5 Übergabe']];
+ const editable=can('plan.write')||(e.handover&&e.handover.taken&&e.handover.to===S.user);
+ let body='';
+ if(step==='stamm')body=stammForm(e,editable);
+ if(step==='route')body=routeEditor(e,editable,w);
+ if(step==='pruef')body=checkPanel(e,u,w,ev,risk);
+ if(step==='zonen')body=zonesPanel(e,hits,editable);
+ if(step==='ueber')body=handoverPanel(e);
+ return head(esc(e.title),`${e.id} · ${fDT(e.start)} · ${esc(e.place)} · Version ${e.version}${e.handover&&e.handover.taken?` · bearbeitet von ${esc(userName(e.handover.to))}`:''}`,
+  `<button data-act="backPlan">← Übersicht</button>`)+
+ `${statusCard(e,r,risk)}
+ <nav aria-label="Planungsschritte"><ol class="stepper">${steps.map(([k,l])=>`<li><button data-act="step" data-step="${k}" ${step===k?'aria-current="step"':''}>${l}</button></li>`).join('')}</ol></nav>
+ <div class="card">${body}</div>`;}
+
+function stammForm(e,ed){const dis=ed?'':'disabled';
+ const uavOpts=S.uavs.map(u=>{const left=u.interval-u.since;const blocked=u.status!=='bereit'||left<e.dur;
+  return`<option value="${u.id}" ${u.id===e.uav?'selected':''} ${blocked&&u.id!==e.uav?'disabled':''}>${esc(u.name)} (${u.id}) – ${u.status!=='bereit'?'GESPERRT':left<0?'Wartung überfällig':fmt1(left)+' h bis Wartung'}${blocked?' ⛔':''}</option>`;}).join('');
+ const people=S.users.filter(x=>S.pilots[x.id]||x.role==='pilot');
+ return`<h2>Stammdaten</h2>${ed?'':`<p class="callout warn">Nur lesen: Ihre Rolle darf diesen Einsatz nicht ändern.</p>`}
+ <form data-form="opSave" data-id="${e.id}" data-version="${e.version}">
+ <div class="form-grid">
+  <div class="field"><label for="f-title">Bezeichnung</label><input id="f-title" name="title" value="${esc(e.title)}" required ${dis}></div>
+  <div class="field"><label for="f-place">Ort</label><input id="f-place" name="place" value="${esc(e.place)}" required ${dis}></div>
+  <div class="field"><label for="f-start">Beginn</label><input id="f-start" name="start" type="datetime-local" value="${toLocalInput(e.start)}" required ${dis}></div>
+  <div class="field"><label for="f-dur">Dauer (h)</label><input id="f-dur" name="dur" type="number" min="0.5" step="0.5" value="${e.dur}" ${dis}></div>
+  <div class="field"><label for="f-st">Wetterstation (DWD)</label><select id="f-st" name="station" ${dis}>${Object.entries(STATIONS).map(([k,s])=>`<option value="${k}" ${k===e.station?'selected':''}>${s.name} (${s.id})</option>`).join('')}</select></div>
+  <div class="field"><label for="f-uav">UAV <span class="hint">– gesperrte/überfällige sind nicht wählbar</span></label><select id="f-uav" name="uav" ${dis}>${uavOpts}</select></div>
+ </div>
+ <fieldset class="field" style="border:1px solid var(--line-soft);border-radius:10px"><legend><b>Crew</b> <span class="hint">(mind. Fernpilot + Luftraumbeobachter)</span></legend>
+  <div class="chips">${people.map(p=>{const v=pilotValid(p.id);return`<label style="display:flex;gap:8px;align-items:center;min-height:var(--tap);font-weight:500;padding:0 8px;border:1px solid var(--line-soft);border-radius:10px">
+   <input type="checkbox" name="crew" value="${p.id}" ${e.crew.includes(p.id)?'checked':''} ${dis}> ${esc(p.name)} ${v===false?badge('Nachweis abgelaufen','bad'):v?badge('gültig','ok'):''}</label>`;}).join('')}</div></fieldset>
+ <div class="btn-row"><button class="btn-primary${W('plan.write')&&!ed?' locked':''}" type="submit">Speichern</button>
+  <button type="button" data-act="simConflict" data-id="${e.id}" data-tip="Simuliert, dass eine Kollegin den Einsatz parallel speichert">Parallele Änderung simulieren</button>
+  <button type="button" data-act="step" data-step="route">Weiter: Route →</button></div>
+ <p class="hint">Mehrbenutzerbetrieb: Beim Speichern wird die Version geprüft (Optimistic Locking). Hat jemand zwischenzeitlich gespeichert, erscheint ein Konflikthinweis statt eines stillen Überschreibens.</p>
+ </form>`;}
+function toLocalInput(iso){const d=new Date(iso);const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;}
+
+function mapSVG(e,w,showCursor){const pts=e.pts;const hits=zonesHit(e.mode,pts).map(z=>z.id);
+ const zs=ZONES.map(z=>{const hit=hits.includes(z.id);const col=hit?'#b3261e':'#7a5a00';const fill=hit?'rgba(179,38,30,.18)':'rgba(160,110,0,.12)';
+  const shape=z.shape==='circle'?`<circle cx="${z.cx}" cy="${z.cy}" r="${z.r}" fill="${fill}" stroke="${col}" stroke-width="2" stroke-dasharray="6 4"/>`:`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="${fill}" stroke="${col}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  const lx=z.shape==='circle'?z.cx:z.x+4,ly=z.shape==='circle'?z.cy:z.y+16;
+  return`<g>${shape}<text x="${lx}" y="${ly}" font-size="12" font-weight="700" fill="${col}" ${z.shape==='circle'?'text-anchor="middle"':''} paint-order="stroke" stroke="#fff" stroke-width="3">${esc(z.name.split(' (')[0].slice(0,30))}</text></g>`;}).join('');
+ const path=pts.map(p=>p.join(',')).join(' ');
+ const route=pts.length?(e.mode==='area'?`<polygon points="${path}" fill="rgba(10,79,110,.22)" stroke="#0a4f6e" stroke-width="3"/>`:`<polyline points="${path}" fill="none" stroke="#0a4f6e" stroke-width="4" stroke-linejoin="round" marker-mid="url(#arr)" marker-end="url(#arr)"/>${pts.length>1?`<line x1="${pts[pts.length-1][0]}" y1="${pts[pts.length-1][1]}" x2="${pts[0][0]}" y2="${pts[0][1]}" stroke="#0a4f6e" stroke-width="2" stroke-dasharray="4 6"/>`:''}`):'';
+ const dots=pts.map((p,i)=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${i===0?'#0f5c2c':'#0a4f6e'}" stroke="#fff" stroke-width="2"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${i===0?'S':i}</text></g>`).join('');
+ const c=S.ui.cursor||[400,250];
+ const windA=w?`<g transform="translate(60,60)"><circle r="40" fill="#fff" stroke="#3f505b" stroke-width="2"/><g transform="rotate(${w.dir})"><path d="M0,-34 L0,22 M-9,10 L0,24 L9,10" stroke="#0f1d27" stroke-width="4" fill="none"/></g><text y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#0f1d27" paint-order="stroke" stroke="#fff" stroke-width="3">${fmt1(w.wind)} m/s aus ${dirTxt(w.dir)}</text></g>`:'';
+ return`<svg class="map" id="map" viewBox="0 0 800 500" role="application" tabindex="0" aria-label="Lageplan zum Einzeichnen. Pfeiltasten bewegen das Fadenkreuz, Eingabe setzt einen Punkt, Rücktaste entfernt den letzten Punkt." aria-describedby="mapHelp">
+ <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0a4f6e"/></marker>
+ <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgba(0,0,0,.08)"/></pattern></defs>
+ <rect width="800" height="500" fill="url(#grid)"/>
+ <path d="M0,330 C120,300 200,360 330,330 S520,250 800,280" fill="none" stroke="#5b8fb0" stroke-width="16" opacity=".55"/>
+ <path d="M0,200 L800,215" stroke="#9aa4aa" stroke-width="6"/><text x="14" y="194" font-size="11" fill="#3f505b">Landstraße</text>
+ <rect x="600" y="70" width="170" height="14" fill="#9aa4aa" transform="rotate(-20 690 77)"/><text x="610" y="130" font-size="11" fill="#3f505b">Flugplatz</text>
+ ${zs}${route}${dots}${windA}
+ ${showCursor?`<g id="cursor" transform="translate(${c[0]},${c[1]})"><circle r="14" fill="none" stroke="#c25e00" stroke-width="3"/><path d="M-22,0H-8M8,0H22M0,-22V-8M0,8V22" stroke="#c25e00" stroke-width="3"/></g>`:''}
+ <g transform="translate(680,470)"><path d="M0,0H100" stroke="#0f1d27" stroke-width="3"/><text x="50" y="-6" text-anchor="middle" font-size="11" fill="#0f1d27">1 km</text></g>
+ </svg>`;}
+function routeEditor(e,ed,w){const lbl=e.mode==='area'?'Fläche':'Route';
+ return`<div class="card-head"><h2>Route oder Fläche einzeichnen</h2>
+ <div class="tabs" role="radiogroup" aria-label="Planungsart"><button role="radio" aria-checked="${e.mode==='route'}" aria-selected="${e.mode==='route'}" data-act="mode" data-mode="route">Route (Strecke)</button><button role="radio" aria-checked="${e.mode==='area'}" aria-selected="${e.mode==='area'}" data-act="mode" data-mode="area">Fläche (Suchgebiet)</button></div></div>
+ ${ed?'':'<p class="callout warn">Nur lesen.</p>'}
+ <div class="map-wrap">${mapSVG(e,w,ed)}</div>
+ <p class="hint" id="mapHelp">Tippen/Klicken setzt Punkte. Tastatur: Karte fokussieren, Pfeiltasten (mit Umschalt: große Schritte), Eingabe setzt Punkt, Rücktaste entfernt den letzten. „S“ = Startplatz; die gestrichelte Linie ist der Rückflug.</p>
+ <div class="btn-row">
+  <button data-act="ptUndo" ${ed?'':'disabled'}>↶ Letzten Punkt entfernen</button>
+  <button data-act="ptClear" ${ed?'':'disabled'}>Alle Punkte löschen</button>
+  <button data-act="ptPreset" ${ed?'':'disabled'} data-tip="Beispiel-${lbl} einfügen (Alternative zum Zeichnen)">Beispiel-${lbl} einfügen</button>
+  <button class="btn-primary" data-act="step" data-step="pruef">Prüfen lassen →</button></div>
+ <div class="legend" aria-label="Legende"><span><i style="border-color:#b3261e;background:rgba(179,38,30,.18)"></i>betroffene Geozone</span><span><i style="border-color:#7a5a00;background:rgba(160,110,0,.12)"></i>Geozone</span><span><i style="border-color:#0a4f6e;background:#0a4f6e"></i>${lbl}</span></div>
+ <p><b>${e.pts.length}</b> Punkte · ${zonesHit(e.mode,e.pts).length} Geozonen berührt</p>`;}
+
+function checkPanel(e,u,w,ev,risk){
+ if(!u)return'<p>Kein UAV gewählt.</p>';
+ if(e.pts.length<2)return`<p class="callout warn">Bitte zuerst eine Route oder Fläche einzeichnen.</p><button data-act="step" data-step="route">← Zur Karte</button>`;
+ if(!S.connectors.find(c=>c.id==='dwd').on)return'<p class="callout warn">Die Schnittstelle „DWD Wetter“ ist deaktiviert – keine Wetterprüfung möglich.</p>';
+ const p=u.params;const cands=optimize(e);const best=cands.find(c=>c.rec);
+ return`<h2>Prüfung: Wetter (DWD) × Fahrzeugparameter × Geozonen</h2>
+ <div class="grid-2"><div>
+  <h3>Wetter am ${fDT(e.start)} · ${STATIONS[e.station].name}</h3>
+  <p>Wind ${fmt1(w.wind)} m/s aus ${dirTxt(w.dir)} (${Math.round(w.dir)}°), Böen ${fmt1(w.gust)} m/s · ${fmt1(w.temp)} °C · Regen ${fmt1(w.rain)} mm/h</p>
+  <h3>Grenzen ${esc(u.name)} <a href="#fleet" class="hint">(Parameter ändern)</a></h3>
+  ${table(['Größe','Wert bei Planung','Grenze','Ergebnis'],[
+   ['Gegenwind (Böen)',fmt1(ev.maxH)+' m/s',p.windFront+' m/s',ev.maxH>p.windFront?badge('überschritten','bad'):badge('ok','ok')],
+   ['Rückenwind (Böen)',fmt1(ev.maxT)+' m/s',p.windHeck+' m/s',ev.maxT>p.windHeck?badge('überschritten','bad'):badge('ok','ok')],
+   ['Seitenwind (Böen)',fmt1(ev.maxC)+' m/s',p.windSeite+' m/s',ev.maxC>p.windSeite?badge('überschritten','bad'):badge('ok','ok')],
+   ['Temperatur',fmt1(w.temp)+' °C',`${p.tMin} … ${p.tMax} °C`,(w.temp<p.tMin||w.temp>p.tMax)?badge('außerhalb','bad'):badge('ok','ok')],
+   ['Niederschlag',fmt1(w.rain)+' mm/h',RAIN_TXT[p.regen],w.rain>RAIN_LIM[p.regen]?badge('zu nass','bad'):badge('ok','ok')],
+   ['Energiebedarf',fmt1(ev.need)+' min',fmt1(ev.avail)+' min (80 %)',ev.rangeOk?badge('ok','ok'):badge('reicht nicht','bad')],
+  ],'Grenzwertprüfung')}
+  <p class="hint">Strecke ${fmt1(ev.dist/1000)} km inkl. ${e.mode==='route'?'Rückflug':'Suchmuster (60 m Bahnabstand)'}. Windfaktor ${p.windfaktor} (${esc(u.size)}): Gegenwind erhöht den Verbrauch je Abschnitt um Faktor 1 + ${p.windfaktor} × Gegenwind / Reisegeschw.</p>
+ </div><div>
+  <h3>Abschnitte</h3>
+  ${table(['Abschnitt','Länge','Kurs','Gegenwind','Grund-geschw.','Bedarf'],ev.legs.slice(0,10).map((l,i)=>[`${i+1} · ${l.kind}`,fmt1(l.d/1000)+' km',Math.round(l.hdg)+'°',l.hw!=null?`<span class="${l.hw>0?'t-warn':'t-ok'}">${fmt1(l.hw)} m/s</span>`:'–',l.gs!=null?fmt1(l.gs*3.6)+' km/h':'–',l.min!=null?fmt1(l.min)+' min':'–']),'Abschnitte')}
+  <h3>Risiko: ${badge(risk.level,risk.cls)}</h3><ul>${risk.notes.map(n=>`<li>${esc(n)}</li>`).join('')||'<li>Keine besonderen Risikofaktoren.</li>'}</ul>
+  <h3>Auflagen</h3><ul>${zonesHit(e.mode,e.pts).map(z=>`<li><b>${esc(z.name)}:</b> ${esc(z.auflage)}</li>`).join('')||'<li>Keine Geozonen betroffen.</li>'}</ul>
+ </div></div>
+ <h3 style="margin-top:12px">Automatische Routenoptimierung</h3>
+ <p class="hint">Varianten werden gegen die Fahrzeuggrenzen geprüft. Unzulässige Varianten werden verworfen; die zulässige Variante mit dem geringsten Energiebedarf wird empfohlen.</p>
+ ${table(['Variante','Zeit','UAV','Bedarf','Ergebnis',''],cands.map((c,i)=>[esc(c.label),fTime(c.time),esc(uavById(c.uav).name),fmt1(c.ev.need)+' min',
+  c.ev.ok?(c.rec?badge('empfohlen','ok'):badge('zulässig','info')):`${badge('verworfen','bad')}<br><span class="hint">${esc(c.ev.reasons[0])}</span>`,
+  c.ev.ok&&!c.cur?`<button class="${W('plan.write')}" data-act="applyCand" data-i="${i}" data-id="${e.id}">Übernehmen</button>`:(c.cur?'aktuell':'')]),'Varianten')}
+ ${best?'':'<p class="callout bad"><b>Keine zulässige Variante.</b> Vorschlag: Flug in zwei Abschnitte mit Akkuwechsel teilen oder anderes Zeitfenster/UAV wählen. Entscheidung durch die Einsatzleitung.</p>'}
+ <div class="btn-row" style="margin-top:12px"><button data-act="step" data-step="zonen" class="btn-primary">Weiter: Anmeldung der Stellen →</button></div>`;}
+function optimize(e){const out=[];const base=new Date(e.start);
+ const push=(label,pts,time,uav,cur)=>{const ev=evalRoute(e.mode,pts,uavById(uav),wx(e.station,time.toISOString()));out.push({label,pts,time,uav,ev,cur});};
+ push('Wie geplant',e.pts,base,e.uav,true);
+ if(e.mode==='route')push('Umgekehrte Flugrichtung',[e.pts[0],...e.pts.slice(1).reverse()],base,e.uav);
+ [-2,2,4,6,8].forEach(dh=>{const t=new Date(base);t.setHours(t.getHours()+dh);if(t.getHours()>=6&&t.getHours()<=20&&dayOff(t.toISOString())===dayOff(e.start))push(`Zeitfenster ${dh>0?'+':''}${dh} h`,e.pts,t,e.uav);});
+ S.uavs.filter(u=>u.id!==e.uav&&u.status==='bereit'&&u.interval-u.since>=e.dur).forEach(u=>push(`Alternatives UAV: ${u.name}`,e.pts,base,u.id));
+ const ok=out.filter(c=>c.ev.ok).sort((a,b)=>a.ev.need-b.ev.need);if(ok[0])ok[0].rec=true;return out;}
+
+function zonesPanel(e,hits,ed){
+ return`<h2>Betroffene Stellen anmelden</h2><p class="muted">Zu jeder berührten Geozone: zuständige Stelle mit Telefon und Funkfrequenz. Erledigte Anmeldungen abhaken (wird protokolliert).</p>
+ ${hits.length?`<ul class="list">${hits.map(z=>`<li><div class="grow"><b>${esc(z.name)}</b> ${badge(z.type,'info')}<br>${esc(z.auth)}<br>
+  📞 <a href="tel:${z.tel.replace(/[^+\d]/g,'')}">${esc(z.tel)}</a> · 📻 <span>${esc(z.funk)}</span><br><span class="hint">Auflage: ${esc(z.auflage)}</span></div>
+  <label style="display:flex;gap:8px;align-items:center;min-height:var(--tap);font-weight:600"><input type="checkbox" data-act="contact" data-id="${e.id}" data-z="${z.id}" ${e.contacted[z.id]?'checked':''} ${ed?'':'disabled'}> angemeldet</label></li>`).join('')}</ul>`:'<p class="callout ok">Keine Geozonen betroffen – keine Anmeldung erforderlich.</p>'}
+ <div class="btn-row" style="margin-top:12px"><button data-act="step" data-step="ueber" class="btn-primary">Weiter: Übergabe →</button></div>`;}
+function handoverPanel(e){const h=e.handover;const crew=e.crew.filter(c=>c!==S.user);
+ return`<h2>Übergabe an die Crew</h2><p class="muted">Die Planung kann an ein Crew-Mitglied auf der Anfahrt übergeben werden. Es stellt die Planung fertig, damit der Fernpilot entlastet ist.</p>
+ ${h?`<p class="callout ${h.taken?'ok':'warn'}">${h.taken?`Übernommen von <b>${esc(userName(h.to))}</b> am ${fDT(h.takenAt)}.`:`An <b>${esc(userName(h.to))}</b> übergeben am ${fDT(h.at)} – wartet auf Übernahme.`}</p>`:''}
+ ${!h||h.taken?`<form data-form="handover" data-id="${e.id}"><div class="field"><label for="ho-to">Übergeben an</label><select id="ho-to" name="to">${e.crew.map(c=>`<option value="${c}">${esc(userName(c))}</option>`).join('')}</select></div>
+  <div class="field"><label for="ho-note">Hinweis für die Crew</label><textarea id="ho-note" name="note" placeholder="z. B. Anmeldung UNB noch offen, Akkus im Fahrzeug 2">${esc(h?.note||'')}</textarea></div>
+  <button type="submit" class="btn-primary${W('plan.write')}">Planung übergeben</button></form>`:''}
+ ${h&&!h.taken?`<div class="btn-row"><button class="btn-primary${(h.to===S.user&&can('plan.handover'))?'':' locked'}" data-act="takeOver" data-id="${e.id}">Planung übernehmen</button>
+  <span class="hint">Tipp: Oben als ${esc(userName(h.to))} anmelden, um die Übernahme auszuprobieren.</span></div>${h.note?`<p><b>Hinweis:</b> ${esc(h.note)}</p>`:''}`:''}
+ ${h&&h.taken&&h.to===S.user?`<div class="btn-row" style="margin-top:12px"><button class="btn-primary" data-act="finishPlan" data-id="${e.id}">Planung als fertig melden</button></div>`:''}`;}
+
+/* ----- Checkliste ----- */
+R.check=()=>{const opsToday=S.ops.filter(o=>dayOff(o.start)>=0&&o.status!=='abgeschlossen').sort((a,b)=>a.start.localeCompare(b.start));
+ const id=S.activeOp;const cl=S.checklists[id]||(S.checklists[id]={done:{},def:{},cur:0});const n=CHECK_FLAT.length;const d=Object.values(cl.done).filter(Boolean).length;
+ let html=head('Vorflug-Checkliste','Schritt für Schritt – Stand bleibt beim Drehen, Neuladen und Gerätewechsel erhalten.',`<span class="kbd">j</span>/<span class="kbd">k</span> nächster/vorheriger Punkt · <span class="kbd">Leertaste</span> abhaken · <span class="kbd">m</span> Mangel`)+
+ `<div class="card" style="margin-bottom:16px"><div class="form-grid"><div class="field"><label for="ck-op">Einsatz</label><select id="ck-op" data-act-change="ckOp">${opsToday.map(o=>`<option value="${o.id}" ${o.id===id?'selected':''}>${esc(o.title)} (${fDT(o.start)})</option>`).join('')}</select></div>
+  <div class="field"><label>Fortschritt</label>${bar(d/n*100,d===n?'ok':'warn')}<span class="hint">${d} von ${n} erledigt${Object.values(cl.def).filter(Boolean).length?` · ${Object.values(cl.def).filter(Boolean).length} Mangel gemeldet`:''}</span></div></div></div>`;
+ let idx=0;html+=CHECK.map((sec,si)=>`<section class="card" style="margin-bottom:12px" aria-labelledby="cks${si}"><h2 id="cks${si}">${CHECK_SECTIONS[si]}</h2>${sec.map(t=>{const i=idx++;const done=!!cl.done[i],def=!!cl.def[i];
+  return`<div class="ck-item ${done?'done':''} ${def?'def':''} ${cl.cur===i?'cur':''}" id="ck-${i}"><button class="ck-toggle${W('check.write')}" id="ckb-${i}" data-act="ck" data-i="${i}" aria-pressed="${done}" aria-label="${esc(t)} – ${done?'erledigt':'offen'}">${done?'✓':''}</button>
+   <span class="ck-text">${esc(t)}${def?' – <b>Mangel gemeldet</b>':''}</span><button class="btn-ghost${W('check.write')}" data-act="ckDef" data-i="${i}" aria-label="Mangel zu „${esc(t)}“ melden" data-tip="Punkt nicht in Ordnung → Mangel">Mangel</button></div>`;}).join('')}</section>`).join('');
+ html+=`<div class="btn-row"><button data-act="ckNext">Nächster offener Punkt <span class="kbd" aria-hidden="true">j</span></button><button class="${W('check.write')}" data-act="ckReset">Zurücksetzen</button>
+  <button class="btn-primary${W('flight.start')}" data-act="flight">${S.flight?'■ Flug beenden':'▶ Flug starten'}</button></div>`;return html;};
+
+/* ----- Flugbuch ----- */
+R.log=()=>{const q=(S.ui.logQ||'').toLowerCase();const rows=S.flights.filter(f=>!q||[f.id,f.op,f.note,userName(f.pilot),uavById(f.uav)?.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ const totalMin=S.flights.reduce((s,f)=>s+f.min,0);
+ return head('Flugbuch',`${S.flights.length} Flüge · ${fmt1(totalMin/60)} Flugstunden gesamt`,`<button class="btn-primary${W('log.write')}" data-act="newFlight"${tipLock('log.write')}>＋ Flug eintragen <span class="kbd" aria-hidden="true">n</span></button><button data-act="exportCsv">CSV-Export</button>`)+
+ `<div class="card"><div class="field"><label for="logQ">Flugbuch durchsuchen</label><input id="logQ" type="search" data-input="logQ" value="${esc(S.ui.logQ||'')}" placeholder="Pilot, UAV, Einsatz, Bemerkung …"></div>
+ ${table(['Nr.','Datum','UAV','Pilot','Einsatz','Dauer','Landungen','Bemerkung'],rows.map(f=>[f.id,fDT(f.date),esc(uavById(f.uav)?.name),esc(userName(f.pilot)),esc(f.op),f.min+' min',f.landings,esc(f.note)]),'Flugbuch')}</div>`;};
+function flightForm(pre={}){const pilots=S.users.filter(u=>S.pilots[u.id]);
+ return`<form data-form="flightSave" id="flightForm"><div class="form-grid">
+ <div class="field"><label for="fl-date">Datum/Start</label><input id="fl-date" name="date" type="datetime-local" value="${toLocalInput(pre.date||new Date().toISOString())}" required autofocus></div>
+ <div class="field"><label for="fl-uav">UAV</label><select id="fl-uav" name="uav">${S.uavs.map(u=>`<option value="${u.id}" ${u.id===pre.uav?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>
+ <div class="field"><label for="fl-pilot">Fernpilot</label><select id="fl-pilot" name="pilot">${pilots.map(u=>`<option value="${u.id}" ${u.id===(pre.pilot||S.user)?'selected':''}>${esc(u.name)}${pilotValid(u.id)?'':' (Nachweis abgelaufen!)'}</option>`).join('')}</select></div>
+ <div class="field"><label for="fl-op">Einsatz</label><select id="fl-op" name="op">${S.ops.map(o=>`<option value="${o.id}" ${o.id===pre.op?'selected':''}>${o.id} – ${esc(o.title)}</option>`).join('')}<option value="Übung">Übung</option></select></div>
+ <div class="field"><label for="fl-min">Flugdauer (min)</label><input id="fl-min" name="min" type="number" min="1" value="${pre.min||20}" required></div>
+ <div class="field"><label for="fl-land">Landungen</label><input id="fl-land" name="landings" type="number" min="1" value="1"></div></div>
+ <div class="field"><label for="fl-note">Bemerkung / Auffälligkeiten</label><textarea id="fl-note" name="note"></textarea></div></form>`;}
+
+/* ----- Flotte & Fahrzeugparameter ----- */
+R.fleet=()=>head('Flotte & Fahrzeugparameter','Freigabeparameter je Fahrzeug – Grundlage der automatischen Routen- und Reichweitenprüfung.')+
+ `<div class="grid">${S.uavs.map(u=>{const p=u.params;return`<section class="card" aria-labelledby="fl-${u.id}"><div class="card-head"><h2 id="fl-${u.id}">${esc(u.name)} <span class="muted" style="font-weight:400">${u.id}</span></h2>${uavStatusBadge(u)}</div>
+ <p class="muted">${esc(u.model)} · Größenklasse ${esc(u.size)} · ${fmt1(u.total)} Betriebsstunden</p>
+ ${table(['Parameter','Wert'],[['Max. Gegenwind (Front)',p.windFront+' m/s'],['Max. Rückenwind (Heck)',p.windHeck+' m/s'],['Max. Seitenwind',p.windSeite+' m/s'],['Max. Fluggeschwindigkeit',p.vmax+' m/s ('+fmt0(p.vmax*3.6)+' km/h)'],['Reisegeschwindigkeit',p.cruise+' m/s'],
+  ['Regenfestigkeit',RAIN_TXT[p.regen]],['Temperaturbereich',`${p.tMin} … ${p.tMax} °C`],['Windfaktor (Reichweite)',`<span data-tip="Einfluss von Gegen-/Rückenwind auf die Reichweite; größere Modelle reagieren stärker">${p.windfaktor}</span>`],['Flugzeit (Akku)',p.endurance+' min']],'Parameter '+u.name)}
+ <div class="btn-row" style="margin-top:8px"><button class="${W('fleet.write')}" data-act="editParams" data-id="${u.id}"${tipLock('fleet.write')}>Parameter bearbeiten</button></div></section>`;}).join('')}</div>`;
+function paramForm(u){const p=u.params;const f=(n,l,v,st='0.5',unit='')=>`<div class="field"><label for="pp-${n}">${l}${unit?` <span class="hint">(${unit})</span>`:''}</label><input id="pp-${n}" name="${n}" type="number" step="${st}" value="${v}" required></div>`;
+ return`<form data-form="paramSave" data-id="${u.id}" data-version="${u.version}"><div class="form-grid">
+ ${f('windFront','Max. Gegenwind',p.windFront,'0.5','m/s')}${f('windHeck','Max. Rückenwind',p.windHeck,'0.5','m/s')}${f('windSeite','Max. Seitenwind',p.windSeite,'0.5','m/s')}
+ ${f('vmax','Max. Fluggeschwindigkeit',p.vmax,'0.5','m/s')}${f('cruise','Reisegeschwindigkeit',p.cruise,'0.5','m/s')}${f('endurance','Flugzeit',p.endurance,'1','min')}
+ <div class="field"><label for="pp-regen">Regenfestigkeit</label><select id="pp-regen" name="regen">${Object.keys(RAIN_TXT).map(k=>`<option value="${k}" ${k===p.regen?'selected':''}>${RAIN_TXT[k]}</option>`).join('')}</select></div>
+ ${f('tMin','Min. Temperatur',p.tMin,'1','°C')}${f('tMax','Max. Temperatur',p.tMax,'1','°C')}${f('windfaktor','Windfaktor',p.windfaktor,'0.1','0,5 klein … 1,5 groß')}
+ </div><p class="hint">Änderungen wirken sofort auf alle Routenprüfungen und werden protokolliert.</p></form>`;}
+
+/* ----- Wartung & Mängel ----- */
+R.maint=()=>head('Wartung & Mängel','Offene Wartungen und Mängel – damit jedes UAV rechtzeitig einsatzbereit ist.',`<button class="${W('maint.report')}" data-act="newDefect"${tipLock('maint.report')}>＋ Mangel melden</button>`)+
+ `<div class="grid">${S.uavs.map(u=>{const left=u.interval-u.since;const pct=u.since/u.interval*100;const defs=S.defects.filter(d=>d.uav===u.id&&d.status==='offen');
+ return`<section class="card" aria-labelledby="mt-${u.id}"><div class="card-head"><h2 id="mt-${u.id}">${esc(u.name)}</h2>${uavStatusBadge(u)}</div>
+ <p>${fmt1(u.since)} von ${u.interval} h seit letzter Wartung</p>${bar(pct,pct>=100?'bad':pct>=90?'warn':'ok')}
+ <p class="hint">${left<0?`<b class="t-bad">Wartung seit ${fmt1(-left)} h überfällig</b>`:`Noch ${fmt1(left)} h bis zur ${u.interval}-h-Wartung`}</p>
+ <h3>Offene Mängel</h3>${defs.length?`<ul class="list">${defs.map(d=>`<li>${badge(d.sev,d.sev==='kritisch'?'bad':d.sev==='mittel'?'warn':'info')}<div class="grow">${d.id}: ${esc(d.title)}<br><span class="hint">gemeldet ${fDate(d.date)} von ${esc(userName(d.by))}</span></div>
+  <button class="${W('maint.write')}" data-act="fixDefect" data-id="${d.id}">Behoben</button></li>`).join('')}</ul>`:'<p class="muted">Keine offenen Mängel.</p>'}
+ <div class="btn-row"><button class="${W('maint.write')}" data-act="doMaint" data-id="${u.id}">Wartung durchgeführt</button>
+  <button class="${W('maint.write')}" data-act="toggleLock" data-id="${u.id}">${u.status==='gesperrt'?'Freigeben':'Sperren'}</button></div></section>`;}).join('')}</div>
+ <section class="card" style="margin-top:16px"><h2>Mängelhistorie</h2>${table(['Nr.','UAV','Mangel','Schwere','Status','Datum'],S.defects.map(d=>[d.id,esc(uavById(d.uav)?.name),esc(d.title),d.sev,badge(d.status,d.status==='offen'?'warn':'ok'),fDate(d.date)]),'Mängel')}</section>`;
+
+/* ----- Logistik ----- */
+R.logi=()=>{const tab=S.ui.logiTab||'bestand';
+ const tabs=`<div class="tabs" role="tablist" aria-label="Logistik">${[['bestand','Bestand'],['eingang','Wareneingang'],['inventur','Inventur']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="logiTab" data-tab="${k}">${l}</button>`).join('')}</div>`;
+ let b='';
+ if(tab==='bestand')b=table(['Artikel','Kategorie','Bestand','Mindestbestand','Lagerort','Status'],S.stock.map(s=>[`<b>${esc(s.name)}</b><br><span class="muted">${s.id}</span>`,s.cat,`<b>${s.qty}</b>`,s.min,esc(s.loc),s.qty<s.min?badge('nachbestellen','bad'):s.qty===s.min?badge('knapp','warn'):badge('ok','ok')]),'Bestand');
+ if(tab==='eingang')b=`<form data-form="receipt"><div class="form-grid"><div class="field"><label for="re-item">Artikel</label><select id="re-item" name="item">${S.stock.map(s=>`<option value="${s.id}">${esc(s.name)} (${s.qty})</option>`).join('')}</select></div>
+  <div class="field"><label for="re-qty">Menge</label><input id="re-qty" name="qty" type="number" min="1" value="1" required></div><div class="field"><label for="re-doc">Lieferschein-Nr.</label><input id="re-doc" name="doc" required placeholder="LS-…"></div></div>
+  <button class="btn-primary${W('logi.write')}" type="submit">Wareneingang buchen</button></form><h3 style="margin-top:16px">Letzte Eingänge</h3>
+  ${table(['Datum','Artikel','Menge','Lieferschein','Gebucht von'],[...S.receipts].reverse().map(r=>[fDT(r.date),esc(S.stock.find(s=>s.id===r.item)?.name),'+'+r.qty,esc(r.doc),esc(userName(r.by))]),'Wareneingänge')}`;
+ if(tab==='inventur')b=`<p class="muted">Gezählte Menge eintragen; Differenzen werden beim Abschluss gebucht und protokolliert.</p><form data-form="inventory">
+  ${table(['Artikel','Soll','Gezählt','Differenz'],S.stock.map(s=>[esc(s.name),s.qty,`<label class="sr-only" for="inv-${s.id}">Gezählt ${esc(s.name)}</label><input id="inv-${s.id}" name="${s.id}" type="number" min="0" value="${s.counted??''}" placeholder="${s.qty}" data-input="inv" data-id="${s.id}" style="max-width:140px">`,
+   `<span id="diff-${s.id}">${s.counted==null?'–':(s.counted-s.qty>0?'+':'')+(s.counted-s.qty)}</span>`]),'Inventur')}
+  <button class="btn-primary${W('logi.write')}" type="submit" style="margin-top:12px">Inventur abschließen</button></form>`;
+ return head('Logistik','Bestand, Wareneingang und Inventur an einer Stelle.')+`<div class="card">${tabs}${b}</div>`;};
+
+/* ----- Sicherheit ----- */
+R.safety=()=>{const sel=S.reports.find(r=>r.id===S.ui.rep);
+ return head('Sicherheitsmeldungen','Meldungen aufnehmen, Gefahren bewerten, Maßnahmen ableiten.',`<button class="btn-primary${W('safety.report')}" data-act="newReport"${tipLock('safety.report')}>＋ Meldung aufnehmen</button>`)+
+ `<div class="grid-2"><section class="card"><h2>Meldungen</h2><ul class="list">${S.reports.map(r=>{const sc=r.p&&r.s?r.p*r.s:null;return`<li><div class="grow"><b>${r.id}: ${esc(r.title)}</b><br><span class="muted">${esc(r.type)} · ${fDT(r.date)} · ${esc(userName(r.by))}</span><br>
+  ${badge(r.status,r.status==='neu'?'warn':r.status==='abgeschlossen'?'ok':'info')} ${sc?badge('Risiko '+sc,sc>=12?'bad':sc>=5?'warn':'ok'):''}</div><button data-act="openRep" data-id="${r.id}" ${S.ui.rep===r.id?'aria-current="true"':''}>Bewerten</button></li>`;}).join('')}</ul></section>
+ <section class="card">${sel?repDetail(sel):'<h2>Bewertung</h2><p class="muted">Meldung links auswählen.</p>'}</section></div>`;};
+function repDetail(r){const P=['selten','gelegentlich','möglich','wahrscheinlich','häufig'],Sv=['gering','spürbar','erheblich','schwer','katastrophal'];
+ const cell=(p,s)=>{const v=p*s;return`<button class="${v>=12?'r-high':v>=5?'r-mid':'r-low'}${W('safety.write')}" data-act="riskSet" data-id="${r.id}" data-p="${p}" data-s="${s}" aria-pressed="${r.p===p&&r.s===s}" aria-label="Wahrscheinlichkeit ${P[p-1]}, Schwere ${Sv[s-1]}, Risikowert ${v}">${v}</button>`;};
+ let m=`<div class="matrix" role="group" aria-label="Risikomatrix"><span></span>${Sv.map(s=>`<span class="ax">${s}</span>`).join('')}`;
+ for(let p=5;p>=1;p--){m+=`<span class="ax">${P[p-1]}</span>`;for(let s=1;s<=5;s++)m+=cell(p,s);}m+='</div>';
+ return`<h2>${r.id}: ${esc(r.title)}</h2><p>${esc(r.desc)}</p><h3>Risikobewertung <span class="hint">(Zeile = Wahrscheinlichkeit, Spalte = Schwere)</span></h3>${m}
+ <form data-form="measure" data-id="${r.id}" style="margin-top:12px"><div class="field"><label for="ms-t">Maßnahme</label><textarea id="ms-t" name="measure">${esc(r.measure)}</textarea></div>
+ <div class="form-grid"><div class="field"><label for="ms-r">Verantwortlich</label><select id="ms-r" name="resp">${S.users.map(u=>`<option value="${u.id}" ${u.id===r.resp?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>
+ <div class="field"><label for="ms-d">Frist</label><input id="ms-d" name="due" type="date" value="${r.due?r.due.slice(0,10):''}"></div>
+ <div class="field"><label for="ms-s">Status</label><select id="ms-s" name="status">${['neu','bewertet','Maßnahme','abgeschlossen'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></div></div>
+ <button class="btn-primary${W('safety.write')}" type="submit">Speichern</button></form>`;}
+
+/* ----- Personal & Nachweise ----- */
+R.crew=()=>{const only=!!S.ui.crewOnly;const rows=Object.entries(S.pilots).filter(([id,p])=>!only||p.certs.some(c=>certState(c)!=='ok')||recency(id)<3);
+ return head('Personal & Nachweise','Flugstunden, Übungsstand und Berechtigungen aller Piloten – niemand fliegt mit abgelaufenem Nachweis.')+
+ `<div class="card"><label style="display:flex;gap:10px;align-items:center;min-height:var(--tap)"><input type="checkbox" data-act="crewOnly" ${only?'checked':''}> Nur Personen mit Handlungsbedarf</label>
+ ${table(['Pilot','Flugstunden','Flüge (90 Tage)','Nachweise','Einsatzfähig'],rows.map(([id,p])=>{const rec=recency(id);const v=pilotValid(id);return[
+  `<b>${esc(userName(id))}</b><br><span class="muted">${esc(S.users.find(u=>u.id===id).fn)}</span>`,fmt1(p.hours+S.flights.filter(f=>f.pilot===id&&f.added).reduce((s,f)=>s+f.min/60,0))+' h',
+  `${rec} ${rec<3?badge('Übung fehlt','warn'):''}`,
+  p.certs.map((c,i)=>{const s=certState(c);const d=daysUntil(c.until);return`<div style="margin:3px 0">${badge(s==='bad'?'abgelaufen':s==='warn'?`${d} Tage`:'gültig',s)} ${esc(c.type)} <span class="hint">bis ${fDate(c.until)}</span>
+   ${s!=='ok'?` <button class="btn-ghost${W('crew.write')}" data-act="renewCert" data-id="${id}" data-i="${i}" aria-label="${esc(c.type)} für ${esc(userName(id))} verlängern">Verlängern</button>`:''}</div>`;}).join(''),
+  v?badge('ja','ok'):badge('gesperrt für Einsätze','bad')];}),'Nachweise')}</div>`;};
+
+/* ----- KI-Assistent (simuliertes RAG) ----- */
+const DOCS={
+ BHB:{t:'Betriebshandbuch UAV, Kap. 4.2 Wettergrenzen',src:'docs',x:'Die herstellerseitigen Windgrenzen sind als Böenwerte anzuwenden. Bei Seitenwind über 80 % der Grenze ist der Flug durch den Fernpiloten gesondert zu begründen.'},
+ WPL:{t:'Wartungsplan Falke-Serie, Rev. 3',src:'docs',x:'Inspektion alle 50 Betriebsstunden; Kleinmultikopter alle 30 h; VTOL alle 100 h. Überfällige Geräte sind zu sperren.'},
+ DAG:{t:'Dienstanweisung Geozonen & Anmeldung, Ziff. 3',src:'docs',x:'Vor Einflug in eine Geozone ist die zuständige Stelle telefonisch oder per Funk zu informieren; die Anmeldung ist zu dokumentieren.'},
+ AKU:{t:'Akku-Richtlinie, Abschn. 2',src:'docs',x:'Aufgeblähte Akkus sind sofort außer Betrieb zu nehmen und im Brandschutzbehälter zu lagern.'},
+ FLT:{t:'Betriebsdatenbank: Flotte',src:'db'},CRW:{t:'Betriebsdatenbank: Personal & Nachweise',src:'db'},FLB:{t:'Betriebsdatenbank: Flugbuch',src:'db'},
+ INV:{t:'Betriebsdatenbank: Logistik/Bestand',src:'db'},DWD:{t:'DWD Stationsdaten & Vorhersage',src:'dwd'},GEO:{t:'Geozonen (DIPUL)',src:'geo'}
+};
+function srcOn(k){return S.connectors.find(c=>c.id===DOCS[k].src)?.on;}
+function aiAnswer(q){const t=q.toLowerCase();const C=[];const used=new Set();const S_=(txt,src,unsure)=>{src.forEach(s=>used.add(s));C.push({txt,src,unsure});};
+ const need=keys=>{const off=keys.filter(k=>!srcOn(k));return off;};
+ let intent=null;
+ if(/wartung|stunden bis|überfällig|wartungs/.test(t))intent='maint';else if(/wind|wetter|fliegen|flugwetter|böe/.test(t))intent='wx';
+ else if(/akku|bestand|material|lager|nachbestell/.test(t))intent='stock';else if(/nachweis|berechtigung|abgelaufen|lizenz|zeugnis/.test(t))intent='cert';
+ else if(/flugstunden|auswert|statistik|analyse/.test(t))intent='stats';else if(/geozone|anmeld|funk|telefon|frequenz/.test(t))intent='geo';
+ else if(/bericht|entwurf|zusammenfass/.test(t))intent='report';
+ const keysFor={maint:['FLT','WPL'],wx:['DWD','FLT','BHB'],stock:['INV','AKU'],cert:['CRW'],stats:['FLB'],geo:['GEO','DAG'],report:['FLB','FLT']};
+ if(!intent)return{claims:[{txt:'Dazu finde ich in den freigegebenen Quellen keine belastbare Information. Ich gebe deshalb keine Antwort, statt etwas zu erfinden. Bitte Frage präzisieren (z. B. Wartung, Wetter, Bestand, Nachweise, Flugstunden, Geozonen, Bericht).',src:[],unsure:true}],srcs:[],conf:'keine'};
+ const off=need(keysFor[intent]);if(off.length===keysFor[intent].length)return{claims:[{txt:`Die benötigte Datenquelle (${off.map(k=>DOCS[k].t).join(', ')}) ist deaktiviert. Ohne Quelle keine Antwort.`,src:[],unsure:true}],srcs:[],conf:'keine'};
+ if(intent==='maint'){S.uavs.forEach(u=>{const l=u.interval-u.since;S_(`${u.name}: ${l<0?`Wartung seit ${fmt1(-l)} h überfällig`:`${fmt1(l)} h bis zur nächsten Wartung`}${u.status==='gesperrt'?' (gesperrt)':''}.`,['FLT'],false);});
+  S_('Laut Wartungsplan sind überfällige Geräte zu sperren.',['WPL'],false);
+  const avg=S.flights.slice(0,6).reduce((s,f)=>s+f.min,0)/6/60;S_(`Prognose: Bei der bisherigen Nutzung (≈ ${fmt1(avg)} h je Flug) erreicht der Sperling die Wartungsgrenze voraussichtlich beim nächsten Einsatz.`,['FLB','FLT'],true);}
+ if(intent==='wx'){const e=opById(S.activeOp)||S.ops[1];const u=uavById(e.uav);const w=wx(e.station,e.start);const ev=evalRoute(e.mode,e.pts,u,w);
+  S_(`Für „${e.title}“ (${fDT(e.start)}) meldet der DWD ${fmt1(w.wind)} m/s Wind aus ${dirTxt(w.dir)} mit Böen bis ${fmt1(w.gust)} m/s.`,['DWD'],false);
+  S_(ev.ok?`Mit ${u.name} werden alle Fahrzeuggrenzen eingehalten; Energiebedarf ${fmt1(ev.need)} von ${fmt1(ev.avail)} min.`:`Mit ${u.name} wird mindestens eine Grenze überschritten: ${ev.reasons.join('; ')}.`,['DWD','FLT'],false);
+  S_('Böenwerte sind maßgeblich; bei Seitenwind über 80 % der Grenze ist eine gesonderte Begründung nötig.',['BHB'],false);
+  S_('Die Vorhersage ist eine Prognose; die Lage vor Ort kann abweichen (lokale Düseneffekte an Gebäuden/Ufern).',['DWD'],true);}
+ if(intent==='stock'){S.stock.filter(s=>s.qty<s.min).forEach(s=>S_(`${s.name}: ${s.qty} Stück, Mindestbestand ${s.min} → Nachbestellung von ${s.min-s.qty+2} Stück empfohlen.`,['INV'],false));
+  if(/akku/.test(t))S_('Aufgeblähte Akkus sofort außer Betrieb nehmen (siehe Meldung S-13).',['AKU'],false);}
+ if(intent==='cert'){Object.entries(S.pilots).forEach(([id,p])=>p.certs.filter(c=>certState(c)!=='ok').forEach(c=>S_(`${userName(id)}: ${c.type} ${certState(c)==='bad'?'ist abgelaufen':`läuft in ${daysUntil(c.until)} Tagen ab`} (${fDate(c.until)}).`,['CRW'],false)));
+  const affected=S.ops.filter(o=>dayOff(o.start)>=0&&o.crew.some(c=>pilotValid(c)===false));affected.forEach(o=>S_(`Betroffen ist der Einsatz „${o.title}“ – Crew umplanen.`,['CRW'],false));}
+ if(intent==='stats'){const by={};S.flights.forEach(f=>by[f.uav]=(by[f.uav]||0)+f.min);Object.entries(by).forEach(([k,v])=>S_(`${uavById(k).name}: ${fmt1(v/60)} h in ${S.flights.filter(f=>f.uav===k).length} Flügen.`,['FLB'],false));
+  S_('Interpretation: Die Last liegt auf Falke 1 und Adler; eine gleichmäßigere Verteilung würde Wartungsspitzen glätten.',['FLB'],true);return{claims:C,srcs:[...used],conf:'mittel',chart:by};}
+ if(intent==='geo'){const e=opById(S.activeOp);const hits=zonesHit(e.mode,e.pts);hits.forEach(z=>S_(`${z.name}: ${z.auth}, Tel. ${z.tel}, Funk ${z.funk}.`,['GEO'],false));
+  if(!hits.length)S_('Der aktive Einsatz berührt keine Geozone.',['GEO'],false);S_('Die Anmeldung ist vorab zu dokumentieren.',['DAG'],false);}
+ if(intent==='report'){const e=opById('E-2026-117');const fl=S.flights.filter(f=>f.op===e.id);
+  S_(`ENTWURF Einsatzbericht ${e.id} „${e.title}“: ${fl.length} Flüge, gesamt ${fl.reduce((s,f)=>s+f.min,0)} min mit ${uavById(e.uav).name}; Besonderheiten: ${fl.map(f=>f.note).filter(Boolean).join('; ')}.`,['FLB','FLT'],false);
+  S_('Bewertung des Einsatzerfolgs: nicht aus Daten ableitbar – bitte durch Einsatzleitung ergänzen.',[],true);}
+ const unsure=C.filter(c=>c.unsure).length;return{claims:C,srcs:[...used],conf:unsure?'mittel':'hoch',offNote:off.length?`Hinweis: Quelle(n) deaktiviert: ${off.map(k=>DOCS[k].t).join(', ')}.`:''};}
+R.ai=()=>head('KI-Assistent','Antworten nur aus freigegebenen Quellen (RAG) – mit Quellenangabe und Kennzeichnung unsicherer Aussagen.',`<button data-act="aiClear">Verlauf leeren</button>`)+
+ `<p class="callout"><b>Die fachliche Bewertung verbleibt beim Menschen.</b> Der Assistent ist eine Simulation; er erfindet keine Antworten, sondern lehnt ab, wenn keine Quelle vorliegt.</p>
+ <div class="grid-2"><section class="card" aria-labelledby="ai-h"><h2 id="ai-h">Unterhaltung</h2><div class="chat" id="chat" aria-live="polite">${S.chat.length?S.chat.map(renderMsg).join(''):empty('Stellen Sie eine Frage oder wählen Sie unten ein Beispiel.')}${S.ui.aiBusy?'<div class="msg ai" role="status"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> <span class="hint">durchsucht freigegebene Quellen …</span></div>':''}</div>
+  <form data-form="ask" style="margin-top:12px"><label for="aiQ">Frage an den Assistenten</label><div style="display:flex;gap:var(--gap);flex-wrap:wrap"><input id="aiQ" name="q" autocomplete="off" style="flex:1;min-width:200px" placeholder="z. B. Welche UAV müssen bald in die Wartung?"><button class="btn-primary" type="submit">Fragen</button></div></form>
+  <div class="chips" style="margin-top:10px">${['Welche UAV müssen bald in die Wartung?','Kann ich heute mit dem Wind fliegen?','Welche Akkus muss ich nachbestellen?','Welche Nachweise laufen ab?','Werte die Flugstunden je UAV aus','Wen muss ich für die Geozonen anrufen?','Erstelle einen Berichtsentwurf für E-2026-117','Wie hoch ist der Ölpreis?'].map(q=>`<button class="btn-ghost" data-act="aiEx" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></section>
+ <section class="card" aria-labelledby="src-h"><h2 id="src-h">Angebundene Quellen</h2><ul class="list">${S.connectors.map(c=>`<li>${badge(c.on?'aktiv':'aus',c.on?'ok':'bad')}<div class="grow"><b>${esc(c.name)}</b> ${badge(c.type,'info')}<br><span class="hint">${esc(c.desc)}</span></div></li>`).join('')}</ul>
+ <p class="hint">Quellen werden modular in der Administration ein- und ausgeschaltet (z. B. über MCP-Server).</p><div id="srcView"></div></section></div>`;
+function renderMsg(m){if(m.role==='me')return`<div class="msg me"><span class="sr-only">Sie: </span>${esc(m.text)}</div>`;const a=m.a;
+ const max=a.chart?Math.max(...Object.values(a.chart)):0;
+ return`<div class="msg ai"><span class="sr-only">Assistent: </span>${a.claims.map(c=>`<div class="claim ${c.unsure?'unsure':'sure'}">${c.unsure?'<b>⚠ Unsicher:</b> ':''}${esc(c.txt)} ${c.src.map(s=>`<button class="src-btn" data-act="showSrc" data-k="${s}" aria-label="Quelle: ${esc(DOCS[s].t)}">[${Object.keys(DOCS).indexOf(s)+1}]</button>`).join(' ')}</div>`).join('')}
+ ${a.chart?`<div style="margin-top:8px">${Object.entries(a.chart).map(([k,v])=>`<div class="hbar"><span>${esc(uavById(k).name)}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><span>${fmt1(v/60)} h</span></div>`).join('')}</div>`:''}
+ <p class="hint" style="margin:8px 0 0">Verlässlichkeit: <b>${a.conf}</b> · Quellen: ${a.srcs.map(s=>`[${Object.keys(DOCS).indexOf(s)+1}] ${esc(DOCS[s].t)}`).join('; ')||'keine'}${a.offNote?' · '+esc(a.offNote):''}</p>
+ <div class="btn-row" style="margin-top:6px"><button class="btn-ghost" data-act="aiRate" data-v="ok">✓ Fachlich geprüft</button><button class="btn-ghost" data-act="aiRate" data-v="no">✕ Verwerfen</button></div></div>`;}
+
+/* ----- Audit-Log ----- */
+R.audit=()=>{const f=S.ui.af||{};const q=(f.q||'').toLowerCase();
+ const rows=S.audit.filter(e=>(!f.actor||e.actor===f.actor)&&(!f.res||e.result===f.res)&&(!q||[e.action,e.target,userName(e.actor)].join(' ').toLowerCase().includes(q))).slice().reverse();
+ const actions=[...new Set(S.audit.map(a=>a.result))];
+ return head('Audit-Log','Manipulationsgeschützt durch Hash-Verkettung: jeder Eintrag enthält den Hash seines Vorgängers.',`<button class="btn-primary" data-act="verify">Integrität prüfen</button><button data-act="tamper" data-tip="Demo: verändert einen alten Eintrag direkt in der Datenbank">Manipulation simulieren</button>`)+
+ `<div class="card"><div class="form-grid">
+  <div class="field"><label for="af-q">Suche</label><input id="af-q" type="search" data-input="afq" value="${esc(f.q||'')}" placeholder="Aktion, Ziel, Person …"></div>
+  <div class="field"><label for="af-a">Akteur</label><select id="af-a" data-act-change="afActor"><option value="">alle</option>${S.users.map(u=>`<option value="${u.id}" ${f.actor===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>
+  <div class="field"><label for="af-r">Ergebnis</label><select id="af-r" data-act-change="afRes"><option value="">alle</option>${actions.map(a=>`<option ${f.res===a?'selected':''}>${esc(a)}</option>`).join('')}</select></div></div>
+ <p class="hint">${rows.length} von ${S.audit.length} Einträgen</p>
+ ${table(['#','Zeitstempel','Actor-ID','Aktion','Zielressource','Ergebnis','Hash'],rows.slice(0,200).map(e=>[e.n,fTS(e.ts),`${e.actor}<br><span class="muted">${esc(userName(e.actor))}</span>`,esc(e.action),esc(e.target),
+  badge(e.result,e.result==='OK'?'ok':e.result==='403'?'bad':'warn'),`<span class="mono">${e.hash.slice(0,10)}…</span>`]),'Audit-Einträge')}</div>`;};
+
+/* ----- Administration ----- */
+R.admin=()=>{const roles=Object.entries(S.roles);const perms=Object.keys(PERM_LABELS);
+ return head('Administration','Nutzer, Rollen und Rechte, Datenquellen, Sicherung und Aktualisierung.')+
+ `<div class="grid-2">
+ <section class="card"><h2>Nutzer & Rollen</h2>${table(['Nutzer','Funktion','Rolle'],S.users.map(u=>[esc(u.name)+`<br><span class="muted">${u.id}</span>`,esc(u.fn),
+  `<label class="sr-only" for="role-${u.id}">Rolle ${esc(u.name)}</label><select id="role-${u.id}" data-act-change="setRole" data-id="${u.id}" ${can('admin.write')?'':'disabled'}>${roles.map(([k,r])=>`<option value="${k}" ${k===u.role?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`]),'Nutzer')}</section>
+ <section class="card"><h2>Datenquellen & Schnittstellen</h2><ul class="list">${S.connectors.map(c=>`<li><div class="grow"><b>${esc(c.name)}</b> ${badge(c.type,'info')}<br><span class="hint">${esc(c.desc)}</span></div>
+  <label style="display:flex;gap:8px;align-items:center;min-height:var(--tap)"><input type="checkbox" data-act="conn" data-id="${c.id}" ${c.on?'checked':''} ${can('admin.write')?'':'disabled'}> aktiv</label></li>`).join('')}</ul>
+  <form data-form="addConn" style="margin-top:8px"><div class="form-grid"><div class="field"><label for="cn-n">Neue Quelle</label><input id="cn-n" name="name" placeholder="z. B. NOTAM-Dienst" required></div>
+  <div class="field"><label for="cn-t">Typ</label><select id="cn-t" name="type"><option>MCP</option><option>REST</option><option>intern</option></select></div></div><button class="${W('admin.write')}" type="submit">Quelle hinzufügen</button></form></section>
+ <section class="card" style="grid-column:1/-1"><h2>Rechte-Matrix</h2><p class="hint">Rechte werden bei jedem Lese- und Schreibzugriff serverseitig geprüft; fehlt ein Recht, antwortet die API mit 403 und protokolliert den Versuch.</p>
+  ${table(['Recht',...roles.map(([,r])=>r.name)],perms.map(p=>[esc(PERM_LABELS[p])+`<br><span class="mono muted">${p}</span>`,...roles.map(([k,r])=>`<label class="sr-only" for="pm-${k}-${p}">${esc(r.name)}: ${esc(PERM_LABELS[p])}</label><input type="checkbox" id="pm-${k}-${p}" data-act="perm" data-role="${k}" data-p="${p}" ${r.perms.includes(p)?'checked':''} ${can('admin.write')?'':'disabled'}>`)]),'Rechte-Matrix')}</section>
+ <section class="card"><h2>Sicherung</h2>${table(['Zeitpunkt','Größe','Auslöser'],S.backups.map(b=>[fDT(b.date),b.size,esc(b.by)]),'Sicherungen')}
+  <div class="btn-row" style="margin-top:8px"><button class="btn-primary${W('admin.write')}" data-act="backup">Sicherung jetzt erstellen</button><button class="${W('admin.write')}" data-act="exportJson">Daten exportieren (JSON)</button></div></section>
+ <section class="card"><h2>Aktualisierung</h2><p>Installiert: <b>${esc(S.version)}</b>${S.version!=='1.5.0'?' · verfügbar: <b>1.5.0</b> (Sicherheitsupdate, Geozonen-Datensatz Dez. 2026)':' · System ist aktuell'}</p>
+  <div class="btn-row"><button class="btn-primary${W('admin.write')}" data-act="update" ${S.version==='1.5.0'?'disabled':''}>Update installieren</button><button class="btn-danger${W('admin.write')}" data-act="resetDemo">Demo zurücksetzen</button></div></section>
+ </div>`;};
+
+/* =========================================================================
+   Aktionen
+   ========================================================================= */
+const A={};
+A.menu=()=>{const n=$('#sidenav');const open=!n.classList.contains('open');if(open){n.classList.add('open');$('#menuBtn').setAttribute('aria-expanded','true');const s=document.createElement('div');s.className='scrim';s.dataset.act='menu';document.body.appendChild(s);n.querySelector('a')?.focus();}else closeNav();};
+A.theme=()=>{const cur=document.documentElement.dataset.theme;S.theme=cur==='dark'?'light':'dark';save();render();};
+A.closeDlg=closeDlg;
+A.help=()=>openDlg('Tastenkürzel & Bedienung',`${table(['Kürzel','Funktion'],[
+ ['<span class="kbd">g</span> dann Buchstabe','Ansicht wechseln (d Heute, p Planung, c Checkliste, f Flugbuch, u Flotte, w Wartung, l Logistik, s Sicherheit, n Personal, k KI, a Audit, r Admin)'],
+ ['<span class="kbd">/</span> oder <span class="kbd">Strg</span>+<span class="kbd">K</span>','Globale Suche'],['<span class="kbd">n</span>','Neuen Flug eintragen'],['<span class="kbd">e</span>','Neuen Einsatz anlegen'],
+ ['<span class="kbd">j</span> / <span class="kbd">k</span>','Nächster / vorheriger Checklistenpunkt'],['<span class="kbd">Leertaste</span> / <span class="kbd">x</span>','Aktuellen Checklistenpunkt abhaken'],['<span class="kbd">m</span>','Mangel zum aktuellen Punkt'],
+ ['<span class="kbd">Umschalt</span>+<span class="kbd">F</span>','Flug starten/beenden'],['<span class="kbd">Umschalt</span>+<span class="kbd">N</span>','Notfall melden (mit Bestätigung)'],['<span class="kbd">t</span>','Tag-/Nachtmodus'],['<span class="kbd">Esc</span>','Dialog schließen'],['<span class="kbd">?</span>','Diese Hilfe'],['<span class="kbd">Esc</span> (im Feldmodus)','Feldmodus verlassen']])}
+ <h3 style="margin-top:12px">Gerät & Eingabe</h3><p>Erkannte Eingabeart: <b>${matchMedia('(pointer: coarse)').matches?'Touch (grob) – Bedienelemente 56 px':'Maus/Trackpad (fein) – Bedienelemente 48 px'}</b>. Die Erkennung erfolgt über <span class="mono">pointer: coarse/fine</span>, nicht über die Bildschirmbreite. Auf Touchgeräten liegen „Flug starten“ und „Notfall melden“ im Daumenbereich (unten, im Querformat rechts).</p>
+ <p>Gesten haben immer eine sichtbare Alternative: Die Karte lässt sich per Tippen, per Tastatur (Pfeiltasten + Eingabe) oder über Schaltflächen bedienen.</p>`);
+A.search=()=>{openDlg('Suche',`<label for="gq">Suchbegriff</label><input id="gq" type="search" data-input="gq" autofocus placeholder="Einsatz, UAV, Person, Material, Flug …"><div id="gres" style="margin-top:12px" aria-live="polite"></div>`);};
+function searchResults(q){q=q.toLowerCase().trim();if(!q)return'';const R_=[];
+ S.ops.forEach(o=>{if((o.id+o.title+o.place).toLowerCase().includes(q))R_.push(['Einsatz',o.title,'openOp',o.id]);});
+ S.uavs.forEach(u=>{if((u.id+u.name+u.model).toLowerCase().includes(q))R_.push(['UAV',u.name+' ('+u.id+')','goto','fleet']);});
+ S.users.forEach(u=>{if(u.name.toLowerCase().includes(q))R_.push(['Person',u.name+' – '+u.fn,'goto','crew']);});
+ S.stock.forEach(s=>{if(s.name.toLowerCase().includes(q))R_.push(['Material',s.name+' ('+s.qty+')','goto','logi']);});
+ S.flights.forEach(f=>{if((f.id+f.note).toLowerCase().includes(q))R_.push(['Flug',f.id+' '+f.note,'goto','log']);});
+ S.reports.forEach(r=>{if(r.title.toLowerCase().includes(q))R_.push(['Meldung',r.title,'goto','safety']);});
+ return R_.length?`<ul class="list">${R_.slice(0,12).map(r=>`<li>${badge(r[0],'info')}<div class="grow">${esc(r[1])}</div><button data-act="${r[2]}" data-id="${r[3]}">Öffnen</button></li>`).join('')}</ul>`:'<p class="muted">Keine Treffer.</p>';}
+A.goto=el=>{closeDlg();go(el.dataset.id);};
+A.newOp=()=>{if(!can('plan.write')){api('plan.write','Einsatz anlegen','neu',()=>{});return;}
+ openDlg('Neuen Einsatz anlegen',`<form data-form="opCreate" id="opCreate"><div class="field"><label for="no-t">Bezeichnung</label><input id="no-t" name="title" required autofocus placeholder="z. B. Personensuche Waldgebiet"></div>
+ <div class="form-grid"><div class="field"><label for="no-p">Ort</label><input id="no-p" name="place" required></div><div class="field"><label for="no-s">Beginn</label><input id="no-s" name="start" type="datetime-local" value="${toLocalInput(dAt(1,10,0))}" required></div></div>
+ <p class="hint">UAV, Crew und Route werden im nächsten Schritt geplant – dort sehen Sie Bereitschaft und Stunden bis zur Wartung.</p></form>`,
+ `<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" type="submit" form="opCreate">Anlegen</button>`);};
+A.openOp=el=>{closeDlg();S.ui.op=el.dataset.id;S.ui.step='stamm';S.activeOp=dayOff(opById(el.dataset.id).start)>=0?el.dataset.id:S.activeOp;go('plan');};
+A.backPlan=()=>{S.ui.op=null;go('plan');};
+A.step=el=>{S.ui.step=el.dataset.step;save();render();const b=document.querySelector(`[data-step="${el.dataset.step}"][aria-current]`);b&&b.focus();};
+A.mode=el=>{const e=opById(S.ui.op);const ed=can('plan.write')||(e.handover&&e.handover.taken&&e.handover.to===S.user);
+ if(!ed){api('plan.write','Planungsart ändern',e.id,()=>{});return;}e.mode=el.dataset.mode;e.pts=[];save();render();};
+function editOp(fn,label){const e=opById(S.ui.op);const ed=can('plan.write')||(e.handover&&e.handover.taken&&e.handover.to===S.user);
+ if(!ed){api('plan.write',label,e.id,()=>{});return;}fn(e);e.version++;audit(label,e.id);save();render();}
+A.ptUndo=()=>editOp(e=>e.pts.pop(),'Routenpunkt entfernt');
+A.ptClear=()=>editOp(e=>e.pts=[],'Route gelöscht');
+A.ptPreset=()=>editOp(e=>e.pts=e.mode==='area'?[[140,270],[320,262],[330,390],[150,395]]:[[90,450],[160,300],[300,280],[330,380],[200,420]],'Beispielroute eingefügt');
+A.applyCand=el=>{const e=opById(el.dataset.id);const c=optimize(e)[+el.dataset.i];api('plan.write','Optimierte Variante übernommen',`${e.id}: ${c.label}`,()=>{e.pts=c.pts;e.uav=c.uav;e.start=c.time.toISOString();e.version++;});render();toast(`Variante „${c.label}“ übernommen.`);};
+A.contact=el=>{const e=opById(el.dataset.id);const ed=can('plan.write')||(e.handover&&e.handover.taken&&e.handover.to===S.user)||can('plan.handover');
+ if(!ed){el.checked=!el.checked;api('plan.write','Anmeldung dokumentiert',e.id,()=>{});return;}e.contacted[el.dataset.z]=el.checked;audit(el.checked?'Anmeldung dokumentiert':'Anmeldung zurückgenommen',`${e.id} / ${ZONES.find(z=>z.id===el.dataset.z).name}`);save();render();};
+A.takeOver=el=>{const e=opById(el.dataset.id);if(e.handover.to!==S.user){audit('Planung übernehmen',e.id,'403');toast(`403 – Nur ${userName(e.handover.to)} kann diese Planung übernehmen.`,'bad');return;}
+ api('plan.handover','Planung übernommen',e.id,()=>{e.handover.taken=true;e.handover.takenAt=new Date().toISOString();e.version++;});render();};
+A.finishPlan=el=>{const e=opById(el.dataset.id);e.status='bereit zur Durchführung';e.version++;audit('Planung fertiggestellt',e.id);save();render();toast('Planung fertig – Fernpilot wird benachrichtigt.');};
+A.simConflict=el=>{const e=opById(el.dataset.id);e.version++;e.place=e.place.includes('(aktualisiert)')?e.place:e.place+' (aktualisiert)';e._by='u7';writeAudit('u7','Einsatz bearbeitet',e.id,'OK');save();
+ toast(`${userName('u7')} hat ${e.id} soeben gespeichert (jetzt Version ${e.version}). Ihr Formular basiert noch auf der alten Version.`,'warn');};
+A.newFlight=(el,pre)=>{if(!can('log.write')){api('log.write','Flug eintragen','Flugbuch',()=>{});return;}openDlg('Flug eintragen',flightForm(pre||{}),`<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" type="submit" form="flightForm">Eintragen</button>`);};
+A.exportCsv=()=>{const rows=[['Nr','Datum','UAV','Pilot','Einsatz','Minuten','Landungen','Bemerkung'],...S.flights.map(f=>[f.id,f.date,f.uav,userName(f.pilot),f.op,f.min,f.landings,f.note])];
+ download('flugbuch.csv',rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv');audit('Export Flugbuch','flugbuch.csv');};
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+A.editParams=el=>{if(!can('fleet.write')){api('fleet.write','Fahrzeugparameter ändern',el.dataset.id,()=>{});return;}const u=uavById(el.dataset.id);
+ openDlg(`Parameter ${esc(u.name)}`,paramForm(u),`<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" data-act="submitParams">Speichern</button>`);};
+A.submitParams=()=>{const f=$('#dlg form');if(f.reportValidity())handleForm(f);};
+A.newDefect=()=>{if(!can('maint.report')){api('maint.report','Mangel melden','neu',()=>{});return;}
+ openDlg('Mangel melden',`<form data-form="defect" id="defForm"><div class="field"><label for="df-u">UAV</label><select id="df-u" name="uav" autofocus>${S.uavs.map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></div>
+ <div class="field"><label for="df-t">Beschreibung</label><input id="df-t" name="title" required></div><div class="field"><label for="df-s">Schwere</label><select id="df-s" name="sev"><option>gering</option><option>mittel</option><option>kritisch</option></select></div>
+ <p class="hint">Kritische Mängel sperren das UAV automatisch.</p></form>`,`<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" type="submit" form="defForm">Melden</button>`);};
+A.fixDefect=el=>{const d=S.defects.find(x=>x.id===el.dataset.id);api('maint.write','Mangel behoben',d.id,()=>{d.status='behoben';});render();};
+A.doMaint=el=>{const u=uavById(el.dataset.id);if(!can('maint.write')){api('maint.write','Wartung dokumentiert',u.id,()=>{});return;}
+ openDlg(`Wartung ${esc(u.name)} bestätigen`,`<p>Die ${u.interval}-h-Inspektion wurde nach Wartungsplan durchgeführt. Der Zähler „seit Wartung“ wird auf 0 gesetzt.</p>`,`<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" data-act="doMaintOk" data-id="${u.id}" autofocus>Bestätigen</button>`);};
+A.doMaintOk=el=>{const u=uavById(el.dataset.id);api('maint.write','Wartung dokumentiert',u.id,()=>{u.since=0;if(u.status==='gesperrt'&&!S.defects.some(d=>d.uav===u.id&&d.status==='offen'&&d.sev==='kritisch'))u.status='bereit';});closeDlg();render();toast(`${u.name}: Wartung dokumentiert.`);};
+A.toggleLock=el=>{const u=uavById(el.dataset.id);api('maint.write',u.status==='gesperrt'?'UAV freigegeben':'UAV gesperrt',u.id,()=>{
+ if(u.status==='gesperrt'&&S.defects.some(d=>d.uav===u.id&&d.status==='offen'&&d.sev==='kritisch')){toast('Freigabe nicht möglich: kritischer Mangel offen.','bad');return false;}u.status=u.status==='gesperrt'?'bereit':'gesperrt';});render();};
+A.logiTab=el=>{S.ui.logiTab=el.dataset.tab;save();render();document.querySelector(`[data-tab="${el.dataset.tab}"]`)?.focus();};
+A.newReport=()=>{if(!can('safety.report')){api('safety.report','Sicherheitsmeldung','neu',()=>{});return;}
+ openDlg('Sicherheitsmeldung aufnehmen',`<form data-form="report" id="repForm"><div class="field"><label for="rp-type">Art</label><select id="rp-type" name="type" autofocus><option>Gefahr</option><option>Beinahe-Vorfall</option><option>Vorfall</option></select></div>
+ <div class="field"><label for="rp-t">Kurzbeschreibung</label><input id="rp-t" name="title" required></div><div class="field"><label for="rp-d">Was ist passiert?</label><textarea id="rp-d" name="desc"></textarea></div></form>`,
+ `<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" type="submit" form="repForm">Melden</button>`);};
+A.openRep=el=>{S.ui.rep=el.dataset.id;save();render();};
+A.riskSet=el=>{const r=S.reports.find(x=>x.id===el.dataset.id);api('safety.write','Gefahr bewertet',`${r.id}: ${el.dataset.p}×${el.dataset.s}`,()=>{r.p=+el.dataset.p;r.s=+el.dataset.s;if(r.status==='neu')r.status='bewertet';});render();
+ document.querySelector(`[data-act="riskSet"][data-p="${el.dataset.p}"][data-s="${el.dataset.s}"]`)?.focus();};
+A.crewOnly=el=>{S.ui.crewOnly=el.checked;save();render();};
+A.renewCert=el=>{const c=S.pilots[el.dataset.id].certs[+el.dataset.i];api('crew.write','Nachweis aktualisiert',`${userName(el.dataset.id)}: ${c.type}`,()=>{c.until=dAt(730);});render();};
+A.aiEx=el=>ask(el.dataset.q);
+A.aiClear=()=>{S.chat=[];save();render();};
+A.aiRate=el=>{audit(el.dataset.v==='ok'?'KI-Antwort fachlich bestätigt':'KI-Antwort verworfen','KI-Assistent');toast(el.dataset.v==='ok'?'Als fachlich geprüft markiert (protokolliert).':'Antwort verworfen (protokolliert).');};
+A.showSrc=el=>{const d=DOCS[el.dataset.k];const box=$('#srcView');const html=`<div class="callout" style="margin-top:12px"><b>[${Object.keys(DOCS).indexOf(el.dataset.k)+1}] ${esc(d.t)}</b><br>${d.x?'„'+esc(d.x)+'“':'Live-Daten aus der angebundenen Datenquelle (Abfrage zum Antwortzeitpunkt).'}</div>`;
+ if(box){box.innerHTML=html;}else openDlg('Quelle',html);};
+function ask(q){if(!q.trim()||S.ui.aiBusy)return;S.chat.push({role:'me',text:q});S.ui.aiBusy=true;render();scrollChat();
+ setTimeout(()=>{S.chat.push({role:'ai',a:aiAnswer(q)});S.ui.aiBusy=false;audit('KI-Abfrage',q.slice(0,60));save();render();scrollChat();$('#aiQ')?.focus();},650);}
+function scrollChat(){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;}
+A.verify=()=>{let prev='0'.repeat(14);for(const e of S.audit){const h=hash(prev+'|'+e.ts+'|'+e.actor+'|'+e.action+'|'+e.target+'|'+e.result);if(e.prev!==prev||h!==e.hash){toast(`Integritätsprüfung FEHLGESCHLAGEN bei Eintrag #${e.n} – nachträgliche Veränderung erkannt.`,'bad');audit('Integritätsprüfung','Audit-Log','Fehler');return;}prev=e.hash;}
+ toast(`Integrität bestätigt: ${S.audit.length} Einträge, Hash-Kette lückenlos.`);audit('Integritätsprüfung','Audit-Log');render();};
+A.tamper=()=>{const e=S.audit[2];if(!e)return;e.target=e.target+' (manipuliert)';save();toast(`Eintrag #${e.n} wurde direkt verändert. Jetzt „Integrität prüfen“ ausführen.`,'warn');render();};
+A.conn=el=>{const c=S.connectors.find(x=>x.id===el.dataset.id);api('admin.write',el.checked?'Schnittstelle aktiviert':'Schnittstelle deaktiviert',c.name,()=>{c.on=el.checked;});render();};
+A.perm=el=>{const r=S.roles[el.dataset.role];api('admin.write','Rechteänderung',`${r.name}: ${el.dataset.p} ${el.checked?'gewährt':'entzogen'}`,()=>{if(el.checked)r.perms.push(el.dataset.p);else r.perms=r.perms.filter(p=>p!==el.dataset.p);});render();};
+A.backup=()=>{api('admin.write','Sicherung erstellt','Gesamtsystem',()=>{S.backups.unshift({date:new Date().toISOString(),size:(48+Math.random()).toFixed(1).replace('.',',')+' MB',by:userName(S.user)});});render();toast('Sicherung erstellt und verschlüsselt abgelegt (simuliert).');};
+A.exportJson=()=>{api('admin.write','Datenexport','JSON',()=>{download('uav-plattform-export.json',JSON.stringify(S,null,2),'application/json');});};
+A.update=()=>{api('admin.write','Update installiert','1.4.2 → 1.5.0',()=>{S.backups.unshift({date:new Date().toISOString(),size:'48,9 MB',by:'vor Update'});S.version='1.5.0';});render();toast('Update 1.5.0 installiert – vorher automatische Sicherung erstellt.');};
+A.resetDemo=()=>{if(!can('admin.write')){api('admin.write','Demo zurücksetzen','System',()=>{});return;}openDlg('Demo zurücksetzen?','<p>Alle Beispieldaten und Eingaben werden auf den Ausgangszustand gesetzt.</p>',`<button data-act="closeDlg" autofocus>Abbrechen</button><button class="btn-danger" data-act="resetOk">Zurücksetzen</button>`);};
+A.resetOk=()=>{localStorage.removeItem(KEY);location.hash='#dash';location.reload();};
+/* Feldmodus: reduziert, ein Schritt pro Bildschirm, startet automatisch mit dem Flug */
+function renderField(){const box=$('#fieldMode');const app=document.querySelector('.app');const others=[$('#safetyBar'),$('#tabbar')];
+ if(!S.field){box.hidden=true;box.innerHTML='';app.inert=false;others.forEach(x=>x.inert=false);document.body.classList.remove('fm-on');return;}
+ app.inert=true;others.forEach(x=>x.inert=true);document.body.classList.add('fm-on');box.hidden=false;
+ const e=opById(S.activeOp);const u=uavById(e.uav);const cl=ckState();const n=CHECK_FLAT.length;const d=Object.values(cl.done).filter(Boolean).length;let body='';
+ if(S.flight){body=`<div class="fm-center"><div class="eyebrow">Flug läuft</div><div class="fm-big" id="fmClock" role="timer">${flightClock()}</div><p class="fm-sub">${esc(u.name)} · ${esc(e.title)}</p>${verdictPill(verdict(e),true)}</div>
+  <div class="fm-actions"><button class="btn-primary" data-act="flight" id="fmPrimary">■ Flug beenden</button><button class="btn-danger fm-wide" data-act="emergency">⚠ Notfall melden</button></div>`;}
+ else if(d===n){body=`<div class="fm-center"><div class="fm-check" aria-hidden="true">✓</div><h2 class="fm-step">Checkliste vollständig</h2><p class="fm-sub">${n} von ${n} Punkten erledigt · ${esc(u.name)}</p>${verdictPill(verdict(e),true)}</div>
+  <div class="fm-actions"><button class="btn-primary${W('flight.start')}" data-act="flight" id="fmPrimary">▶ Flug starten</button><button data-act="fmReset">Checkliste ansehen</button><button class="btn-danger" data-act="emergency">⚠ Notfall melden</button></div>`;}
+ else{const i=Math.min(cl.cur||0,n-1);const it=CHECK_FLAT[i];const done=!!cl.done[i];
+  body=`<div class="fm-progress">${bar(d/n*100,'ok')}<span>${d} von ${n} erledigt</span></div>
+  <div class="fm-center"><div class="eyebrow">${esc(CHECK_SECTIONS[it.si])} · Punkt ${i+1} von ${n}</div><h2 class="fm-step" id="fmStep">${esc(it.t)}</h2>${done?verdictPill({lvl:'go',txt:'Erledigt'},true):''}${cl.def[i]?verdictPill({lvl:'nogo',txt:'Mangel gemeldet'},true):''}</div>
+  <div class="fm-actions">${done?`<button class="btn-primary" data-act="fmSkip" id="fmPrimary">Weiter →</button>`:`<button class="btn-primary${W('check.write')}" data-act="fmDone" id="fmPrimary">✓ Erledigt</button>`}
+   <button data-act="fmPrev" ${i===0?'disabled':''}>← Zurück</button><button data-act="fmSkip">Überspringen →</button>
+   <button class="${W('check.write')}" data-act="fmDef">Mangel melden</button><button class="btn-danger" data-act="emergency">⚠ Notfall</button></div>`;}
+ box.innerHTML=`<div class="field-mode" role="dialog" aria-modal="true" aria-labelledby="fmTitle"><div class="fm-head"><div><div class="eyebrow">Feldmodus</div><b id="fmTitle">${esc(e.title)}</b></div><button data-act="fieldOff">Beenden <span class="kbd" aria-hidden="true">Esc</span></button></div>${body}</div>`;
+ const f=$('#fmPrimary');if(f&&!$('#dlg').open)f.focus({preventScroll:true});}
+A.fieldOn=()=>{const e=opById(S.activeOp);if(!e||dayOff(e.start)<0){toast('Kein aktiver Einsatz für den Feldmodus.','warn');return;}S.field=true;save();audit('Feldmodus gestartet',S.activeOp);render();};
+A.fieldOff=()=>{S.field=false;save();render();};
+A.fmDone=()=>{A.ck({dataset:{i:ckState().cur||0}});$('.fm-progress')?.classList.add('just');};
+A.fmDef=()=>A.ckDef({dataset:{i:ckState().cur||0}});
+A.fmPrev=()=>{const cl=ckState();cl.cur=Math.max(0,(cl.cur||0)-1);save();render();};
+A.fmSkip=()=>{const cl=ckState();const n=CHECK_FLAT.length;let nx=CHECK_FLAT.findIndex((_,k)=>k>cl.cur&&!cl.done[k]);if(nx<0)nx=CHECK_FLAT.findIndex((_,k)=>!cl.done[k]);cl.cur=nx<0?Math.min(n-1,cl.cur+1):nx;save();render();};
+A.fmReset=()=>{S.field=false;save();go('check');};
+A.openDetail=el=>{S.ui[el.dataset.key]=true;save();render();const d=document.querySelector(`details[data-key="${el.dataset.key}"]`);if(d){d.scrollIntoView({behavior:'smooth',block:'start'});d.querySelector('summary').focus({preventScroll:true});}};
+A.logiGo=el=>{S.ui.logiTab=el.dataset.tab;go('logi');};
+A.openRepGo=el=>{S.ui.rep=el.dataset.id;go('safety');};
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.key;if(k&&S.ui[k]!==e.target.open){S.ui[k]=e.target.open;save();}},true);
+A.wxRefresh=()=>{S.ui.wxLoading=true;render();setTimeout(()=>{S.ui.wxLoading=false;audit('Wetterdaten abgerufen','DWD');render();toast('DWD-Daten aktualisiert (simuliert).');},700);};
+A.alarmAck=()=>{audit('Notfall quittiert',S.alarm.type);S.alarm=null;save();render();};
+
+/* Checkliste */
+function ckState(){return S.checklists[S.activeOp]||(S.checklists[S.activeOp]={done:{},def:{},cur:0});}
+A.ck=el=>{const i=+el.dataset.i;const cl=ckState();if(!can('check.write')){api('check.write','Checklistenpunkt',`${S.activeOp} #${i+1}`,()=>{});return;}
+ cl.done[i]=!cl.done[i];cl.cur=i;if(cl.done[i]){const nx=CHECK_FLAT.findIndex((_,k)=>k>i&&!cl.done[k]);if(nx>=0)cl.cur=nx;}
+ audit(cl.done[i]?'Checklistenpunkt erledigt':'Checklistenpunkt zurückgesetzt',`${S.activeOp}: ${CHECK_FLAT[i].t}`);save();render();$('#ckb-'+i)?.classList.add('just');$('#ckb-'+cl.cur)?.focus();
+ const d=Object.values(cl.done).filter(Boolean).length;say(`${CHECK_FLAT[i].t} ${cl.done[i]?'erledigt':'offen'}. ${d} von ${CHECK_FLAT.length}.`);if(d===CHECK_FLAT.length)toast('Checkliste vollständig – Flug kann gestartet werden.');};
+A.ckDef=el=>{const i=+el.dataset.i;if(!can('check.write')){api('check.write','Mangel aus Checkliste',S.activeOp,()=>{});return;}const cl=ckState();cl.def[i]=!cl.def[i];cl.done[i]=false;
+ if(cl.def[i]){const e=opById(S.activeOp);S.defects.push({id:'M-'+(33+S.defects.length),uav:e.uav,title:'Checkliste: '+CHECK_FLAT[i].t+' nicht i. O.',sev:'mittel',status:'offen',date:new Date().toISOString(),by:S.user});toast('Mangel angelegt und an Technik gemeldet.','warn');}
+ audit(cl.def[i]?'Mangel aus Checkliste':'Mangel zurückgenommen',`${S.activeOp}: ${CHECK_FLAT[i].t}`);save();render();};
+A.ckNext=()=>ckMove(1,true);
+A.ckReset=()=>{if(!can('check.write')){api('check.write','Checkliste zurückgesetzt',S.activeOp,()=>{});return;}S.checklists[S.activeOp]={done:{},def:{},cur:0};audit('Checkliste zurückgesetzt',S.activeOp);save();render();};
+function ckMove(dir,openOnly){const cl=ckState();const n=CHECK_FLAT.length;let i=cl.cur;
+ for(let s=0;s<n;s++){i=(i+dir+n)%n;if(!openOnly||!cl.done[i])break;}cl.cur=i;save();render();const b=$('#ckb-'+i);if(b){b.focus();b.scrollIntoView({block:'center',behavior:'smooth'});}say(`Punkt ${i+1}: ${CHECK_FLAT[i].t}`);}
+
+/* Sicherheitskritische Aktionen */
+A.flight=()=>{if(!can('flight.start')){api('flight.start','Flug starten',S.activeOp,()=>{});return;}
+ if(S.flight){const f=S.flight;const min=Math.max(1,Math.round((Date.now()-new Date(f.start))/60000));audit('Flug beendet',f.op);S.flight=null;S.field=false;save();render();A.newFlight(null,{date:f.start,uav:f.uav,op:f.op,min,pilot:S.user});return;}
+ const e=opById(S.activeOp);const cl=ckState();const open=CHECK_FLAT.filter((_,i)=>!cl.done[i]).length;const r=readiness(e);const u=uavById(e.uav);
+ if(open||u.status!=='bereit'){openDlg('Start nicht freigegeben',`<p class="callout bad"><b>${esc(e.title)}</b>: ${open?`${open} Checklistenpunkte offen.`:''} ${u.status!=='bereit'?`${esc(u.name)} ist ${u.status}.`:''}</p><p>Bereitschaft: ${r.pct} %</p>`,
+  `<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" data-act="goto" data-id="check" autofocus>Zur Checkliste</button>`);audit('Flugstart abgelehnt',`${e.id}: Checkliste unvollständig`,'Fehler');return;}
+ openDlg('Flug starten?',`<p><b>${esc(e.title)}</b> mit ${esc(u.name)}<br>Checkliste vollständig ✓ · Bereitschaft ${r.pct} %</p>${r.ev&&!r.ev.ok?`<p class="callout warn">Hinweis: ${esc(r.ev.reasons[0])}</p>`:''}`,
+  `<button data-act="closeDlg">Abbrechen</button><button class="btn-primary" data-act="flightGo" autofocus style="min-height:64px">▶ Start bestätigen</button>`);};
+A.flightGo=()=>{const e=opById(S.activeOp);S.flight={op:e.id,uav:e.uav,start:new Date().toISOString()};S.field=true;audit('Flug gestartet',`${e.id} / ${e.uav}`);save();closeDlg();render();toast('Flug gestartet – Leitstelle informiert.');};
+A.emergency=()=>{if(!can('emergency')){api('emergency','Notfall melden','–',()=>{});return;}
+ openDlg('⚠ Notfall melden',`<p>Die Leitstelle wird sofort alarmiert. Art des Notfalls wählen:</p><div class="btn-row" style="flex-direction:column;align-items:stretch">
+ ${['Kontrollverlust / Fly-away','Absturz / Notlandung','Gefährdung von Personen','Luftraumkonflikt (bemanntes Luftfahrzeug)','Brand / Akku-Zwischenfall'].map((t,i)=>`<button class="btn-danger" style="min-height:64px" data-act="emergencyGo" data-t="${esc(t)}" ${i===0?'autofocus':''}>${esc(t)}</button>`).join('')}</div>`,`<button data-act="closeDlg">Abbrechen</button>`);};
+A.emergencyGo=el=>{const t=el.dataset.t;S.alarm={type:t,by:S.user,ts:new Date().toISOString()};S.reports.unshift({id:'S-'+(14+S.reports.length),date:new Date().toISOString(),type:'Vorfall',title:'NOTFALL: '+t,desc:'Über die Notfalltaste gemeldet. Einsatz: '+S.activeOp,by:S.user,status:'neu',p:null,s:null,measure:'',resp:'',due:''});
+ audit('Notfall gemeldet',t);save();closeDlg();render();say('Notfall gemeldet. Leitstelle alarmiert.');};
+
+/* Delegierte Ereignisse */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');
+ if(el&&el.tagName!=='SELECT'&&A[el.dataset.act]){if(el.tagName==='INPUT'&&el.type==='checkbox'){A[el.dataset.act](el,e);return;}e.preventDefault();A[el.dataset.act](el,e);return;}
+ const m=e.target.closest('#map');if(m)mapClick(e,m);});
+document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.actChange;
+ if(k==='ckOp'){S.activeOp=el.value;save();render();$('#ck-op')?.focus();}
+ if(k==='afActor'){S.ui.af={...(S.ui.af||{}),actor:el.value};save();render();$('#af-a')?.focus();}
+ if(k==='afRes'){S.ui.af={...(S.ui.af||{}),res:el.value};save();render();$('#af-r')?.focus();}
+ if(k==='setRole'){const u=S.users.find(x=>x.id===el.dataset.id);const old=u.role;if(api('admin.write','Rechteänderung',`${u.name}: ${S.roles[old].name} → ${S.roles[el.value].name}`,()=>{u.role=el.value;}))render();}});
+document.addEventListener('input',e=>{const el=e.target;const k=el.dataset.input;if(!k)return;
+ if(k==='logQ'){S.ui.logQ=el.value;save();render();}
+ if(k==='afq'){S.ui.af={...(S.ui.af||{}),q:el.value};save();render();}
+ if(k==='gq'){$('#gres').innerHTML=searchResults(el.value);}
+ if(k==='inv'){const s=S.stock.find(x=>x.id===el.dataset.id);s.counted=el.value===''?null:+el.value;save();const d=$('#diff-'+s.id);if(d)d.textContent=s.counted==null?'–':(s.counted-s.qty>0?'+':'')+(s.counted-s.qty);}});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();handleForm(f);});
+$('#userSel').addEventListener('change',e=>{const old=S.user;S.field=false;audit('Logout','System');S.user=e.target.value;audit('Login','System');
+ if(!can((VIEWS.find(v=>v.id===S.view)||{}).perm))S.view='dash';S.ui.op=null;save();render();toast(`Angemeldet als ${me().name} (${S.roles[me().role].name}).`,'ok');$('#userSel').focus();});
+
+function handleForm(f){const fd=new FormData(f);const v=Object.fromEntries(fd.entries());const k=f.dataset.form;
+ if(k==='opCreate'){api('plan.write','Einsatz angelegt',v.title,()=>{const n=Math.max(...S.ops.map(o=>+o.id.split('-')[2]))+1;const id=`E-2026-${n}`;
+  S.ops.push({id,title:v.title,place:v.place,start:new Date(v.start).toISOString(),dur:2,station:'P',uav:S.uavs.find(u=>u.status==='bereit'&&u.interval-u.since>=2).id,crew:[],mode:'route',pts:[],status:'Entwurf',contacted:{},owner:S.user,handover:null,version:1});S.ui.op=id;S.ui.step='stamm';});closeDlg();go('plan');}
+ if(k==='opSave'){const e=opById(f.dataset.id);const crew=fd.getAll('crew');const ed=can('plan.write')||(e.handover&&e.handover.taken&&e.handover.to===S.user);
+  if(!ed){api('plan.write','Einsatz bearbeiten',e.id,()=>{});return;}
+  if(+f.dataset.version!==e.version){openDlg('Konflikt: Einsatz wurde zwischenzeitlich geändert',`<p class="callout warn">Ihr Formular basiert auf Version ${f.dataset.version}, gespeichert ist bereits Version ${e.version}${e._by?` (von ${esc(userName(e._by))})`:''}. Es wird nichts überschrieben.</p>
+   ${table(['Feld','Ihre Eingabe','Gespeicherter Stand'],[['Ort',esc(v.place),esc(e.place)],['Bezeichnung',esc(v.title),esc(e.title)]])}`,
+   `<button data-act="conflictReload">Gespeicherten Stand laden</button><button class="btn-primary" data-act="conflictMine">Meine Änderungen bewusst übernehmen</button>`);
+   S.ui.pending={id:e.id,v,crew};audit('Bearbeitungskonflikt erkannt',`${e.id} v${f.dataset.version}≠v${e.version}`,'Konflikt');return;}
+  const blocked=crew.filter(c=>pilotValid(c)===false);
+  applyOpSave(e,v,crew);if(blocked.length)toast(`Achtung: ${blocked.map(userName).join(', ')} hat einen abgelaufenen Nachweis – Bereitschaft reduziert.`,'warn');return;}
+ if(k==='handover'){const e=opById(f.dataset.id);api('plan.write','Planung übergeben',`${e.id} → ${userName(v.to)}`,()=>{e.handover={to:v.to,at:new Date().toISOString(),note:v.note,taken:false};e.version++;});render();}
+ if(k==='flightSave'){api('log.write','Flug eingetragen',`${v.uav} / ${userName(v.pilot)}`,()=>{const n=Math.max(...S.flights.map(x=>+x.id.split('-')[1]))+1;
+  S.flights.push({id:'F-0'+n,date:new Date(v.date).toISOString(),uav:v.uav,pilot:v.pilot,op:v.op,min:+v.min,landings:+v.landings,note:v.note,added:true});
+  const u=uavById(v.uav);u.since+=v.min/60;u.total+=v.min/60;if(pilotValid(v.pilot)===false)toast('Hinweis: Pilot mit abgelaufenem Nachweis – Sicherheitsbeauftragte informiert.','warn');});closeDlg();go('log');toast('Flug im Flugbuch eingetragen.');}
+ if(k==='paramSave'){const u=uavById(f.dataset.id);const n=x=>+String(x).replace(',','.');
+  if(n(v.tMin)>=n(v.tMax)){toast('Min. Temperatur muss unter Max. Temperatur liegen.','bad');return;}if(n(v.cruise)>n(v.vmax)){toast('Reisegeschwindigkeit darf vmax nicht überschreiten.','bad');return;}
+  api('fleet.write','Fahrzeugparameter geändert',u.id,()=>{['windFront','windHeck','windSeite','vmax','cruise','endurance','tMin','tMax','windfaktor'].forEach(x=>u.params[x]=n(v[x]));u.params.regen=v.regen;u.version++;});closeDlg();render();toast('Parameter gespeichert – Routenprüfungen aktualisiert.');}
+ if(k==='defect'){api('maint.report','Mangel gemeldet',v.uav,()=>{S.defects.push({id:'M-'+(33+S.defects.length),uav:v.uav,title:v.title,sev:v.sev,status:'offen',date:new Date().toISOString(),by:S.user});if(v.sev==='kritisch'){uavById(v.uav).status='gesperrt';audit('UAV automatisch gesperrt',v.uav);}});closeDlg();render();}
+ if(k==='receipt'){api('logi.write','Wareneingang gebucht',`${v.item} (+${v.qty}), ${v.doc}`,()=>{S.stock.find(s=>s.id===v.item).qty+=+v.qty;S.receipts.push({date:new Date().toISOString(),item:v.item,qty:+v.qty,doc:v.doc,by:S.user});});render();toast('Wareneingang gebucht.');}
+ if(k==='inventory'){const diffs=S.stock.filter(s=>s.counted!=null&&s.counted!==s.qty);api('logi.write','Inventur abgeschlossen',`${diffs.length} Differenzen`,()=>{diffs.forEach(s=>{s.qty=s.counted;});S.stock.forEach(s=>s.counted=null);});render();toast(`Inventur abgeschlossen: ${diffs.length} Differenzen gebucht.`);}
+ if(k==='report'){api('safety.report','Sicherheitsmeldung aufgenommen',v.title,()=>{const id='S-'+(14+S.reports.length);S.reports.unshift({id,date:new Date().toISOString(),type:v.type,title:v.title,desc:v.desc,by:S.user,status:'neu',p:null,s:null,measure:'',resp:'',due:''});S.ui.rep=id;});closeDlg();go('safety');}
+ if(k==='measure'){const r=S.reports.find(x=>x.id===f.dataset.id);api('safety.write','Maßnahme festgelegt',r.id,()=>{r.measure=v.measure;r.resp=v.resp;r.due=v.due?new Date(v.due).toISOString():'';r.status=v.status;});render();toast('Gespeichert.');}
+ if(k==='ask'){ask(v.q);}
+ if(k==='addConn'){api('admin.write','Schnittstelle hinzugefügt',v.name,()=>{S.connectors.push({id:'c'+Date.now(),name:v.name,type:v.type,on:true,desc:'Neu angebunden (modular)'});});render();}}
+function applyOpSave(e,v,crew){api('plan.write','Einsatz bearbeitet',e.id,()=>{Object.assign(e,{title:v.title,place:v.place,start:new Date(v.start).toISOString(),dur:+v.dur,station:v.station,uav:v.uav,crew});e.version++;e._by=null;if(e.status==='Entwurf')e.status='geplant';});render();toast('Einsatz gespeichert (Version '+e.version+').');}
+A.conflictReload=()=>{S.ui.pending=null;closeDlg();render();toast('Gespeicherter Stand geladen.');};
+A.conflictMine=()=>{const p=S.ui.pending;S.ui.pending=null;closeDlg();applyOpSave(opById(p.id),p.v,p.crew);audit('Konflikt aufgelöst (eigene Version)',p.id);};
+
+/* Karte: Klick/Tipp und Tastatur */
+function mapPoint(evt,svg){const pt=svg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return[Math.round(Math.max(0,Math.min(800,p.x))),Math.round(Math.max(0,Math.min(500,p.y)))];}
+function mapClick(evt,svg){if(S.view!=='plan'||S.ui.step!=='route')return;const p=mapPoint(evt,svg);S.ui.cursor=p;editOp(e=>e.pts.push(p),'Routenpunkt gesetzt');$('#map')?.focus({preventScroll:true});}
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='map'){const c=S.ui.cursor||(S.ui.cursor=[400,250]);const st=e.shiftKey?50:10;const mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+  if(mv){e.preventDefault();c[0]=Math.max(0,Math.min(800,c[0]+mv[0]));c[1]=Math.max(0,Math.min(500,c[1]+mv[1]));const g=$('#cursor');if(g)g.setAttribute('transform',`translate(${c[0]},${c[1]})`);return;}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();editOp(x=>x.pts.push([c[0],c[1]]),'Routenpunkt gesetzt');$('#map')?.focus();say(`Punkt gesetzt bei ${c[0]*PX_M} m Ost, ${c[1]*PX_M} m Süd.`);return;}
+  if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();A.ptUndo();$('#map')?.focus();return;}}
+ if(S.field&&!$('#dlg').open){if(e.key==='Escape'){e.preventDefault();A.fieldOff();return;}
+  if(!S.flight){if(e.key==='j'){e.preventDefault();A.fmSkip();return;}if(e.key==='k'){e.preventDefault();A.fmPrev();return;}
+   if(e.key==='x'){e.preventDefault();A.fmDone();return;}if(e.key==='m'){e.preventDefault();A.fmDef();return;}}
+  if(!(e.shiftKey&&(e.key==='F'||e.key==='N')))return;}
+ const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();A.search();return;}
+ if(typing||$('#dlg').open&&e.key!=='Escape')return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(gPending){gPending=false;const v=VIEWS.find(x=>x.key===e.key.toLowerCase());if(v){e.preventDefault();go(v.id);}return;}
+ if(e.key==='g'){gPending=true;setTimeout(()=>gPending=false,1500);return;}
+ if(e.key==='/'){e.preventDefault();A.search();return;}
+ if(e.key==='?'){e.preventDefault();A.help();return;}
+ if(e.key==='t'){A.theme();return;}
+ if(e.key==='n'){e.preventDefault();A.newFlight();return;}
+ if(e.key==='e'){e.preventDefault();A.newOp();return;}
+ if(e.key==='F'&&e.shiftKey){e.preventDefault();A.flight();return;}
+ if(e.key==='N'&&e.shiftKey){e.preventDefault();A.emergency();return;}
+ if(S.view==='check'){if(e.key==='j'){e.preventDefault();ckMove(1);}else if(e.key==='k'){e.preventDefault();ckMove(-1);}
+  else if(e.key==='x'||(e.key===' '&&!/BUTTON|A/.test(e.target.tagName))){e.preventDefault();A.ck({dataset:{i:ckState().cur}});}
+  else if(e.key==='m'){e.preventDefault();A.ckDef({dataset:{i:ckState().cur}});}}});
+let gPending=false;
+
+/* Start */
+S.ui.aiBusy=false;S.ui.wxLoading=false;
+const initial=location.hash.slice(1);if(VIEWS.some(v=>v.id===initial))S.view=initial;
+if(!can((VIEWS.find(v=>v.id===S.view)||{}).perm))S.view='dash';
+render();
+</script>
+</body>
+</html>
