@@ -130,3 +130,15 @@ Format: `E-NNN · Datum · Status (gültig / ersetzt durch E-NNN)`. Neueste unte
 - **Folgen:** Es werden nur Ortsname und Koordinaten übertragen, keine Nutzerdaten. Abruf nur über das Backend, Proxy per `HTTPS_PROXY` (E-011). Für den Betrieb zu klären: direkt DWD abrufen, eine eigene Bright-Sky-Instanz im Haus betreiben (quelloffen, selbst hostbar) und eine interne Ortssuche. Nutzungsbedingungen sind nicht geprüft. Konkretisiert E-012, T-007 baut darauf auf.
 - **Annahme:** Die Wahl der beiden Dienste ist ein Vorschlag von Claude zum Ausprobieren, vom Nutzer nicht bestätigt. Die Ampel-Grenzwerte sind Testwerte (E-016).
 - **Quelle:** Nutzerwunsch („echte Wetterdaten, Rosenheim live sehen"), Dienstwahl durch Claude.
+
+
+## E-025 · 2026-12-17 · gültig – Arbeitsweise Spec → Test → Code → Review (5 Phasen)
+- **Entscheidung:** Für die Zusammenarbeit mit Agents gilt ein fester Ablauf. Der Nutzer ist Software-Director (Architektur, Abnahme, Test-Orakel), der Agent setzt in kleinen, prüfbaren Schritten um.
+  1. **Ziel und Schnitt:** OKRs geben die Richtung, hängen aber nie an Mini-Tasks. Arbeit wird in kleine Stories/Tasks nach SMART und INVEST geschnitten (Baby Steps, keine Riesen-Refactorings). Ist eine Anfrage unklar oder zu groß: kurz stoppen, Zerlegung vorschlagen, Spec und erwartetes Ergebnis klären.
+  2. **Spec vor Code:** Verträge, Schnittstellen (REST/OpenAPI), Datenmodell, Struktur und Architekturentscheidungen vorher klären und dokumentieren. Spec und Entscheidungen werden im Gleichschritt mit dem Code (im selben PR) geändert.
+  3. **Tests und Testdaten:** Risikobasiertes TDD. Logik und APIs gründlich testen, für Triviales keine Tests erzwingen. Der Agent liefert Testdaten, Grenzfälle und Tests, formuliert aber Input und erwartetes Outcome so, dass der Nutzer es bestätigt. Fachliche Erwartungswerte nie stillschweigend erfinden.
+  4. **Code, PR, CI:** Ein Task = ein kleiner Branch/PR. Kein unaufgefordertes Over-Engineering. Sicherheit und NFRs (Auth, Rechte, Eingabeprüfung, Datenschutz) von Anfang an mitdenken.
+  5. **Review und Freigabe:** Nach jedem Schritt eine kompakte Zusammenfassung: was geändert wurde, welche Tests es gibt und ob sie die Grenzfälle abdecken, worauf der Mensch besonders achten soll. Sicherheits-, Performance- und Randfall-Risiken werden proaktiv genannt.
+- **Maß:** So wenig Prozess wie nötig, so viel Prüfung wie das Risiko verlangt. Wegwerf-Prototypen dürfen schlanker sein, Richtung Produktion gilt die volle Strenge.
+- **Folgen:** Ergänzt das Ticketsystem (ein Ticket = eine Session = ein Task). Passt zu E-016 (erfundene Testwerte sind als solche gekennzeichnet). Als Arbeitsregel 9 in `AGENTS.md`.
+- **Quelle:** Vorgabe des Nutzers im Gespräch (Arbeitsanweisung „Spec → Test → Code → Review").
