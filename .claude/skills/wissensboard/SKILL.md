@@ -22,7 +22,7 @@ Immer wenn im Gespräch oder bei der Arbeit etwas Neues über Nutzer, Umfeld, Fa
    - Etwas ist ungeklärt → Offene Frage (F)
    - Frage wurde beantwortet → Frage auf „beantwortet in E-NNN" setzen und Entscheidung anlegen
 2. **Duplikate prüfen:** Vorhandene Einträge lesen. Aktualisieren statt doppelt anlegen. Geänderte Entscheidung: neuen Eintrag anlegen, alten auf „ersetzt durch E-NNN" setzen, nie löschen.
-3. **Eintrag schreiben:** nächste freie ID, Datum (absolut, JJJJ-MM-TT), Entscheidung/Erkenntnis, Folgen fürs Produkt, Quelle. Eigene Vorschläge oder Vermutungen ausdrücklich als *Annahme* oder *Vorschlag* kennzeichnen, nie als bestätigten Fakt.
+3. **Eintrag schreiben:** nächste freie ID (Datei direkt vorher neu lesen und gleich danach committen, denn parallele Ticket-Sessions schreiben ins selbe Board. Am 2026-12-17 gab es so eine doppelte E-015), Datum (absolut, JJJJ-MM-TT), Entscheidung/Erkenntnis, Folgen fürs Produkt, Quelle. Eigene Vorschläge oder Vermutungen ausdrücklich als *Annahme* oder *Vorschlag* kennzeichnen, nie als bestätigten Fakt.
 4. **Mitziehen:**
    - `docs/wissen/README.md`: Statuszahlen und Datum aktualisieren.
    - `AGENTS.md` nur ändern, wenn es eine feste Rahmenbedingung oder Arbeitsregel betrifft. Kurz halten.
